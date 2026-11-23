@@ -17,6 +17,7 @@
     <script src="../../js/auth.js" defer></script>
     <script src="../../js/doctor-medical-records.js" defer></script>
     <script src="../../js/doctor-lab-history.js" defer></script>
+    <script src="../../js/doctor-radiology-history.js" defer></script>
 </head>
 
 <body>
@@ -465,7 +466,92 @@
                 </section>
 
 
+                <!-- RADIOLOGY REQUEST HISTORY -->
+                <section class="section-card doctor-lab-history doctor-radiology-history">
 
+                    <div class="lab-history-heading">
+                        <div>
+                            <h3>
+                                <i class="fas fa-x-ray"></i>
+                                Radiology Request History
+                            </h3>
+                            <p>Track imaging requests and view released radiology reports.</p>
+                        </div>
+
+                        <span class="lab-history-count" id="doctorRadiologyRequestCount">
+                            0 Requests
+                        </span>
+                    </div>
+
+                    <div class="lab-history-toolbar">
+                        <input type="search" id="doctorRadiologySearch"
+                            placeholder="Search patient, request ID or examination..."
+                            aria-label="Search radiology requests">
+
+                        <select id="doctorRadiologyStatusFilter">
+                            <option value="all">All Statuses</option>
+                            <option value="pending">Pending</option>
+                            <option value="scheduled">Scheduled</option>
+                            <option value="progress">In Progress</option>
+                            <option value="completed">Completed</option>
+                            <option value="cancelled">Cancelled</option>
+                        </select>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="dashboard-table doctor-lab-history-table">
+                            <thead>
+                                <tr>
+                                    <th>Request ID</th>
+                                    <th>Patient</th>
+                                    <th>Examination</th>
+                                    <th>Request Date</th>
+                                    <th>Priority</th>
+                                    <th>Status</th>
+                                    <th>Report</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="doctorRadiologyHistoryBody">
+                                <tr>
+                                    <td colspan="7" class="empty-message">
+                                        Loading radiology requests...
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- RADIOLOGY REPORT VIEW MODAL -->
+                <div class="doctor-radiology-modal" id="doctorRadiologyReportModal">
+
+                    <div class="doctor-radiology-modal-content">
+
+                        <div class="doctor-radiology-modal-header">
+                            <div>
+                                <h3>Radiology Report</h3>
+                                <p>Patient diagnostic imaging report</p>
+                            </div>
+
+                            <button type="button" id="closeDoctorRadiologyReport">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+
+                        <div id="doctorRadiologyReportContent"></div>
+
+                        <div class="doctor-radiology-modal-actions">
+                            <button type="button" id="closeDoctorRadiologyReportBtn">
+                                Close
+                            </button>
+                            <button type="button" id="printDoctorRadiologyReport">
+                                <i class="fas fa-print"></i> Print Report
+                            </button>
+                        </div>
+
+                    </div>
+                </div>
 
                 <!-- RECORD LIST -->
                 <div class="section-card">

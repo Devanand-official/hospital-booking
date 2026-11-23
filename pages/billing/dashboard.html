@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Billing Dashboard | SemasaCare</title>
+
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/dashboard.css">
+    <link rel="stylesheet" href="../../css/billing/billing-dashboard.css">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <script src="../../js/auth.js" defer></script>
+    <script src="../../js/billing/billing-dashboard.js" defer></script>
+</head>
+
+<body>
+
+    <div class="dashboard-container">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar" id="sidebar">
+
+            <div class="sidebar-brand">
+                <i class="fas fa-heartbeat"></i>
+                <span>SemasaCare</span>
+            </div>
+
+            <div class="sidebar-profile">
+                <div class="profile-icon">
+                    <i class="fas fa-cash-register"></i>
+                </div>
+                <div>
+                    <h3 id="billingName">Billing Staff</h3>
+                    <p>Billing Department</p>
+                </div>
+            </div>
+
+            <nav class="sidebar-menu">
+
+                <p class="menu-heading">MAIN MENU</p>
+
+                <a href="dashboard.html" class="menu-item active">
+                    <i class="fas fa-chart-pie"></i>
+                    <span>Dashboard</span>
+                </a>
+
+                <p class="menu-heading">BILLING</p>
+
+                <a href="patient-billing.html" class="menu-item">
+                    <i class="fas fa-user-injured"></i>
+                    <span>Patient Billing</span>
+                </a>
+
+                <a href="create-invoice.html" class="menu-item">
+                    <i class="fas fa-file-circle-plus"></i>
+                    <span>Create Invoice</span>
+                </a>
+
+                <a href="invoices.html" class="menu-item">
+                    <i class="fas fa-file-invoice"></i>
+                    <span>Invoices</span>
+                </a>
+
+                <a href="payments.html" class="menu-item">
+                    <i class="fas fa-money-bill-wave"></i>
+                    <span>Payments</span>
+                </a>
+
+                <a href="receipts.html" class="menu-item">
+                    <i class="fas fa-receipt"></i>
+                    <span>Receipts</span>
+                </a>
+
+                <p class="menu-heading">MANAGEMENT</p>
+
+                <a href="services.html" class="menu-item">
+                    <i class="fas fa-list-check"></i>
+                    <span>Services & Charges</span>
+                </a>
+
+                <a href="reports.html" class="menu-item">
+                    <i class="fas fa-chart-column"></i>
+                    <span>Billing Reports</span>
+                </a>
+
+            </nav>
+
+            <button class="logout-btn" id="logoutBtn" type="button">
+                <i class="fas fa-sign-out-alt"></i>
+                <span>Logout</span>
+            </button>
+
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+            <header class="top-header">
+
+                <div class="header-left">
+                    <button id="menuToggle" class="menu-toggle" type="button">
+                        <i class="fas fa-bars"></i>
+                    </button>
+
+                    <div>
+                        <h2>Billing Dashboard</h2>
+                        <p>Manage patient invoices and payments</p>
+                    </div>
+                </div>
+
+                <div class="header-profile">
+                    <div class="header-avatar">
+                        <i class="fas fa-cash-register"></i>
+                    </div>
+                    <div>
+                        <h4 id="headerName">Billing Staff</h4>
+                        <span>Billing Department</span>
+                    </div>
+                </div>
+
+            </header>
+
+            <section class="dashboard-content">
+
+                <!-- PAGE HEADING -->
+                <div class="page-heading">
+                    <div>
+                        <h1>Billing Overview</h1>
+                        <p>Monitor OPD invoices, collections and payment verification.</p>
+                    </div>
+
+                    <div class="billing-date" id="billingDate">
+                        <i class="fas fa-calendar-days"></i>
+                        <span>Loading date...</span>
+                    </div>
+                </div>
+
+                <!-- STATISTICS -->
+                <div class="billing-stats-grid">
+
+                    <article class="billing-stat-card">
+                        <div class="billing-stat-icon blue">
+                            <i class="fas fa-file-invoice"></i>
+                        </div>
+                        <div>
+                            <p>Total Invoices</p>
+                            <h2 id="totalInvoices">0</h2>
+                        </div>
+                    </article>
+
+                    <article class="billing-stat-card">
+                        <div class="billing-stat-icon green">
+                            <i class="fas fa-circle-check"></i>
+                        </div>
+                        <div>
+                            <p>Paid Invoices</p>
+                            <h2 id="paidInvoices">0</h2>
+                        </div>
+                    </article>
+
+                    <article class="billing-stat-card">
+                        <div class="billing-stat-icon orange">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div>
+                            <p>Unpaid Invoices</p>
+                            <h2 id="unpaidInvoices">0</h2>
+                        </div>
+                    </article>
+
+                    <article class="billing-stat-card">
+                        <div class="billing-stat-icon teal">
+                            <i class="fas fa-wallet"></i>
+                        </div>
+                        <div>
+                            <p>Total Collection</p>
+                            <h2 id="totalCollection">₹0</h2>
+                        </div>
+                    </article>
+
+                </div>
+
+                <!-- DEPARTMENT PAYMENT TRACKER -->
+                <section class="section-card billing-tracker-section">
+
+                    <div class="section-heading">
+                        <div>
+                            <h3>Department Payment Tracker</h3>
+                            <p>Monitor payment clearance across hospital departments.</p>
+                        </div>
+
+                        <a href="payments.html" class="billing-view-all">
+                            View Payments <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+
+                    <div class="billing-department-grid">
+
+                        <article class="billing-department-card">
+                            <div class="billing-department-icon lab">
+                                <i class="fas fa-flask"></i>
+                            </div>
+                            <div>
+                                <h4>Laboratory</h4>
+                                <p><span id="labPendingCount">0</span> Awaiting Payment</p>
+                            </div>
+                            <a href="payments.html?department=Laboratory" aria-label="View laboratory payments">
+                                <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </article>
+
+                        <article class="billing-department-card">
+                            <div class="billing-department-icon radiology">
+                                <i class="fas fa-x-ray"></i>
+                            </div>
+                            <div>
+                                <h4>Radiology</h4>
+                                <p><span id="radiologyPendingCount">0</span> Awaiting Payment</p>
+                            </div>
+                            <a href="payments.html?department=Radiology" aria-label="View radiology payments">
+                                <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </article>
+
+                        <article class="billing-department-card">
+                            <div class="billing-department-icon pharmacy">
+                                <i class="fas fa-pills"></i>
+                            </div>
+                            <div>
+                                <h4>Pharmacy</h4>
+                                <p><span id="pharmacyPendingCount">0</span> Awaiting Payment</p>
+                            </div>
+                            <a href="payments.html?department=Pharmacy" aria-label="View pharmacy payments">
+                                <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </article>
+
+                    </div>
+
+                </section>
+
+                <!-- RECENT INVOICES -->
+                <section class="section-card">
+
+                    <div class="section-heading">
+                        <div>
+                            <h3>Recent Invoices</h3>
+                            <p>Recently generated patient invoices.</p>
+                        </div>
+
+                        <a href="invoices.html" class="billing-view-all">
+                            View All <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+
+                    <div class="table-responsive">
+
+                        <table class="dashboard-table billing-recent-table">
+
+                            <thead>
+                                <tr>
+                                    <th>Invoice ID</th>
+                                    <th>Patient</th>
+                                    <th>Department</th>
+                                    <th>Date</th>
+                                    <th>Amount</th>
+                                    <th>Payment Status</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="recentInvoicesBody">
+                                <tr>
+                                    <td colspan="6" class="empty-message">
+                                        No invoices available.
+                                    </td>
+                                </tr>
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </section>
+
+            </section>
+
+        </main>
+
+    </div>
+
+</body>
+
+</html>

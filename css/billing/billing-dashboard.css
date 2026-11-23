@@ -1,0 +1,267 @@
+/* ==========================================
+   SEMASACARE - BILLING DASHBOARD
+========================================== */
+
+.billing-date {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 14px;
+    border: 1px solid #dce8eb;
+    border-radius: 8px;
+    color: #315563;
+    background: #fff;
+    font-size: 13px;
+}
+
+/* STATISTICS */
+
+.billing-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    margin: 22px 0;
+}
+
+.billing-stat-card {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 20px;
+    border: 1px solid #e3ecef;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 3px 12px rgba(20, 55, 65, 0.04);
+}
+
+.billing-stat-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    border-radius: 10px;
+    font-size: 19px;
+}
+
+.billing-stat-icon.blue {
+    color: #2563eb;
+    background: #eff6ff;
+}
+
+.billing-stat-icon.green {
+    color: #16a34a;
+    background: #f0fdf4;
+}
+
+.billing-stat-icon.orange {
+    color: #ea580c;
+    background: #fff7ed;
+}
+
+.billing-stat-icon.teal {
+    color: #0d9488;
+    background: #f0fdfa;
+}
+
+.billing-stat-card p {
+    margin: 0 0 7px;
+    color: #71838c;
+    font-size: 13px;
+}
+
+.billing-stat-card h2 {
+    margin: 0;
+    color: #173f4d;
+    font-size: 23px;
+    font-weight: 700;
+}
+
+/* SECTION */
+
+.billing-tracker-section {
+    margin-bottom: 22px;
+}
+
+.billing-view-all {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: #078b8c;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.billing-view-all:hover {
+    color: #075e61;
+}
+
+/* DEPARTMENT TRACKER */
+
+.billing-department-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 20px;
+}
+
+.billing-department-card {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    min-width: 0;
+    padding: 17px;
+    border: 1px solid #e3ecef;
+    border-radius: 10px;
+    background: #fff;
+}
+
+.billing-department-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 43px;
+    height: 43px;
+    flex-shrink: 0;
+    border-radius: 9px;
+    font-size: 17px;
+}
+
+.billing-department-icon.lab {
+    color: #2563eb;
+    background: #eff6ff;
+}
+
+.billing-department-icon.radiology {
+    color: #7c3aed;
+    background: #f5f3ff;
+}
+
+.billing-department-icon.pharmacy {
+    color: #0d9488;
+    background: #f0fdfa;
+}
+
+.billing-department-card h4 {
+    margin: 0 0 6px;
+    color: #173f4d;
+    font-size: 14px;
+}
+
+.billing-department-card p {
+    margin: 0;
+    color: #7b8b93;
+    font-size: 12px;
+}
+
+.billing-department-card p span {
+    color: #d97706;
+    font-weight: 700;
+}
+
+.billing-department-card>a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    margin-left: auto;
+    flex-shrink: 0;
+    border-radius: 7px;
+    color: #078b8c;
+    background: #e8f7f5;
+    text-decoration: none;
+}
+
+/* RECENT INVOICES */
+
+.billing-recent-table {
+    width: 100%;
+    min-width: 800px;
+}
+
+.billing-recent-table th,
+.billing-recent-table td {
+    padding: 13px 14px;
+    vertical-align: middle;
+}
+
+.billing-status {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.billing-status.paid {
+    color: #15803d;
+    background: #dcfce7;
+}
+
+.billing-status.unpaid {
+    color: #b91c1c;
+    background: #fee2e2;
+}
+
+.billing-status.pending {
+    color: #b45309;
+    background: #fef3c7;
+}
+
+.billing-status.failed {
+    color: #991b1b;
+    background: #fee2e2;
+}
+
+.billing-status.refunded {
+    color: #475569;
+    background: #e2e8f0;
+}
+
+.billing-empty {
+    padding: 25px !important;
+    text-align: center;
+    color: #94a3b8;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1100px) {
+    .billing-stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .billing-department-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 650px) {
+    .billing-stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .billing-date {
+        margin-top: 12px;
+    }
+
+    .billing-department-card {
+        padding: 13px;
+    }
+}
+
+/* .top-header {
+    min-height: 85px;
+    padding: 15px 28px;
+    background: var(--rad-white);
+    border-bottom: 1px solid var(--rad-border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+} */
