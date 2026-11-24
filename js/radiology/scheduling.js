@@ -1,7 +1,7 @@
 
 /* ============================================
-   SEMASACARE - RADIOLOGY SCHEDULING
-   File: js/radiology/scheduling.js
+SEMASACARE - RADIOLOGY SCHEDULING
+File: js/radiology/scheduling.js
 ============================================ */
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -78,7 +78,7 @@ document.addEventListener("DOMContentLoaded", () => {
     let selectedScheduleId = null;
 
     /* =====================================
-       AUTHENTICATION
+    AUTHENTICATION
     ===================================== */
 
     if (typeof SemasaAuth === "undefined") {
@@ -104,7 +104,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     /* =====================================
-       GENERAL HELPERS
+    GENERAL HELPERS
     ===================================== */
 
     function escapeHTML(value) {
@@ -224,7 +224,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     /* =====================================
-       LOCAL STORAGE
+    LOCAL STORAGE
     ===================================== */
 
     function readStorage(key) {
@@ -261,7 +261,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     /* =====================================
-       DATE VALIDATION
+    DATE VALIDATION
     ===================================== */
 
     function setMinimumScheduleDate() {
@@ -271,7 +271,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     /* =====================================
-       PRIORITY HELPERS
+    PRIORITY HELPERS
     ===================================== */
 
     function getPriorityClass(priority) {
@@ -288,7 +288,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     /* =====================================
-       STATISTICS
+    STATISTICS
     ===================================== */
 
     function updateStatistics() {
@@ -330,7 +330,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     /* =====================================
-       ACCEPTED REQUESTS
+    ACCEPTED REQUESTS
     ===================================== */
 
     function getAcceptedRequests() {
@@ -375,12 +375,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
         if (filtered.length === 0) {
             elements.acceptedRequestsBody.innerHTML = `
-                <tr>
-                    <td colspan="7" class="empty-message">
-                        No accepted imaging requests awaiting scheduling.
-                    </td>
-                </tr>
-            `;
+                    <tr>
+                        <td colspan="7" class="empty-message">
+                            No accepted imaging requests awaiting scheduling.
+                        </td>
+                    </tr>
+                `;
 
             if (elements.acceptedRequestsNote) {
                 elements.acceptedRequestsNote.textContent =
@@ -399,41 +399,41 @@ document.addEventListener("DOMContentLoaded", () => {
             const requestKey = getRequestKey(request);
 
             return `
-                <tr>
-                    <td><strong>${escapeHTML(requestKey)}</strong></td>
+                    <tr>
+                        <td><strong>${escapeHTML(requestKey)}</strong></td>
 
-                    <td>
-                        <strong>${escapeHTML(getPatientName(request))}</strong>
-                        <br>
-                        <small>ID: ${escapeHTML(getPatientId(request))}</small>
-                    </td>
+                        <td>
+                            <strong>${escapeHTML(getPatientName(request))}</strong>
+                            <br>
+                            <small>ID: ${escapeHTML(getPatientId(request))}</small>
+                        </td>
 
-                    <td>${escapeHTML(getExamination(request))}</td>
+                        <td>${escapeHTML(getExamination(request))}</td>
 
-                    <td>${escapeHTML(getDoctorName(request))}</td>
+                        <td>${escapeHTML(getDoctorName(request))}</td>
 
-                    <td>
-                        <span class="priority-badge ${getPriorityClass(getPriority(request))}">
-                            ${escapeHTML(getPriority(request).toUpperCase())}
-                        </span>
-                    </td>
+                        <td>
+                            <span class="priority-badge ${getPriorityClass(getPriority(request))}">
+                                ${escapeHTML(getPriority(request).toUpperCase())}
+                            </span>
+                        </td>
 
-                    <td>${escapeHTML(formatDate(
+                        <td>${escapeHTML(formatDate(
                 request.acceptedAt || request.requestDate || request.createdAt
             ))}</td>
 
-                    <td>
-                        <button
-                            type="button"
-                            class="schedule-action-btn primary"
-                            data-action="schedule"
-                            data-request-key="${escapeHTML(requestKey)}">
-                            <i class="fas fa-calendar-plus"></i>
-                            Schedule
-                        </button>
-                    </td>
-                </tr>
-            `;
+                        <td>
+                            <button
+                                type="button"
+                                class="schedule-action-btn primary"
+                                data-action="schedule"
+                                data-request-key="${escapeHTML(requestKey)}">
+                                <i class="fas fa-calendar-plus"></i>
+                                Schedule
+                            </button>
+                        </td>
+                    </tr>
+                `;
         }).join("");
 
         if (elements.acceptedRequestsNote) {
@@ -443,7 +443,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     /* =====================================
-       OPEN SCHEDULE MODAL
+    OPEN SCHEDULE MODAL
     ===================================== */
 
     function openScheduleModal(requestKey) {
@@ -502,7 +502,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     /* =====================================
-       CHECK SCHEDULE CONFLICTS
+    CHECK SCHEDULE CONFLICTS
     ===================================== */
 
     function hasScheduleConflict(date, time, room, technician) {
@@ -533,7 +533,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     /* =====================================
-       CREATE SCHEDULE
+    CREATE SCHEDULE
     ===================================== */
 
     function createSchedule(event) {
@@ -645,7 +645,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     /* =====================================
-       SCHEDULE FILTERS
+    SCHEDULE FILTERS
     ===================================== */
 
     function getFilteredSchedules() {
@@ -681,7 +681,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     /* =====================================
-       RENDER SCHEDULES
+    RENDER SCHEDULES
     ===================================== */
 
     function renderSchedules() {
@@ -703,12 +703,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
         if (filtered.length === 0) {
             elements.upcomingSchedulesBody.innerHTML = `
-                <tr>
-                    <td colspan="8" class="empty-message">
-                        No imaging appointments found.
-                    </td>
-                </tr>
-            `;
+                    <tr>
+                        <td colspan="8" class="empty-message">
+                            No imaging appointments found.
+                        </td>
+                    </tr>
+                `;
 
             if (elements.upcomingSchedulesNote) {
                 elements.upcomingSchedulesNote.textContent =
@@ -729,54 +729,54 @@ document.addEventListener("DOMContentLoaded", () => {
             }[status] || "scheduled";
 
             return `
-                <tr>
-                    <td><strong>${escapeHTML(getScheduleId(schedule))}</strong></td>
+                    <tr>
+                        <td><strong>${escapeHTML(getScheduleId(schedule))}</strong></td>
 
-                    <td>
-                        <strong>${escapeHTML(getPatientName(schedule))}</strong>
-                        <br>
-                        <small>ID: ${escapeHTML(getPatientId(schedule))}</small>
-                    </td>
+                        <td>
+                            <strong>${escapeHTML(getPatientName(schedule))}</strong>
+                            <br>
+                            <small>ID: ${escapeHTML(getPatientId(schedule))}</small>
+                        </td>
 
-                    <td>${escapeHTML(getExamination(schedule))}</td>
+                        <td>${escapeHTML(getExamination(schedule))}</td>
 
-                    <td>${escapeHTML(formatDate(schedule.scheduleDate))}</td>
+                        <td>${escapeHTML(formatDate(schedule.scheduleDate))}</td>
 
-                    <td>${escapeHTML(schedule.scheduleTime || "N/A")}</td>
+                        <td>${escapeHTML(schedule.scheduleTime || "N/A")}</td>
 
-                    <td>${escapeHTML(schedule.room || "N/A")}</td>
+                        <td>${escapeHTML(schedule.room || "N/A")}</td>
 
-                    <td>
-                        <span class="schedule-status-badge ${statusClass}">
-                            ${escapeHTML(status.replace(/\b\w/g, letter => letter.toUpperCase()))}
-                        </span>
-                    </td>
+                        <td>
+                            <span class="schedule-status-badge ${statusClass}">
+                                ${escapeHTML(status.replace(/\b\w/g, letter => letter.toUpperCase()))}
+                            </span>
+                        </td>
 
-                    <td>
-                        <div class="schedule-table-actions">
-                            <button
-                                type="button"
-                                class="schedule-action-btn"
-                                data-action="view-schedule"
-                                data-schedule-id="${escapeHTML(getScheduleId(schedule))}">
-                                <i class="fas fa-eye"></i>
-                                View
-                            </button>
-
-                            ${status === "scheduled" ? `
+                        <td>
+                            <div class="schedule-table-actions">
                                 <button
                                     type="button"
                                     class="schedule-action-btn"
-                                    data-action="cancel-schedule"
+                                    data-action="view-schedule"
                                     data-schedule-id="${escapeHTML(getScheduleId(schedule))}">
-                                    <i class="fas fa-times"></i>
-                                    Cancel
+                                    <i class="fas fa-eye"></i>
+                                    View
                                 </button>
-                            ` : ""}
-                        </div>
-                    </td>
-                </tr>
-            `;
+
+                                ${status === "scheduled" ? `
+                                    <button
+                                        type="button"
+                                        class="schedule-action-btn"
+                                        data-action="cancel-schedule"
+                                        data-schedule-id="${escapeHTML(getScheduleId(schedule))}">
+                                        <i class="fas fa-times"></i>
+                                        Cancel
+                                    </button>
+                                ` : ""}
+                            </div>
+                        </td>
+                    </tr>
+                `;
         }).join("");
 
         if (elements.upcomingSchedulesNote) {
@@ -786,7 +786,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     /* =====================================
-       VIEW SCHEDULE DETAILS
+    VIEW SCHEDULE DETAILS
     ===================================== */
 
     function openScheduleDetails(scheduleId) {
@@ -828,7 +828,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     /* =====================================
-       CANCEL SCHEDULE
+    CANCEL SCHEDULE
     ===================================== */
 
     function cancelSchedule(scheduleId) {
@@ -870,7 +870,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     /* =====================================
-       REFRESH PAGE DATA
+    REFRESH PAGE DATA
     ===================================== */
 
     function refreshPage() {
@@ -881,7 +881,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     /* =====================================
-       EVENT LISTENERS
+    EVENT LISTENERS
     ===================================== */
 
     elements.acceptedRequestsBody?.addEventListener("click", event => {
@@ -941,7 +941,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     /* =====================================
-       SIDEBAR
+    SIDEBAR
     ===================================== */
 
     elements.menuToggle?.addEventListener("click", () => {
@@ -981,7 +981,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     /* =====================================
-       CROSS-TAB SYNCHRONIZATION
+    CROSS-TAB SYNCHRONIZATION
     ===================================== */
 
     window.addEventListener("storage", event => {
@@ -1004,7 +1004,7 @@ document.addEventListener("DOMContentLoaded", () => {
     );
 
     /* =====================================
-       INITIALIZE
+    INITIALIZE
     ===================================== */
 
     function initializeSchedulingPage() {

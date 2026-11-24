@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Services & Charges | SemasaCare</title>
+
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/dashboard.css">
+    <link rel="stylesheet" href="../../css/billing/billing-common.css">
+    <link rel="stylesheet" href="../../css/billing/billing-services.css">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <script src="../../js/auth.js" defer></script>
+    <script src="../../js/billing/services.js" defer></script>
+</head>
+
+<body>
+
+    <div class="dashboard-container">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar" id="sidebar">
+
+            <div class="sidebar-brand">
+                <i class="fas fa-heartbeat"></i>
+                <span>SemasaCare</span>
+            </div>
+
+            <div class="sidebar-profile">
+                <div class="profile-icon">
+                    <i class="fas fa-cash-register"></i>
+                </div>
+                <div>
+                    <h3 id="billingName">Billing Staff</h3>
+                    <p>Billing Department</p>
+                </div>
+            </div>
+
+            <nav class="sidebar-menu">
+
+                <p class="menu-heading">MAIN MENU</p>
+
+                <a href="dashboard.html" class="menu-item">
+                    <i class="fas fa-chart-pie"></i>
+                    <span>Dashboard</span>
+                </a>
+
+                <p class="menu-heading">BILLING</p>
+
+                <a href="patient-billing.html" class="menu-item">
+                    <i class="fas fa-user-injured"></i>
+                    <span>Patient Billing</span>
+                </a>
+
+                <a href="create-invoice.html" class="menu-item">
+                    <i class="fas fa-file-circle-plus"></i>
+                    <span>Create Invoice</span>
+                </a>
+
+                <a href="invoices.html" class="menu-item">
+                    <i class="fas fa-file-invoice"></i>
+                    <span>Invoices</span>
+                </a>
+
+                <a href="payments.html" class="menu-item">
+                    <i class="fas fa-money-bill-wave"></i>
+                    <span>Payments</span>
+                </a>
+
+                <a href="receipts.html" class="menu-item">
+                    <i class="fas fa-receipt"></i>
+                    <span>Receipts</span>
+                </a>
+
+                <p class="menu-heading">MANAGEMENT</p>
+
+                <a href="services.html" class="menu-item active">
+                    <i class="fas fa-list-check"></i>
+                    <span>Services & Charges</span>
+                </a>
+
+                <a href="reports.html" class="menu-item">
+                    <i class="fas fa-chart-column"></i>
+                    <span>Billing Reports</span>
+                </a>
+
+            </nav>
+
+            <button class="logout-btn" id="logoutBtn" type="button">
+                <i class="fas fa-sign-out-alt"></i>
+                <span>Logout</span>
+            </button>
+
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+            <header class="top-header">
+
+                <div class="header-left">
+                    <button id="menuToggle" class="menu-toggle" type="button">
+                        <i class="fas fa-bars"></i>
+                    </button>
+
+                    <div>
+                        <h2>Services & Charges</h2>
+                        <p>Manage hospital service prices</p>
+                    </div>
+                </div>
+
+                <div class="header-profile">
+                    <div class="header-avatar">
+                        <i class="fas fa-cash-register"></i>
+                    </div>
+                    <div>
+                        <h4 id="headerName">Billing Staff</h4>
+                        <span>Billing Department</span>
+                    </div>
+                </div>
+
+            </header>
+
+            <section class="dashboard-content">
+
+                <!-- PAGE HEADING -->
+                <div class="page-heading">
+                    <div>
+                        <h1>Services & Charges</h1>
+                        <p>Configure the charges used to generate OPD invoices.</p>
+                    </div>
+
+                    <button type="button" class="billing-primary-btn" id="addServiceBtn">
+                        <i class="fas fa-plus"></i> Add Service
+                    </button>
+                </div>
+
+                <!-- STATISTICS -->
+                <div class="service-stats-grid">
+
+                    <article class="service-stat-card">
+                        <div class="service-stat-icon blue">
+                            <i class="fas fa-list"></i>
+                        </div>
+                        <div>
+                            <p>Total Services</p>
+                            <h2 id="totalServices">0</h2>
+                        </div>
+                    </article>
+
+                    <article class="service-stat-card">
+                        <div class="service-stat-icon green">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div>
+                            <p>Active Services</p>
+                            <h2 id="activeServices">0</h2>
+                        </div>
+                    </article>
+
+                    <article class="service-stat-card">
+                        <div class="service-stat-icon orange">
+                            <i class="fas fa-ban"></i>
+                        </div>
+                        <div>
+                            <p>Inactive Services</p>
+                            <h2 id="inactiveServices">0</h2>
+                        </div>
+                    </article>
+
+                </div>
+
+                <!-- CATEGORY FILTERS -->
+                <section class="section-card">
+
+                    <div class="section-heading">
+                        <div>
+                            <h3>Service Catalog</h3>
+                            <p>Search and manage consultation, laboratory, radiology and pharmacy charges.</p>
+                        </div>
+                    </div>
+
+                    <div class="service-toolbar">
+
+                        <div class="service-search">
+                            <i class="fas fa-search"></i>
+                            <input type="search" id="serviceSearch" placeholder="Search service name or code..."
+                                aria-label="Search services">
+                        </div>
+
+                        <select id="categoryFilter" aria-label="Filter by category">
+                            <option value="all">All Categories</option>
+                            <option value="Consultation">Consultation</option>
+                            <option value="Laboratory">Laboratory</option>
+                            <option value="Radiology">Radiology</option>
+                            <option value="Pharmacy">Pharmacy</option>
+                        </select>
+
+                        <select id="serviceStatusFilter" aria-label="Filter by status">
+                            <option value="all">All Statuses</option>
+                            <option value="active">Active</option>
+                            <option value="inactive">Inactive</option>
+                        </select>
+
+                    </div>
+
+                    <div class="table-responsive">
+
+                        <table class="dashboard-table service-table">
+
+                            <thead>
+                                <tr>
+                                    <th>Service Code</th>
+                                    <th>Service Name</th>
+                                    <th>Category</th>
+                                    <th>Charge</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="servicesTableBody">
+                                <tr>
+                                    <td colspan="6" class="empty-message">
+                                        No services have been added yet.
+                                    </td>
+                                </tr>
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                    <p class="service-table-note">
+                        <i class="fas fa-circle-info"></i>
+                        Inactive services will not be available when creating new invoices.
+                        Existing invoices should retain their original prices.
+                    </p>
+
+                </section>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <!-- ADD / EDIT SERVICE MODAL -->
+    <div class="service-modal" id="serviceModal">
+
+        <div class="service-modal-content">
+
+            <div class="service-modal-header">
+                <div>
+                    <h3 id="serviceModalTitle">Add New Service</h3>
+                    <p>Enter the service details and applicable OPD charge.</p>
+                </div>
+
+                <button type="button" id="closeServiceModal" class="service-modal-close" aria-label="Close">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+
+            <form id="serviceForm">
+
+                <input type="hidden" id="serviceId">
+
+                <div class="service-form-grid">
+
+                    <div class="form-group">
+                        <label for="serviceCode">Service Code *</label>
+                        <input type="text" id="serviceCode" placeholder="e.g. LAB-001" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="serviceName">Service Name *</label>
+                        <input type="text" id="serviceName" placeholder="Enter service name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="serviceCategory">Category *</label>
+                        <select id="serviceCategory" required>
+                            <option value="">Select category</option>
+                            <option value="Consultation">Consultation</option>
+                            <option value="Laboratory">Laboratory</option>
+                            <option value="Radiology">Radiology</option>
+                            <option value="Pharmacy">Pharmacy</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="serviceCharge">Charge (₹) *</label>
+                        <input type="number" id="serviceCharge" min="0" step="0.01" placeholder="Enter charge" required>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="serviceDescription">Description</label>
+                        <textarea id="serviceDescription" rows="3"
+                            placeholder="Optional service description"></textarea>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="serviceStatus">Status</label>
+                        <select id="serviceStatus">
+                            <option value="active">Active</option>
+                            <option value="inactive">Inactive</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <p id="serviceFormMessage" class="form-message" aria-live="polite"></p>
+
+                <div class="service-form-actions">
+
+                    <button type="button" id="cancelServiceBtn" class="billing-secondary-btn">
+                        Cancel
+                    </button>
+
+                    <button type="submit" class="billing-primary-btn">
+                        <i class="fas fa-save"></i> Save Service
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

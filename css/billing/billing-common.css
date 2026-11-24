@@ -1,0 +1,36 @@
+/* ==========================================
+   SEMASACARE BILLING - COMMON STYLES
+========================================== */
+
+.billing-primary-btn,
+.billing-secondary-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 16px;
+    border: 0;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.billing-primary-btn {
+    background: #078b8c;
+    color: #fff;
+}
+
+.billing-primary-btn:hover {
+    background: #076d70;
+}
+
+.billing-secondary-btn {
+    background: #e8eff2;
+    color: #173f4d;
+}
+
+.billing-secondary-btn:hover {
+    background: #dce7eb;
+}

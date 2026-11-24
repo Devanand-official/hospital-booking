@@ -669,11 +669,19 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         // Get selected tests
-        const selectedTests = Array.from(
+        const selectedTestItems = Array.from(
             document.querySelectorAll(
                 'input[name="labTest"]:checked'
             )
-        ).map(input => input.value);
+        ).map(input => ({
+            testId: input.value,
+            testCode: input.value,
+            testName: input.dataset.testName
+        }));
+
+        const selectedTests = selectedTestItems.map(
+            item => item.testName
+        );
 
         if (selectedTests.length === 0) {
 
@@ -735,9 +743,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
             doctorName: currentUser.name || "Doctor",
 
+            // Existing fields retained for Laboratory compatibility
             tests: selectedTests,
-
             testName: selectedTests.join(", "),
+
+            // New fields for Billing integration
+            testItems: selectedTestItems,
+            testIds: selectedTestItems.map(item => item.testId),
 
             priority: labPriority?.value || "Routine",
 
@@ -860,11 +872,19 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         // Get selected examinations
-        const selectedExaminations = Array.from(
+        const selectedExaminationItems = Array.from(
             document.querySelectorAll(
                 'input[name="radiologyExamination"]:checked'
             )
-        ).map(input => input.value);
+        ).map(input => ({
+            examinationId: input.value,
+            examinationCode: input.value,
+            examinationName: input.dataset.examinationName
+        }));
+
+        const selectedExaminations = selectedExaminationItems.map(
+            item => item.examinationName
+        );
 
         if (selectedExaminations.length === 0) {
             radiologyRequestMessage.textContent =
@@ -906,8 +926,15 @@ document.addEventListener("DOMContentLoaded", () => {
             doctorEmail: doctorEmail,
             doctorName: currentUser.name || "Doctor",
 
+            // Existing fields retained for Radiology compatibility
             examinations: selectedExaminations,
             examination: selectedExaminations.join(", "),
+
+            // New fields for Billing integration
+            examinationItems: selectedExaminationItems,
+            examinationIds: selectedExaminationItems.map(
+                item => item.examinationId
+            ),
 
             priority: radiologyPriority?.value || "Routine",
 

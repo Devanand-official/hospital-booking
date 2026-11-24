@@ -265,3 +265,16 @@
     justify-content: space-between;
     gap: 20px;
 } */
+.billing-date {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 12px 15px;
+    background: #e8f7f6;
+    color: #078b8c;
+    border: 1px solid #d1efed;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
