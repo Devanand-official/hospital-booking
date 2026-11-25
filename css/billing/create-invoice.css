@@ -1,0 +1,230 @@
+/* ==========================================
+   SEMASACARE - CREATE INVOICE
+========================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #f4f7f9;
+    font-family: Arial, sans-serif;
+    color: #173f4d;
+}
+
+.billing-page {
+    width: 100%;
+    max-width: 1250px;
+    margin: 0 auto;
+    padding: 0;
+}
+
+.page-header,
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.page-header h1 {
+    margin: 0 0 8px;
+    font-size: 26px;
+}
+
+.page-header p {
+    margin: 0;
+    color: #71818a;
+    font-size: 14px;
+}
+
+.invoice-card {
+    background: #fff;
+    padding: 25px;
+    border-radius: 10px;
+    margin-bottom: 22px;
+    box-shadow: 0 2px 10px rgba(20, 50, 60, 0.05);
+}
+
+.invoice-card h2 {
+    font-size: 18px;
+    margin: 0 0 22px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group label {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 11px 12px;
+    border: 1px solid #d7e1e5;
+    border-radius: 6px;
+    outline: none;
+    font-size: 13px;
+    background: #fff;
+    color: #173f4d;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: #078b8c;
+}
+
+.form-group input[readonly] {
+    background: #f2f5f6;
+}
+
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.invoice-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 750px;
+}
+
+.invoice-table th,
+.invoice-table td {
+    padding: 13px 12px;
+    text-align: left;
+    border-bottom: 1px solid #e8eef0;
+    font-size: 13px;
+}
+
+.invoice-table th {
+    background: #f5f8f9;
+    color: #526a73;
+    font-weight: 600;
+}
+
+.invoice-table select,
+.invoice-table input {
+    width: 100%;
+    min-width: 90px;
+    padding: 9px;
+    border: 1px solid #d7e1e5;
+    border-radius: 5px;
+}
+
+.invoice-table .empty-row td {
+    text-align: center;
+    color: #829198;
+    padding: 25px;
+}
+
+.remove-item-btn {
+    background: #fff0f0;
+    color: #c0392b;
+    border: none;
+    border-radius: 5px;
+    padding: 8px 10px;
+    cursor: pointer;
+}
+
+.invoice-total {
+    max-width: 350px;
+    margin: 25px 0 0 auto;
+}
+
+.invoice-total div {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    font-size: 14px;
+}
+
+.invoice-total .grand-total {
+    border-top: 1px solid #dce5e8;
+    margin-top: 8px;
+    padding-top: 16px;
+    font-size: 17px;
+}
+
+.grand-total strong {
+    color: #078b8c;
+}
+
+.form-message {
+    min-height: 18px;
+    margin: 15px 0 0;
+    font-size: 13px;
+    color: #c0392b;
+}
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin: 25px 0;
+}
+
+.form-actions a {
+    display: inline-flex;
+    align-items: center;
+}
+
+@media (max-width: 700px) {
+    .billing-page {
+        padding: 15px;
+    }
+
+    .page-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .invoice-card {
+        padding: 18px;
+    }
+
+    .section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+.header-profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.header-profile h4 {
+    font-size: 13px;
+    color: #294956;
+    margin-bottom: 4px;
+}
+
+.header-profile span {
+    font-size: 11px;
+    color: #8a9ba3;
+}
+
+@media (max-width: 600px) {
+    .header-profile>div:last-child {
+        display: none;
+    }
+}

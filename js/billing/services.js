@@ -6,7 +6,100 @@
 document.addEventListener("DOMContentLoaded", () => {
 
     const STORAGE_KEY = "semasacareServices";
+    // =====================================
+    // PREDEFINED DEPARTMENT SERVICE CATALOG
+    // =====================================
 
+    const DEPARTMENT_SERVICE_CATALOG = [
+        // LABORATORY
+        {
+            serviceCode: "LAB-001",
+            serviceName: "Complete Blood Count (CBC)",
+            category: "Laboratory"
+        },
+        {
+            serviceCode: "LAB-002",
+            serviceName: "Blood Glucose",
+            category: "Laboratory"
+        },
+        {
+            serviceCode: "LAB-003",
+            serviceName: "HbA1c",
+            category: "Laboratory"
+        },
+        {
+            serviceCode: "LAB-004",
+            serviceName: "Lipid Profile",
+            category: "Laboratory"
+        },
+        {
+            serviceCode: "LAB-005",
+            serviceName: "Liver Function Test (LFT)",
+            category: "Laboratory"
+        },
+        {
+            serviceCode: "LAB-006",
+            serviceName: "Kidney Function Test (KFT)",
+            category: "Laboratory"
+        },
+        {
+            serviceCode: "LAB-007",
+            serviceName: "Thyroid Profile",
+            category: "Laboratory"
+        },
+        {
+            serviceCode: "LAB-008",
+            serviceName: "Urine Routine Examination",
+            category: "Laboratory"
+        },
+        {
+            serviceCode: "LAB-009",
+            serviceName: "Electrolytes",
+            category: "Laboratory"
+        },
+        {
+            serviceCode: "LAB-010",
+            serviceName: "ESR",
+            category: "Laboratory"
+        },
+
+        // RADIOLOGY
+        {
+            serviceCode: "RAD-001",
+            serviceName: "X-Ray",
+            category: "Radiology"
+        },
+        {
+            serviceCode: "RAD-002",
+            serviceName: "Ultrasound",
+            category: "Radiology"
+        },
+        {
+            serviceCode: "RAD-003",
+            serviceName: "CT Scan",
+            category: "Radiology"
+        },
+        {
+            serviceCode: "RAD-004",
+            serviceName: "MRI Scan",
+            category: "Radiology"
+        },
+        {
+            serviceCode: "RAD-005",
+            serviceName: "Mammography",
+            category: "Radiology"
+        },
+        {
+            serviceCode: "RAD-006",
+            serviceName: "Fluoroscopy",
+            category: "Radiology"
+        },
+        {
+            serviceCode: "RAD-007",
+            serviceName: "DEXA Scan",
+            category: "Radiology"
+        }
+    ];
     // =====================================
     // 1. ELEMENTS
     // =====================================
@@ -36,7 +129,58 @@ document.addEventListener("DOMContentLoaded", () => {
     };
 
     let services = getServices();
+    // =====================================
+    // REGISTER DEPARTMENT SERVICES
+    // =====================================
 
+    function registerDepartmentServices() {
+
+        let addedCount = 0;
+
+        DEPARTMENT_SERVICE_CATALOG.forEach(item => {
+
+            const existingService = services.find(
+                service =>
+                    String(service.serviceCode).toUpperCase() ===
+                    item.serviceCode
+            );
+
+            // Preserve existing service and its configured price.
+            if (existingService) {
+                return;
+            }
+
+            services.push({
+                id: item.serviceCode,
+
+                serviceCode: item.serviceCode,
+                serviceName: item.serviceName,
+                category: item.category,
+
+                charge: null,
+                description: "Predefined department service",
+
+                // Keep inactive until Billing assigns a price.
+                status: "inactive",
+
+                catalogSource: "department",
+                catalogLocked: true,
+
+                createdAt: new Date().toISOString(),
+                updatedAt: new Date().toISOString()
+            });
+
+            addedCount++;
+        });
+
+        if (addedCount > 0) {
+            saveServices();
+
+            console.log(
+                `${addedCount} department services registered.`
+            );
+        }
+    }
     // =====================================
     // 2. AUTH PROFILE
     // =====================================
@@ -151,6 +295,10 @@ document.addEventListener("DOMContentLoaded", () => {
         elements.serviceId.value = "";
         elements.serviceStatus.value = "active";
 
+        elements.serviceCode.readOnly = false;
+        elements.serviceName.readOnly = false;
+        elements.serviceCategory.disabled = false;
+
         elements.modalTitle.textContent = "Add New Service";
 
         openModal();
@@ -263,9 +411,14 @@ document.addEventListener("DOMContentLoaded", () => {
             );
 
             row.appendChild(
-                createCell(formatCurrency(service.charge))
+                createCell(
+                    service.charge === null ||
+                        service.charge === undefined ||
+                        service.charge === ""
+                        ? "Price not set"
+                        : formatCurrency(service.charge)
+                )
             );
-
             // STATUS
 
             const statusCell = document.createElement("td");
@@ -349,6 +502,14 @@ document.addEventListener("DOMContentLoaded", () => {
             String(service.serviceCode).toLowerCase() ===
             formData.serviceCode.toLowerCase()
         );
+        if (
+            ["Laboratory", "Radiology"].includes(formData.category)
+        ) {
+            showMessage(
+                "Laboratory and Radiology services are registered automatically. Select an existing service to configure its price."
+            );
+            return;
+        }
 
         if (duplicate) {
 
@@ -391,6 +552,17 @@ document.addEventListener("DOMContentLoaded", () => {
         );
 
         if (!service) return;
+
+        const isDepartmentService =
+            service.catalogLocked === true ||
+            ["Laboratory", "Radiology"].includes(service.category) &&
+            DEPARTMENT_SERVICE_CATALOG.some(
+                item => item.serviceCode === service.serviceCode
+            );
+
+        elements.serviceCode.readOnly = isDepartmentService;
+        elements.serviceName.readOnly = isDepartmentService;
+        elements.serviceCategory.disabled = isDepartmentService;
 
         elements.serviceId.value = service.id;
 
@@ -466,7 +638,21 @@ document.addEventListener("DOMContentLoaded", () => {
         );
 
         if (!service) return;
-
+        if (
+            service.status !== "active" &&
+            (
+                service.charge === null ||
+                service.charge === undefined ||
+                service.charge === "" ||
+                !Number.isFinite(Number(service.charge)) ||
+                Number(service.charge) <= 0
+            )
+        ) {
+            alert(
+                "Please configure a valid service charge before activating this service."
+            );
+            return;
+        }
         const action =
             service.status === "active"
                 ? "deactivate"
@@ -624,6 +810,7 @@ document.addEventListener("DOMContentLoaded", () => {
     // 18. INITIALIZE
     // =====================================
 
+    registerDepartmentServices();
     refreshPage();
 
 });

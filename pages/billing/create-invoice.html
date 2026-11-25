@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Create Invoice | SemasaCare</title>
+
+    <!-- Common Dashboard CSS -->
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/dashboard.css">
+
+    <!-- Billing CSS -->
+    <link rel="stylesheet" href="../../css/billing/billing-common.css">
+    <link rel="stylesheet" href="../../css/billing/create-invoice.css">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <script src="../../js/auth.js" defer></script>
+    <script src="../../js/billing/create-invoice.js" defer></script>
+</head>
+
+<body>
+
+    <div class="dashboard-container">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar" id="sidebar">
+
+            <div class="sidebar-brand">
+                <i class="fas fa-heartbeat"></i>
+                <span>SemasaCare</span>
+            </div>
+
+            <div class="sidebar-profile">
+                <div class="profile-icon">
+                    <i class="fas fa-cash-register"></i>
+                </div>
+
+                <div>
+                    <h3 id="billingName">Billing Staff</h3>
+                    <p>Billing Department</p>
+                </div>
+            </div>
+
+            <nav class="sidebar-menu">
+
+                <p class="menu-heading">MAIN MENU</p>
+
+                <a href="dashboard.html" class="menu-item">
+                    <i class="fas fa-chart-pie"></i>
+                    <span>Dashboard</span>
+                </a>
+
+                <p class="menu-heading">BILLING</p>
+
+                <a href="patient-billing.html" class="menu-item">
+                    <i class="fas fa-user-injured"></i>
+                    <span>Patient Billing</span>
+                </a>
+
+                <a href="create-invoice.html" class="menu-item active">
+                    <i class="fas fa-file-circle-plus"></i>
+                    <span>Create Invoice</span>
+                </a>
+
+                <a href="invoices.html" class="menu-item">
+                    <i class="fas fa-file-invoice"></i>
+                    <span>Invoices</span>
+                </a>
+
+                <a href="payments.html" class="menu-item">
+                    <i class="fas fa-money-bill-wave"></i>
+                    <span>Payments</span>
+                </a>
+
+                <a href="receipts.html" class="menu-item">
+                    <i class="fas fa-receipt"></i>
+                    <span>Receipts</span>
+                </a>
+
+                <p class="menu-heading">MANAGEMENT</p>
+
+                <a href="services.html" class="menu-item">
+                    <i class="fas fa-list-check"></i>
+                    <span>Services & Charges</span>
+                </a>
+
+                <a href="reports.html" class="menu-item">
+                    <i class="fas fa-chart-column"></i>
+                    <span>Billing Reports</span>
+                </a>
+
+            </nav>
+
+            <button class="logout-btn" id="logoutBtn" type="button">
+                <i class="fas fa-sign-out-alt"></i>
+                <span>Logout</span>
+            </button>
+
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+            <!-- TOP HEADER -->
+            <header class="top-header">
+
+                <div class="header-left">
+
+                    <button id="menuToggle" class="menu-toggle" type="button">
+                        <i class="fas fa-bars"></i>
+                    </button>
+
+                    <div>
+                        <h2>Create Invoice</h2>
+                        <p>Generate and manage patient invoices</p>
+                    </div>
+
+                </div>
+
+                <div class="header-profile">
+                    <div class="header-avatar">
+                        <i class="fas fa-cash-register"></i>
+                    </div>
+
+                    <div>
+                        <h4 id="headerName">Billing Staff</h4>
+                        <span>Billing Department</span>
+                    </div>
+                </div>
+
+            </header>
+
+            <!-- PAGE CONTENT -->
+            <section class="dashboard-content">
+
+                <div class="billing-page">
+
+                    <div class="page-header">
+                        <div>
+                            <h1>Create Invoice</h1>
+                            <p>Create a patient invoice by selecting billable services.</p>
+                        </div>
+
+                        <a href="invoices.html" class="billing-secondary-btn">
+                            <i class="fas fa-file-invoice"></i>
+                            View Invoices
+                        </a>
+                    </div>
+
+                    <form id="invoiceForm">
+
+                        <!-- PATIENT INFORMATION -->
+                        <section class="invoice-card">
+
+                            <h2>Patient Information</h2>
+
+                            <div class="form-grid">
+
+                                <div class="form-group">
+                                    <label for="patientSelect">Select Patient *</label>
+                                    <select id="patientSelect" required>
+                                        <option value="">Select a patient</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="patientId">Patient ID</label>
+                                    <input type="text" id="patientId" readonly>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="patientName">Patient Name</label>
+                                    <input type="text" id="patientName" readonly>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="patientPhone">Phone Number</label>
+                                    <input type="text" id="patientPhone" readonly>
+                                </div>
+
+                            </div>
+                        </section>
+
+                        <!-- INVOICE INFORMATION -->
+                        <section class="invoice-card">
+
+                            <h2>Invoice Information</h2>
+
+                            <div class="form-grid">
+
+                                <div class="form-group">
+                                    <label for="invoiceDate">Invoice Date *</label>
+                                    <input type="date" id="invoiceDate" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="billingType">Billing Type *</label>
+                                    <select id="billingType" required>
+                                        <option value="OPD">OPD</option>
+                                        <option value="IPD">IPD</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="department">Department *</label>
+                                    <select id="department" required>
+                                        <option value="">Select department</option>
+                                        <option value="Consultation">Consultation</option>
+                                        <option value="Laboratory">Laboratory</option>
+                                        <option value="Radiology">Radiology</option>
+                                        <option value="Pharmacy">Pharmacy</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="invoiceNotes">Notes</label>
+                                    <input type="text" id="invoiceNotes" placeholder="Optional notes">
+                                </div>
+
+                            </div>
+                        </section>
+
+                        <!-- INVOICE ITEMS -->
+                        <section class="invoice-card">
+
+                            <div class="section-heading">
+                                <h2>Invoice Items</h2>
+
+                                <button type="button" class="billing-primary-btn" id="addItemBtn">
+                                    <i class="fas fa-plus"></i>
+                                    Add Item
+                                </button>
+                            </div>
+
+                            <div class="table-wrapper">
+
+                                <table class="invoice-table">
+
+                                    <thead>
+                                        <tr>
+                                            <th>Service</th>
+                                            <th>Service Code</th>
+                                            <th>Charge</th>
+                                            <th>Quantity</th>
+                                            <th>Amount</th>
+                                            <th>Action</th>
+                                        </tr>
+                                    </thead>
+
+                                    <tbody id="invoiceItemsBody">
+                                        <tr class="empty-row">
+                                            <td colspan="6">
+                                                No invoice items added.
+                                            </td>
+                                        </tr>
+                                    </tbody>
+
+                                </table>
+
+                            </div>
+
+                            <p class="form-message" id="invoiceMessage"></p>
+
+                            <div class="invoice-total">
+
+                                <div>
+                                    <span>Subtotal</span>
+                                    <strong id="invoiceSubtotal">₹0.00</strong>
+                                </div>
+
+                                <div class="grand-total">
+                                    <span>Total Amount</span>
+                                    <strong id="invoiceTotal">₹0.00</strong>
+                                </div>
+
+                            </div>
+
+                        </section>
+
+                        <!-- FORM ACTIONS -->
+                        <div class="form-actions">
+
+                            <a href="dashboard.html" class="billing-secondary-btn">
+                                Cancel
+                            </a>
+
+                            <button type="submit" class="billing-primary-btn" id="saveInvoiceBtn">
+                                <i class="fas fa-save"></i>
+                                Save Invoice
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+</body>
+
+</html>
