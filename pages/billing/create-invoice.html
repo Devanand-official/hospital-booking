@@ -205,7 +205,7 @@
                                     </select>
                                 </div>
 
-                                <div class="form-group">
+                                <!-- <div class="form-group">
                                     <label for="department">Department *</label>
                                     <select id="department" required>
                                         <option value="">Select department</option>
@@ -214,7 +214,7 @@
                                         <option value="Radiology">Radiology</option>
                                         <option value="Pharmacy">Pharmacy</option>
                                     </select>
-                                </div>
+                                </div> -->
 
                                 <div class="form-group">
                                     <label for="invoiceNotes">Notes</label>
@@ -224,49 +224,51 @@
                             </div>
                         </section>
 
+
                         <!-- INVOICE ITEMS -->
                         <section class="invoice-card">
 
                             <div class="section-heading">
-                                <h2>Invoice Items</h2>
+                                <div>
+                                    <h2>Pending Patient Charges</h2>
+                                    <p>Requests and prescriptions are loaded automatically after selecting a patient.
+                                    </p>
+                                </div>
 
-                                <button type="button" class="billing-primary-btn" id="addItemBtn">
-                                    <i class="fas fa-plus"></i>
-                                    Add Item
+                                <button type="button" class="billing-secondary-btn" id="refreshItemsBtn">
+                                    <i class="fas fa-refresh"></i>
+                                    Refresh
                                 </button>
                             </div>
 
+                            <div id="requestSummary" class="form-message">
+                                Select a patient to load pending requests and prescriptions.
+                            </div>
+
                             <div class="table-wrapper">
-
                                 <table class="invoice-table">
-
                                     <thead>
                                         <tr>
-                                            <th>Service</th>
-                                            <th>Service Code</th>
-                                            <th>Charge</th>
+                                            <th>Department</th>
+                                            <th>Service / Medicine</th>
+                                            <th>Reference ID</th>
+                                            <th>Unit Price</th>
                                             <th>Quantity</th>
                                             <th>Amount</th>
-                                            <th>Action</th>
                                         </tr>
                                     </thead>
 
                                     <tbody id="invoiceItemsBody">
                                         <tr class="empty-row">
-                                            <td colspan="6">
-                                                No invoice items added.
-                                            </td>
+                                            <td colspan="6">Select a patient to view billable items.</td>
                                         </tr>
                                     </tbody>
-
                                 </table>
-
                             </div>
 
                             <p class="form-message" id="invoiceMessage"></p>
 
                             <div class="invoice-total">
-
                                 <div>
                                     <span>Subtotal</span>
                                     <strong id="invoiceSubtotal">₹0.00</strong>
@@ -276,10 +278,10 @@
                                     <span>Total Amount</span>
                                     <strong id="invoiceTotal">₹0.00</strong>
                                 </div>
-
                             </div>
 
                         </section>
+
 
                         <!-- FORM ACTIONS -->
                         <div class="form-actions">

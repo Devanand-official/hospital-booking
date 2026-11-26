@@ -1,0 +1,160 @@
+/* Doctor laboratory report view */
+.doctor-lab-report-btn {
+    border: 0;
+    border-radius: 7px;
+    padding: 8px 12px;
+    cursor: pointer;
+    background: #e8f1ff;
+    color: #1556a0;
+    font-weight: 600;
+}
+
+.doctor-lab-report-btn:hover {
+    background: #d8e8ff;
+}
+
+.doctor-lab-report-pending {
+    color: #7b8492;
+    font-size: 13px;
+}
+
+.doctor-lab-report-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1500;
+    background: rgba(15, 23, 42, .58);
+    padding: 24px;
+    overflow-y: auto;
+}
+
+.doctor-lab-report-modal.active {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+}
+
+.doctor-lab-report-modal-content {
+    width: min(900px, 100%);
+    margin: 30px auto;
+    background: #fff;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 18px 50px rgba(0, 0, 0, .2);
+}
+
+.doctor-lab-report-modal-header,
+.doctor-lab-report-modal-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.doctor-lab-report-modal-header {
+    border-bottom: 1px solid #e5e7eb;
+    padding-bottom: 14px;
+}
+
+.doctor-lab-report-modal-header h3 {
+    margin: 0 0 5px;
+}
+
+.doctor-lab-report-modal-header p {
+    margin: 0;
+    color: #6b7280;
+}
+
+.doctor-lab-report-modal-header button {
+    border: 0;
+    background: transparent;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.doctor-lab-report-summary {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px 20px;
+    padding: 16px;
+    margin: 16px 0;
+    background: #f7f9fc;
+    border-radius: 8px;
+}
+
+.doctor-lab-report-summary p,
+.doctor-lab-report-grid p {
+    margin: 5px 0;
+}
+
+.doctor-lab-report-item {
+    border-top: 1px solid #e5e7eb;
+    padding: 16px 0;
+}
+
+.doctor-lab-report-item h4 {
+    margin: 0 0 12px;
+    color: #174a7c;
+}
+
+.doctor-lab-report-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5px 20px;
+}
+
+.doctor-lab-report-notes {
+    margin-top: 12px;
+    padding: 12px;
+    background: #f8fafc;
+    border-radius: 7px;
+}
+
+.doctor-lab-report-notes p {
+    margin: 6px 0 0;
+    white-space: pre-wrap;
+}
+
+.doctor-lab-report-status {
+    color: #18794e;
+    font-weight: 700;
+}
+
+.doctor-lab-report-modal-actions {
+    justify-content: flex-end;
+    border-top: 1px solid #e5e7eb;
+    padding-top: 16px;
+}
+
+.doctor-lab-report-modal-actions button {
+    border: 0;
+    border-radius: 7px;
+    padding: 9px 15px;
+    cursor: pointer;
+}
+
+#closeDoctorLabReportBtn {
+    background: #eef0f3;
+    color: #263445;
+}
+
+#printDoctorLabReport {
+    background: #1556a0;
+    color: #fff;
+}
+
+@media (max-width: 650px) {
+    .doctor-lab-report-modal {
+        padding: 10px;
+    }
+
+    .doctor-lab-report-modal-content {
+        margin: 10px auto;
+        padding: 16px;
+    }
+
+    .doctor-lab-report-summary,
+    .doctor-lab-report-grid {
+        grid-template-columns: 1fr;
+    }
+}

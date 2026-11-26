@@ -156,21 +156,24 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     function generateResultId() {
-        const timestamp = Date.now().toString().slice(-7);
-        return `RAD-RES-${timestamp}`;
+        const uniquePart = (window.crypto && typeof window.crypto.randomUUID === "function")
+            ? window.crypto.randomUUID().split("-")[0].toUpperCase()
+            : `${Date.now().toString(36).toUpperCase()}-${Math.random().toString(36).slice(2, 7).toUpperCase()}`;
+
+        return `RAD-RES-${uniquePart}`;
     }
 
     function getResultForImage(image, results) {
         const scheduleId = getScheduleId(image);
 
         return results.find(result =>
-            String(result.scheduleId || "") === scheduleId
+            result && String(result.scheduleId || "") === scheduleId
         );
     }
 
     function getCompletedImages() {
         return readStorage(IMAGE_KEY).filter(image =>
-            String(image.status || "").toLowerCase() === "completed"
+            String(image.status || "").trim().toLowerCase() === "completed"
         );
     }
 
@@ -217,7 +220,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // PRIORITY BADGE
     function priorityBadge(priority) {
-        const value = String(priority || "Normal").toLowerCase();
+        const value = String(priority || "Normal").toLowerCase().replace(/[^a-z0-9_-]/g, "");
 
         return `
             <span class="result-priority-badge ${escapeHTML(value)}">
@@ -228,7 +231,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // STATUS BADGE
     function statusBadge(status) {
-        const normalized = String(status || "Draft").toLowerCase();
+        const normalized = String(status || "Draft").toLowerCase().replace(/[^a-z0-9_-]/g, "");
 
         return `
             <span class="result-status-badge ${escapeHTML(normalized)}">
@@ -444,11 +447,13 @@ document.addEventListener("DOMContentLoaded", () => {
             ? results[existingIndex]
             : null;
 
+        const generatedResultId = existing?.resultId || generateResultId();
+
         const resultRecord = {
             ...(existing || {}),
 
-            id: existing?.id || generateResultId(),
-            resultId: existing?.resultId || generateResultId(),
+            id: existing?.id || generatedResultId,
+            resultId: generatedResultId,
 
             scheduleId,
             requestId: activeImage.requestId || "",
@@ -471,6 +476,7 @@ document.addEventListener("DOMContentLoaded", () => {
             notes: elements.resultNotes.value.trim(),
 
             status,
+            completedAt: status === "Completed" ? now : (existing?.completedAt || ""),
             createdAt: existing?.createdAt || now,
             updatedAt: now,
             recordedBy: currentUser.name || "Radiology Technician",
@@ -594,13 +600,6 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     });
 
-    // LOGOUT
-    elements.logoutBtn?.addEventListener("click", () => {
-        if (typeof logout === "function") {
-            logout();
-        }
-    });
-
     // CROSS-TAB AND SAME-TAB UPDATES
     window.addEventListener("storage", event => {
         if ([IMAGE_KEY, RESULTS_KEY].includes(event.key)) {
@@ -623,10 +622,14 @@ document.addEventListener("DOMContentLoaded", () => {
 
             if (!confirmed) return;
 
-            // Clear the current login session
-            localStorage.removeItem("semasacareSession");
+            // Prefer the shared authentication logout handler.
+            if (typeof logout === "function") {
+                logout();
+                return;
+            }
 
-            // Redirect from pages/radiology/dashboard.html
+            // Fallback for pages without a shared logout handler.
+            localStorage.removeItem("semasacareSession");
             window.location.replace("../login.html");
         });
     } else {

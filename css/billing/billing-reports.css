@@ -1,0 +1,380 @@
+/* SemasaCare Billing Reports */
+.br-page {
+    display: grid;
+    gap: 20px;
+}
+
+.br-heading,
+.br-card-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.br-heading h1 {
+    margin: 0 0 6px;
+    color: #15394d;
+    font-size: 25px;
+}
+
+.br-heading p,
+.br-card-heading p {
+    margin: 0;
+    color: #748b98;
+    font-size: 13px;
+}
+
+.br-export-btn,
+.br-apply-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border: 0;
+    border-radius: 8px;
+    padding: 12px 16px;
+    color: #fff;
+    background: #078d8f;
+    font: 600 13px inherit;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.br-export-btn:hover,
+.br-apply-btn:hover {
+    background: #067779;
+}
+
+.br-reset-btn {
+    border: 1px solid #d7e3e8;
+    border-radius: 8px;
+    padding: 11px 15px;
+    background: #fff;
+    color: #527082;
+    font: 600 13px inherit;
+    cursor: pointer;
+}
+
+.br-card {
+    min-width: 0;
+    background: #fff;
+    border: 1px solid #e3ebef;
+    border-radius: 13px;
+    padding: 21px;
+    box-shadow: 0 4px 16px rgba(20, 55, 72, .035);
+}
+
+.br-filter-title {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: #21485c;
+    margin-bottom: 15px;
+    font-size: 14px;
+}
+
+.br-filter-title i {
+    color: #078d8f;
+}
+
+.br-filter-row {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr 1fr auto auto;
+    align-items: end;
+    gap: 12px;
+}
+
+.br-field {
+    display: grid;
+    gap: 7px;
+    min-width: 0;
+}
+
+.br-field label {
+    color: #657f8e;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.br-field select,
+.br-field input {
+    width: 100%;
+    min-height: 42px;
+    border: 1px solid #d8e4e9;
+    border-radius: 8px;
+    padding: 0 11px;
+    color: #25495c;
+    background: #fff;
+    font: 13px inherit;
+    outline: none;
+}
+
+.br-field select:focus,
+.br-field input:focus {
+    border-color: #078d8f;
+    box-shadow: 0 0 0 3px rgba(7, 141, 143, .09);
+}
+
+.br-field input:disabled {
+    background: #f3f6f7;
+    color: #9aabb4;
+    cursor: not-allowed;
+}
+
+.br-filter-note {
+    color: #8498a3;
+    font-size: 11px;
+    margin: 12px 0 0;
+}
+
+.br-stat-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.br-stat-card {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    min-width: 0;
+    padding: 17px;
+    border: 1px solid #e3ebef;
+    border-radius: 12px;
+    background: #fff;
+}
+
+.br-stat-icon {
+    display: grid;
+    place-items: center;
+    flex: 0 0 43px;
+    width: 43px;
+    height: 43px;
+    border-radius: 12px;
+    font-size: 17px;
+}
+
+.br-stat-icon.blue {
+    color: #286bdb;
+    background: #eaf1ff;
+}
+
+.br-stat-icon.green {
+    color: #13865c;
+    background: #e4f7ed;
+}
+
+.br-stat-icon.orange {
+    color: #d27a0b;
+    background: #fff2df;
+}
+
+.br-stat-icon.purple {
+    color: #8152d7;
+    background: #f0eaff;
+}
+
+.br-stat-card>div:last-child {
+    display: grid;
+    gap: 5px;
+    min-width: 0;
+}
+
+.br-stat-card span {
+    color: #728895;
+    font-size: 11px;
+}
+
+.br-stat-card strong {
+    color: #15394d;
+    font-size: 19px;
+    white-space: nowrap;
+}
+
+.br-stat-card small {
+    color: #91a1aa;
+    font-size: 10px;
+}
+
+.br-two-column {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.br-card-heading {
+    margin-bottom: 17px;
+}
+
+.br-card-heading h2 {
+    color: #183c50;
+    font-size: 16px;
+    margin: 0 0 5px;
+}
+
+.br-link {
+    color: #07888a;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.br-breakdown {
+    display: grid;
+    gap: 17px;
+}
+
+.br-breakdown-row {
+    display: grid;
+    gap: 7px;
+}
+
+.br-breakdown-label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    color: #426174;
+    font-size: 12px;
+}
+
+.br-breakdown-label strong {
+    color: #173d51;
+    font-size: 12px;
+}
+
+.br-track {
+    height: 8px;
+    overflow: hidden;
+    border-radius: 20px;
+    background: #edf2f4;
+}
+
+.br-track span {
+    display: block;
+    height: 100%;
+    border-radius: 20px;
+    background: #0b9998;
+}
+
+.br-breakdown-row small {
+    color: #91a1aa;
+    font-size: 10px;
+}
+
+.br-empty-breakdown {
+    margin: 0;
+    padding: 20px 5px;
+    text-align: center;
+    color: #91a1aa;
+    font-size: 12px;
+}
+
+.br-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.br-table {
+    width: 100%;
+    min-width: 700px;
+    border-collapse: collapse;
+    font-size: 12px;
+}
+
+.br-table th {
+    padding: 12px 11px;
+    background: #f3f7f8;
+    color: #587382;
+    text-align: left;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.br-table td {
+    padding: 13px 11px;
+    border-bottom: 1px solid #eaf0f2;
+    color: #3b5b6d;
+    white-space: nowrap;
+}
+
+.br-table tbody tr:hover {
+    background: #fbfdfd;
+}
+
+.br-primary {
+    color: #087f83 !important;
+    font-weight: 700;
+}
+
+.br-amount {
+    color: #13865c !important;
+    font-weight: 700;
+}
+
+.br-empty {
+    padding: 26px !important;
+    text-align: center;
+    color: #8b9da6 !important;
+}
+
+.br-disclaimer {
+    margin: 0;
+    color: #8799a3;
+    font-size: 10px;
+    line-height: 1.6;
+}
+
+.br-message {
+    margin: 0;
+    color: #a45d0a;
+    font-size: 12px;
+}
+
+@media(max-width:1100px) {
+    .br-stat-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .br-filter-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .br-apply-btn,
+    .br-reset-btn {
+        min-height: 42px;
+    }
+}
+
+@media(max-width:700px) {
+
+    .br-heading,
+    .br-card-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .br-export-btn {
+        width: 100%;
+    }
+
+    .br-two-column {
+        grid-template-columns: 1fr;
+    }
+
+    .br-card {
+        padding: 16px;
+    }
+}
+
+@media(max-width:430px) {
+    .br-stat-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .br-filter-row {
+        grid-template-columns: 1fr;
+    }
+}

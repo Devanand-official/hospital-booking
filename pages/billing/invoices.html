@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invoices | SemasaCare</title>
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/dashboard.css">
+    <link rel="stylesheet" href="../../css/billing/billing-dashboard.css">
+    <link rel="stylesheet" href="../../css/billing/invoices.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <script src="../../js/auth.js" defer></script>
+    <script src="../../js/billing/invoices.js" defer></script>
+</head>
+
+<body>
+    <div class="dashboard-container">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-brand"><i class="fas fa-heartbeat"></i><span>SemasaCare</span></div>
+            <div class="sidebar-profile">
+                <div class="profile-icon"><i class="fas fa-cash-register"></i></div>
+                <div>
+                    <h3 id="billingName">Billing Staff</h3>
+                    <p>Billing Department</p>
+                </div>
+            </div>
+            <nav class="sidebar-menu">
+                <p class="menu-heading">MAIN MENU</p><a href="dashboard.html" class="menu-item"><i
+                        class="fas fa-chart-pie"></i><span>Dashboard</span></a>
+                <p class="menu-heading">BILLING</p>
+                <a href="patient-billing.html" class="menu-item"><i class="fas fa-user-injured"></i><span>Patient
+                        Billing</span></a>
+                <a href="create-invoice.html" class="menu-item"><i class="fas fa-file-circle-plus"></i><span>Create
+                        Invoice</span></a>
+                <a href="invoices.html" class="menu-item active" aria-current="page"><i
+                        class="fas fa-file-invoice"></i><span>Invoices</span></a>
+                <a href="payments.html" class="menu-item"><i
+                        class="fas fa-money-bill-wave"></i><span>Payments</span></a>
+                <a href="receipts.html" class="menu-item"><i class="fas fa-receipt"></i><span>Receipts</span></a>
+                <p class="menu-heading">MANAGEMENT</p>
+                <a href="services.html" class="menu-item"><i class="fas fa-list-check"></i><span>Services &amp;
+                        Charges</span></a>
+                <a href="reports.html" class="menu-item"><i class="fas fa-chart-column"></i><span>Billing
+                        Reports</span></a>
+            </nav>
+            <button class="logout-btn" id="logoutBtn" type="button"><i
+                    class="fas fa-sign-out-alt"></i><span>Logout</span></button>
+        </aside>
+        <main class="main-content">
+            <header class="top-header">
+                <div class="header-left"><button id="menuToggle" class="menu-toggle" type="button"><i
+                            class="fas fa-bars"></i></button>
+                    <div>
+                        <h2>Invoices</h2>
+                        <p>View and manage generated patient invoices</p>
+                    </div>
+                </div>
+                <div class="header-profile">
+                    <div class="header-avatar"><i class="fas fa-cash-register"></i></div>
+                    <div>
+                        <h4 id="headerName">Billing Staff</h4><span>Billing Department</span>
+                    </div>
+                </div>
+            </header>
+            <section class="dashboard-content invoices-content">
+                <div class="invoices-page-heading">
+                    <div>
+                        <h1>Patient Invoices</h1>
+                        <p>Review invoice details, amounts and current payment status.</p>
+                    </div><a href="create-invoice.html" class="invoices-primary-btn"><i class="fas fa-plus"></i> Create
+                        Invoice</a>
+                </div>
+                <div class="invoice-summary-grid">
+                    <article class="invoice-summary-card">
+                        <div class="invoice-summary-icon blue"><i class="fas fa-file-invoice"></i></div>
+                        <div>
+                            <p>Total Invoices</p>
+                            <h2 id="summaryTotalInvoices">0</h2>
+                        </div>
+                    </article>
+                    <article class="invoice-summary-card">
+                        <div class="invoice-summary-icon green"><i class="fas fa-circle-check"></i></div>
+                        <div>
+                            <p>Paid</p>
+                            <h2 id="summaryPaidInvoices">0</h2>
+                        </div>
+                    </article>
+                    <article class="invoice-summary-card">
+                        <div class="invoice-summary-icon orange"><i class="fas fa-clock"></i></div>
+                        <div>
+                            <p>Unpaid / Partial</p>
+                            <h2 id="summaryPendingInvoices">0</h2>
+                        </div>
+                    </article>
+                    <article class="invoice-summary-card">
+                        <div class="invoice-summary-icon teal"><i class="fas fa-wallet"></i></div>
+                        <div>
+                            <p>Outstanding</p>
+                            <h2 id="summaryOutstanding">₹0.00</h2>
+                        </div>
+                    </article>
+                </div>
+                <section class="section-card invoices-list-card">
+                    <div class="invoices-list-heading">
+                        <div>
+                            <h3>All Invoices</h3>
+                            <p id="invoiceCount">0 invoices found</p>
+                        </div><button type="button" class="invoices-refresh-btn" id="refreshInvoicesBtn"><i
+                                class="fas fa-rotate"></i> Refresh</button>
+                    </div>
+                    <div class="invoices-toolbar">
+                        <div class="invoice-search-box"><i class="fas fa-search"></i><input type="search"
+                                id="invoiceSearch" placeholder="Search invoice ID, patient name or patient ID..."
+                                aria-label="Search invoices"></div>
+                        <select id="departmentFilter" aria-label="Filter department">
+                            <option value="">All Departments</option>
+                            <option>Laboratory</option>
+                            <option>Radiology</option>
+                            <option>Pharmacy</option>
+                            <option>Consultation</option>
+                            <option>Other</option>
+                        </select>
+                        <select id="paymentStatusFilter" aria-label="Filter payment status">
+                            <option value="">All Payment Statuses</option>
+                            <option>Paid</option>
+                            <option>Partial</option>
+                            <option>Unpaid</option>
+                        </select>
+                        <button type="button" class="invoices-clear-btn" id="clearInvoiceFilters">Clear</button>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="dashboard-table invoices-table">
+                            <thead>
+                                <tr>
+                                    <th>Invoice ID</th>
+                                    <th>Patient</th>
+                                    <th>Department</th>
+                                    <th>Invoice Date</th>
+                                    <th>Total Amount</th>
+                                    <th>Paid</th>
+                                    <th>Outstanding</th>
+                                    <th>Payment Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="invoicesTableBody">
+                                <tr>
+                                    <td colspan="9" class="invoice-empty-cell">Loading invoices...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </section>
+        </main>
+    </div>
+    <div class="invoice-modal" id="invoiceDetailsModal" aria-hidden="true">
+        <div class="invoice-modal-backdrop" data-close-modal></div>
+        <section class="invoice-modal-panel" role="dialog" aria-modal="true" aria-labelledby="invoiceModalTitle">
+            <div class="invoice-modal-header">
+                <div>
+                    <h2 id="invoiceModalTitle">Invoice Details</h2>
+                    <p id="modalInvoiceId"></p>
+                </div><button type="button" class="invoice-modal-close" id="closeInvoiceModal" aria-label="Close"><i
+                        class="fas fa-times"></i></button>
+            </div>
+            <div class="invoice-modal-body" id="invoiceDetailsContent"></div>
+            <div class="invoice-modal-actions"><button type="button" class="invoices-secondary-btn"
+                    id="closeInvoiceDetailsBtn">Close</button><button type="button" class="invoices-primary-btn"
+                    id="printInvoiceBtn"><i class="fas fa-print"></i> Print Invoice</button></div>
+        </section>
+    </div>
+</body>
+
+</html>

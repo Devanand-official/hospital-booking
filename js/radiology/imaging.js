@@ -142,6 +142,112 @@ document.addEventListener("DOMContentLoaded", () => {
         })[character]);
     }
 
+
+    /* =====================================
+       BILLING PAYMENT STATUS
+    ===================================== */
+    const INVOICES_KEY = "semasacareInvoices";
+
+    function normalizePaymentName(value) {
+        return String(value || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+    }
+
+    function getRadiologyExaminationNames(record) {
+        if (Array.isArray(record.examinations) && record.examinations.length) {
+            return record.examinations.map(item => {
+                if (typeof item === "string") return item;
+                return item?.examinationName || item?.examination ||
+                    item?.serviceName || item?.testName || item?.name || "";
+            }).filter(Boolean);
+        }
+        const name = record.examination || record.examinationType ||
+            record.scanName || record.testName;
+        return name ? [name] : [];
+    }
+
+    function isRadiologyPaymentExempt(record) {
+        return ["urgent", "critical", "emergency"].includes(
+            String(record.priority || "routine").trim().toLowerCase()
+        );
+    }
+
+    function getRadiologyPaymentStatus(record) {
+        if (isRadiologyPaymentExempt(record)) {
+            return { label: "Urgent – payment bypass", className: "radiology-payment-exempt", fullyPaid: true };
+        }
+
+        let invoices = [];
+        try {
+            const data = JSON.parse(localStorage.getItem(INVOICES_KEY) || "[]");
+            invoices = Array.isArray(data) ? data : [];
+        } catch (error) {
+            console.error("Unable to read billing invoices:", error);
+        }
+
+        const requestId = String(record.requestId || record.radiologyRequestId ||
+            record.request?.requestId || record.request?.id || "");
+        const names = getRadiologyExaminationNames(record);
+        if (!names.length) {
+            return { label: "Unpaid", className: "radiology-payment-unpaid", fullyPaid: false };
+        }
+
+        const items = invoices
+            .filter(invoice => !["cancelled", "void", "deleted"].includes(String(invoice.status || "").toLowerCase()))
+            .flatMap(invoice => Array.isArray(invoice.items) ? invoice.items : [])
+            .filter(item =>
+                normalizePaymentName(item.sourceType) === "radiology" &&
+                String(item.sourceRequestId || item.requestId || "") === requestId
+            );
+
+        let anyPaid = false;
+        let allPaid = true;
+
+        names.forEach(name => {
+            const matching = items.filter(item =>
+                normalizePaymentName(item.sourceItemName || item.itemName || item.description || item.name) ===
+                normalizePaymentName(name)
+            );
+            if (!matching.length) {
+                allPaid = false;
+                return;
+            }
+
+            const total = matching.reduce((sum, item) => {
+                const quantity = Number(item.quantity ?? 1);
+                const unitPrice = Number(item.unitPrice ?? item.rate ?? 0);
+                const explicit = Number(item.total ?? item.lineTotal ?? item.amount);
+                return sum + (Number.isFinite(explicit) && explicit > 0 ? explicit : quantity * unitPrice);
+            }, 0);
+            const paid = matching.reduce((sum, item) => sum + Math.max(0, Number(item.paidAmount || 0)), 0);
+
+            if (paid > 0) anyPaid = true;
+            if (!(total > 0) || paid + 0.009 < total) allPaid = false;
+        });
+
+        if (allPaid) return { label: "Paid", className: "radiology-payment-paid", fullyPaid: true };
+        if (anyPaid) return { label: "Partially Paid", className: "radiology-payment-partial", fullyPaid: false };
+        return { label: "Unpaid", className: "radiology-payment-unpaid", fullyPaid: false };
+    }
+
+    function radiologyPaymentBadgeHTML(record) {
+        const payment = getRadiologyPaymentStatus(record);
+        return `<span class="radiology-payment-badge ${payment.className}">${escapeHTML(payment.label)}</span>`;
+    }
+
+    function injectRadiologyPaymentBadgeStyles() {
+        if (document.getElementById("radiologyPaymentBadgeStyles")) return;
+        const style = document.createElement("style");
+        style.id = "radiologyPaymentBadgeStyles";
+        style.textContent = `
+            .radiology-payment-badge { display:inline-flex; align-items:center; justify-content:center; margin-top:5px; padding:4px 9px; border-radius:999px; font-size:11px; font-weight:700; line-height:1.35; white-space:nowrap; }
+            .radiology-payment-paid { color:#166534; background:#dcfce7; }
+            .radiology-payment-partial { color:#92400e; background:#fef3c7; }
+            .radiology-payment-unpaid { color:#991b1b; background:#fee2e2; }
+            .radiology-payment-exempt { color:#1d4ed8; background:#dbeafe; }
+        `;
+        document.head.appendChild(style);
+    }
+
     function getScheduleId(schedule) {
         return String(schedule.id ?? schedule.scheduleId ?? "");
     }
@@ -266,6 +372,13 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }
 
+    function getSchedulesRequestRecord(schedule) {
+        const requests = getStorageData("semasacareRadiologyRequests");
+        return requests.find(request =>
+            String(request.requestId || request.id || "") === String(schedule.requestId || "")
+        ) || schedule;
+    }
+
     /* -------------------------------------
        IMAGING QUEUE
     ------------------------------------- */
@@ -364,7 +477,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
                     <td>${escapeHTML(schedule.patientName || "—")}</td>
 
-                    <td>${escapeHTML(schedule.examination || "—")}</td>
+                    <td>
+                        ${escapeHTML(schedule.examination || "—")}
+                        <br>${radiologyPaymentBadgeHTML(getSchedulesRequestRecord(schedule))}
+                    </td>
 
                     <td>${formatDate(schedule.scheduleDate)}</td>
 
@@ -460,6 +576,12 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         const status = getStatus(schedule).toLowerCase();
+        const paymentStatus = getRadiologyPaymentStatus(getSchedulesRequestRecord(schedule));
+
+        if (!paymentStatus.fullyPaid) {
+            alert(`Imaging cannot start until full payment is received. Current status: ${paymentStatus.label}.`);
+            return;
+        }
 
         if (status === "cancelled" || status === "completed") {
             alert("This procedure cannot be edited.");
@@ -563,6 +685,13 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         const schedule = schedules[scheduleIndex];
+        const latestPaymentStatus = getRadiologyPaymentStatus(getSchedulesRequestRecord(schedule));
+
+        if (!latestPaymentStatus.fullyPaid) {
+            elements.formMessage.textContent =
+                `Full payment is required before imaging can proceed. Current status: ${latestPaymentStatus.label}.`;
+            return;
+        }
 
         if (getStatus(schedule).toLowerCase() === "cancelled") {
             elements.formMessage.textContent =
@@ -858,6 +987,7 @@ document.addEventListener("DOMContentLoaded", () => {
        INITIALIZE
     ------------------------------------- */
 
+    injectRadiologyPaymentBadgeStyles();
     displayDashboardDate();
     loadImagingPage();
 

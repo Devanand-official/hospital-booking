@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payments | SemasaCare</title>
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/dashboard.css">
+    <link rel="stylesheet" href="../../css/billing/payments.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <script src="../../js/auth.js" defer></script>
+    <script src="../../js/billing/payments.js" defer></script>
+</head>
+
+<body>
+    <div class="dashboard-container">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-brand"><i class="fas fa-heartbeat"></i><span>SemasaCare</span></div>
+            <div class="sidebar-profile">
+                <div class="profile-icon"><i class="fas fa-cash-register"></i></div>
+                <div>
+                    <h3 id="billingName">Billing Staff</h3>
+                    <p>Billing Department</p>
+                </div>
+            </div>
+            <nav class="sidebar-menu">
+                <p class="menu-heading">MAIN MENU</p>
+                <a href="dashboard.html" class="menu-item"><i class="fas fa-chart-pie"></i><span>Dashboard</span></a>
+                <p class="menu-heading">BILLING</p>
+                <a href="patient-billing.html" class="menu-item"><i class="fas fa-user-injured"></i><span>Patient
+                        Billing</span></a>
+                <a href="create-invoice.html" class="menu-item"><i class="fas fa-file-circle-plus"></i><span>Create
+                        Invoice</span></a>
+                <a href="invoices.html" class="menu-item"><i class="fas fa-file-invoice"></i><span>Invoices</span></a>
+                <a href="payments.html" class="menu-item active"><i
+                        class="fas fa-money-bill-wave"></i><span>Payments</span></a>
+                <a href="receipts.html" class="menu-item"><i class="fas fa-receipt"></i><span>Receipts</span></a>
+                <p class="menu-heading">MANAGEMENT</p>
+                <a href="services.html" class="menu-item"><i class="fas fa-list-check"></i><span>Services &
+                        Charges</span></a>
+                <a href="reports.html" class="menu-item"><i class="fas fa-chart-column"></i><span>Billing
+                        Reports</span></a>
+            </nav>
+            <button class="logout-btn" id="logoutBtn" type="button"><i
+                    class="fas fa-sign-out-alt"></i><span>Logout</span></button>
+        </aside>
+
+        <main class="main-content">
+            <header class="top-header">
+                <div class="header-left">
+                    <button id="menuToggle" class="menu-toggle" type="button"><i class="fas fa-bars"></i></button>
+                    <div>
+                        <h2>Payments</h2>
+                        <p>Record and review patient payments</p>
+                    </div>
+                </div>
+                <div class="header-profile">
+                    <div class="header-avatar"><i class="fas fa-cash-register"></i></div>
+                    <div>
+                        <h4 id="headerName">Billing Staff</h4><span>Billing Department</span>
+                    </div>
+                </div>
+            </header>
+
+            <section class="dashboard-content payments-content">
+                <div class="page-heading">
+                    <div>
+                        <h1>Payment Management</h1>
+                        <p>Record full or partial payments against invoice items.</p>
+                    </div>
+                    <a class="payments-primary-link" href="invoices.html"><i class="fas fa-file-invoice"></i> View
+                        Invoices</a>
+                </div>
+
+                <div class="payments-stats">
+                    <article class="payment-stat"><span>Total Received</span><strong
+                            id="totalReceived">₹0.00</strong><small>Recorded payments</small></article>
+                    <article class="payment-stat"><span>Outstanding Balance</span><strong
+                            id="totalOutstanding">₹0.00</strong><small>Across all invoices</small></article>
+                    <article class="payment-stat"><span>Invoices With Balance</span><strong
+                            id="openInvoiceCount">0</strong><small>Unpaid or partially paid</small></article>
+                </div>
+
+                <section class="section-card">
+                    <div class="section-heading payments-toolbar">
+                        <div>
+                            <h3>Invoice Payment Queue</h3>
+                            <p>Select an invoice to record a payment or review its history.</p>
+                        </div>
+                    </div>
+                    <div class="payments-filters">
+                        <div class="payments-search"><i class="fas fa-search"></i><input id="paymentSearch"
+                                type="search" placeholder="Search invoice, patient or patient ID"></div>
+                        <select id="paymentStatusFilter" aria-label="Filter by payment status">
+                            <option value="all">All payment statuses</option>
+                            <option value="Unpaid">Unpaid</option>
+                            <option value="Partially Paid">Partially Paid</option>
+                            <option value="Paid">Paid</option>
+                        </select>
+                        <select id="paymentDepartmentFilter" aria-label="Filter by department">
+                            <option value="all">All departments</option>
+                            <option value="Laboratory">Laboratory</option>
+                            <option value="Radiology">Radiology</option>
+                            <option value="Pharmacy">Pharmacy</option>
+                            <option value="Consultation">Consultation</option>
+                        </select>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="dashboard-table payments-table">
+                            <thead>
+                                <tr>
+                                    <th>Invoice ID</th>
+                                    <th>Patient</th>
+                                    <th>Date</th>
+                                    <th>Total</th>
+                                    <th>Paid</th>
+                                    <th>Balance</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="paymentsTableBody">
+                                <tr>
+                                    <td colspan="8" class="empty-message">Loading invoices...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p class="payments-footnote">Payments are recorded locally in this browser prototype. No payment
+                        gateway is connected.</p>
+                </section>
+            </section>
+        </main>
+    </div>
+
+    <div class="payment-modal-backdrop" id="paymentModal" aria-hidden="true">
+        <section class="payment-modal" role="dialog" aria-modal="true" aria-labelledby="paymentModalTitle">
+            <div class="payment-modal-head">
+                <div>
+                    <h2 id="paymentModalTitle">Record Payment</h2>
+                    <p id="paymentInvoiceMeta">Invoice details</p>
+                </div>
+                <button type="button" class="payment-close" id="closePaymentModal" aria-label="Close">&times;</button>
+            </div>
+            <div id="paymentModalMessage" class="payment-message" role="status"></div>
+            <div class="payment-summary" id="paymentSummary"></div>
+            <h3 class="payment-section-title">Allocate payment to invoice items</h3>
+            <p class="payment-help">Laboratory and Radiology items must be paid in full. Pharmacy allows any
+                whole-number quantity up to the unpaid prescribed balance. Other eligible items can be paid partially.
+            </p>
+            <div class="table-responsive payment-allocation-wrap">
+                <table class="payment-allocation-table">
+                    <thead>
+                        <tr>
+                            <th>Department / Item</th>
+                            <th>Reference</th>
+                            <th>Item Total</th>
+                            <th>Paid</th>
+                            <th>Balance</th>
+                            <th>Quantity / Amount to Pay</th>
+                        </tr>
+                    </thead>
+                    <tbody id="paymentAllocationBody"></tbody>
+                </table>
+            </div>
+            <div class="payment-form-grid">
+                <label>Payment Method
+                    <select id="paymentMethod">
+                        <option value="Cash">Cash</option>
+                        <option value="UPI">UPI</option>
+                        <option value="Card">Card</option>
+                        <option value="Bank Transfer">Bank Transfer</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </label>
+                <label>Transaction / Reference Number
+                    <input id="paymentReference" type="text" maxlength="80" placeholder="Optional for cash">
+                </label>
+                <label>Payment Date<input id="paymentDate" type="date" required></label>
+                <label>Notes<input id="paymentNotes" type="text" maxlength="200" placeholder="Optional"></label>
+            </div>
+            <div class="payment-total-row"><span>Total to receive now</span><strong id="payNowTotal">₹0.00</strong>
+            </div>
+            <div class="payment-modal-actions">
+                <button type="button" class="payment-secondary-btn" id="cancelPayment">Cancel</button>
+                <button type="button" class="payment-submit-btn" id="savePayment"><i class="fas fa-check"></i> Record
+                    Payment</button>
+            </div>
+        </section>
+    </div>
+</body>
+
+</html>

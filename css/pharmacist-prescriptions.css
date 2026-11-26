@@ -351,3 +351,83 @@
         width: 100%;
     }
 }
+
+/* ==========================================
+   PRESCRIPTION TABLE ALIGNMENT FIX
+========================================== */
+
+.table-responsive {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.dashboard-table {
+    width: 100%;
+    min-width: 1050px;
+    border-collapse: collapse;
+    table-layout: auto;
+}
+
+.dashboard-table th,
+.dashboard-table td {
+    padding: 14px 12px;
+    text-align: left;
+    vertical-align: middle;
+    white-space: nowrap;
+}
+
+.dashboard-table th {
+    background: #f4f8f9;
+    color: #52636c;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.dashboard-table td {
+    font-size: 12px;
+    color: #173f4d;
+}
+
+.dashboard-table tbody tr {
+    border-bottom: 1px solid #e8eff1;
+}
+
+.dashboard-table tbody tr:hover {
+    background: #f8fbfc;
+}
+
+/* Payment badges */
+
+.rx-payment-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.rx-payment-paid {
+    color: #15803d;
+    background: #dcfce7;
+}
+
+.rx-payment-partial {
+    color: #92400e;
+    background: #fef3c7;
+}
+
+.rx-payment-unpaid {
+    color: #b91c1c;
+    background: #fee2e2;
+}
+
+/* Keep action buttons aligned */
+
+.dashboard-table td:last-child,
+.dashboard-table th:last-child {
+    text-align: center;
+}

@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Billing Reports | SemasaCare</title>
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/dashboard.css">
+    <link rel="stylesheet" href="../../css/billing/billing-common.css">
+    <link rel="stylesheet" href="../../css/billing/billing-reports.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <script src="../../js/auth.js" defer></script>
+    <script src="../../js/billing/billing-reports.js" defer></script>
+</head>
+
+<body>
+    <div class="dashboard-container">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-brand"><i class="fas fa-heartbeat"></i><span>SemasaCare</span></div>
+            <div class="sidebar-profile">
+                <div class="profile-icon"><i class="fas fa-cash-register"></i></div>
+                <div>
+                    <h3 id="billingName">Billing Staff</h3>
+                    <p>Billing Department</p>
+                </div>
+            </div>
+            <nav class="sidebar-menu">
+                <p class="menu-heading">MAIN MENU</p>
+                <a href="dashboard.html" class="menu-item"><i class="fas fa-chart-pie"></i><span>Dashboard</span></a>
+                <p class="menu-heading">BILLING</p>
+                <a href="patient-billing.html" class="menu-item"><i class="fas fa-user-injured"></i><span>Patient
+                        Billing</span></a>
+                <a href="create-invoice.html" class="menu-item"><i class="fas fa-file-circle-plus"></i><span>Create
+                        Invoice</span></a>
+                <a href="invoices.html" class="menu-item"><i class="fas fa-file-invoice"></i><span>Invoices</span></a>
+                <a href="payments.html" class="menu-item"><i
+                        class="fas fa-money-bill-wave"></i><span>Payments</span></a>
+                <a href="receipts.html" class="menu-item"><i class="fas fa-receipt"></i><span>Receipts</span></a>
+                <p class="menu-heading">MANAGEMENT</p>
+                <a href="services.html" class="menu-item"><i class="fas fa-list-check"></i><span>Services &amp;
+                        Charges</span></a>
+                <a href="reports.html" class="menu-item active"><i class="fas fa-chart-column"></i><span>Billing
+                        Reports</span></a>
+            </nav>
+            <button class="logout-btn" id="logoutBtn" type="button"><i
+                    class="fas fa-sign-out-alt"></i><span>Logout</span></button>
+        </aside>
+
+        <main class="main-content">
+            <header class="top-header">
+                <div class="header-left">
+                    <button id="menuToggle" class="menu-toggle" type="button"><i class="fas fa-bars"></i></button>
+                    <div>
+                        <h2>Billing Reports</h2>
+                        <p>Hospital-wide billing and collection summary</p>
+                    </div>
+                </div>
+                <div class="header-profile">
+                    <div class="header-avatar"><i class="fas fa-chart-column"></i></div>
+                    <div>
+                        <h4 id="headerName">Billing Staff</h4><span>Billing Department</span>
+                    </div>
+                </div>
+            </header>
+
+            <section class="dashboard-content br-page">
+                <div class="br-heading">
+                    <div>
+                        <h1>Billing Reports</h1>
+                        <p>Review collections, outstanding balances and department performance.</p>
+                    </div>
+                    <button type="button" class="br-export-btn" id="exportReport"><i class="fas fa-file-csv"></i> Export
+                        CSV</button>
+                </div>
+
+                <section class="br-card br-filter-card">
+                    <div class="br-filter-title"><i class="fas fa-filter"></i><strong>Report Period</strong></div>
+                    <div class="br-filter-row">
+                        <div class="br-field"><label for="periodFilter">Quick range</label>
+                            <select id="periodFilter">
+                                <option value="all">All time</option>
+                                <option value="today">Today</option>
+                                <option value="7">Last 7 days</option>
+                                <option value="30" selected>Last 30 days</option>
+                                <option value="month">This month</option>
+                                <option value="custom">Custom range</option>
+                            </select>
+                        </div>
+                        <div class="br-field"><label for="startDate">From</label><input type="date" id="startDate">
+                        </div>
+                        <div class="br-field"><label for="endDate">To</label><input type="date" id="endDate"></div>
+                        <button type="button" class="br-apply-btn" id="applyFilters">Apply</button>
+                        <button type="button" class="br-reset-btn" id="resetFilters">Reset</button>
+                    </div>
+                    <p class="br-filter-note" id="periodLabel">Showing the last 30 days.</p>
+                </section>
+
+                <section class="br-stat-grid">
+                    <article class="br-stat-card">
+                        <div class="br-stat-icon blue"><i class="fas fa-indian-rupee-sign"></i></div>
+                        <div><span>Total Collection</span><strong id="totalCollection">₹0.00</strong><small
+                                id="collectionCount">0 transactions</small></div>
+                    </article>
+                    <article class="br-stat-card">
+                        <div class="br-stat-icon green"><i class="fas fa-file-invoice-dollar"></i></div>
+                        <div><span>Total Invoiced</span><strong id="totalInvoiced">₹0.00</strong><small>Invoices in
+                                selected period</small></div>
+                    </article>
+                    <article class="br-stat-card">
+                        <div class="br-stat-icon orange"><i class="fas fa-wallet"></i></div>
+                        <div><span>Outstanding Balance</span><strong id="outstandingBalance">₹0.00</strong><small
+                                id="outstandingCount">0 open invoices</small></div>
+                    </article>
+                    <article class="br-stat-card">
+                        <div class="br-stat-icon purple"><i class="fas fa-file-lines"></i></div>
+                        <div><span>Invoices Created</span><strong id="invoiceCount">0</strong><small>In selected
+                                period</small></div>
+                    </article>
+                </section>
+
+                <section class="br-two-column">
+                    <article class="br-card">
+                        <div class="br-card-heading">
+                            <div>
+                                <h2>Department-wise Collection</h2>
+                                <p>Based on recorded payment allocations.</p>
+                            </div>
+                        </div>
+                        <div id="departmentBreakdown" class="br-breakdown"></div>
+                    </article>
+                    <article class="br-card">
+                        <div class="br-card-heading">
+                            <div>
+                                <h2>Payment Methods</h2>
+                                <p>Collection split by payment method.</p>
+                            </div>
+                        </div>
+                        <div id="methodBreakdown" class="br-breakdown"></div>
+                    </article>
+                </section>
+
+                <section class="br-card">
+                    <div class="br-card-heading">
+                        <div>
+                            <h2>Recent Collections</h2>
+                            <p>Latest payment transactions in the selected period.</p>
+                        </div><a href="receipts.html" class="br-link">View receipts <i
+                                class="fas fa-arrow-right"></i></a>
+                    </div>
+                    <div class="br-table-wrap">
+                        <table class="br-table">
+                            <thead>
+                                <tr>
+                                    <th>Payment ID</th>
+                                    <th>Invoice ID</th>
+                                    <th>Patient</th>
+                                    <th>Date</th>
+                                    <th>Method</th>
+                                    <th>Amount</th>
+                                </tr>
+                            </thead>
+                            <tbody id="recentPaymentsBody">
+                                <tr>
+                                    <td colspan="6" class="br-empty">No collections found.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+                <p class="br-disclaimer">Reports are calculated from local browser records. Outstanding balance is based
+                    on current invoice balances, while collections are filtered by payment transaction date. This
+                    prototype is not an audited accounting ledger.</p>
+                <p id="reportMessage" class="br-message" role="status"></p>
+            </section>
+        </main>
+    </div>
+</body>
+
+</html>

@@ -30,6 +30,23 @@ document.addEventListener("DOMContentLoaded", function () {
     const MEDICINE_KEY = "semasacareMedicines";
     const HISTORY_KEY = "semasacareDispensingHistory";
 
+
+    const paymentBadgeStyle = document.createElement("style");
+    paymentBadgeStyle.textContent = `
+        .rx-payment-badge, .rx-payment-line-status {
+            display:inline-flex; align-items:center; width:fit-content;
+            padding:4px 9px; border-radius:999px; font-size:11px;
+            font-weight:700; line-height:1.4;
+        }
+        .rx-payment-paid { color:#166534; background:#dcfce7; }
+        .rx-payment-partial { color:#92400e; background:#fef3c7; }
+        .rx-payment-unpaid { color:#991b1b; background:#fee2e2; }
+        .rx-payment-line-status { margin-top:6px; }
+    `;
+    document.head.appendChild(paymentBadgeStyle);
+
+    const INVOICES_KEY = "semasacareInvoices";
+
     const tableBody = document.getElementById("prescriptionsTableBody");
     const detailsSection = document.getElementById("prescriptionDetails");
     const infoContainer = document.getElementById("prescriptionInfo");
@@ -67,6 +84,10 @@ document.addEventListener("DOMContentLoaded", function () {
 
     function getHistory() {
         return getArray(HISTORY_KEY);
+    }
+
+    function getInvoices() {
+        return getArray(INVOICES_KEY);
     }
 
     // =====================================
@@ -155,6 +176,99 @@ document.addEventListener("DOMContentLoaded", function () {
             getLineQuantity(line) - getDispensedQuantity(line)
         );
     }
+
+    // Must match the stable line reference created by the Billing invoice.
+    // Existing invoice records use this index-based format.
+    function getPrescriptionLineId(prescriptionId, lineIndex) {
+        return `${prescriptionId}-MED-${lineIndex + 1}`;
+    }
+
+    function getPaidQuantity(prescriptionId, line, lineIndex) {
+        const lineId = getPrescriptionLineId(prescriptionId, lineIndex);
+        const invoices = getInvoices();
+        let paidQuantity = 0;
+
+        invoices.forEach(invoice => {
+            const invoiceStatus = String(
+                invoice.status || invoice.paymentStatus || ""
+            ).toLowerCase();
+
+            if (["cancelled", "canceled", "void"].includes(invoiceStatus)) return;
+
+            (Array.isArray(invoice.items) ? invoice.items : []).forEach(item => {
+                const department = String(
+                    item.department || item.category || item.sourceType || ""
+                ).toLowerCase();
+                const isPharmacyItem = department.includes("pharmacy") ||
+                    String(item.sourceType || "").toLowerCase() === "pharmacy";
+
+                if (!isPharmacyItem) return;
+                if (String(item.prescriptionId || "") !== String(prescriptionId)) return;
+                if (String(item.prescriptionLineId || "") !== lineId) return;
+
+                let itemPaidQuantity;
+                if (item.paidQuantity !== undefined && item.paidQuantity !== null &&
+                    Number.isFinite(Number(item.paidQuantity))) {
+                    itemPaidQuantity = Math.floor(Number(item.paidQuantity));
+                } else {
+                    const unitPrice = Number(item.unitPrice) || 0;
+                    const paidAmount = Number(item.paidAmount) || 0;
+                    itemPaidQuantity = unitPrice > 0
+                        ? Math.floor((paidAmount + 0.009) / unitPrice)
+                        : 0;
+                }
+
+                paidQuantity += Math.max(0, itemPaidQuantity);
+            });
+        });
+
+        return Math.min(getLineQuantity(line), paidQuantity);
+    }
+
+    function getRemainingPaidQuantity(prescriptionId, line, lineIndex) {
+        return Math.max(
+            0,
+            getPaidQuantity(prescriptionId, line, lineIndex) - getDispensedQuantity(line)
+        );
+    }
+
+
+    function getPrescriptionPaymentStatus(prescription) {
+        const lines = Array.isArray(prescription.medicines)
+            ? prescription.medicines
+            : [];
+
+        if (!lines.length) {
+            return { status: "unpaid", label: "Unpaid", className: "rx-payment-unpaid" };
+        }
+
+        let totalPrescribed = 0;
+        let totalPaid = 0;
+
+        lines.forEach((line, index) => {
+            totalPrescribed += getLineQuantity(line);
+            totalPaid += getPaidQuantity(prescription.id, line, index);
+        });
+
+        if (totalPrescribed > 0 && totalPaid >= totalPrescribed) {
+            return { status: "paid", label: "Paid", className: "rx-payment-paid" };
+        }
+
+        if (totalPaid > 0) {
+            return { status: "partial", label: "Partially Paid", className: "rx-payment-partial" };
+        }
+
+        return { status: "unpaid", label: "Unpaid", className: "rx-payment-unpaid" };
+    }
+
+    function createPaymentBadge(prescription) {
+        const payment = getPrescriptionPaymentStatus(prescription);
+        const badge = document.createElement("span");
+        badge.className = `rx-payment-badge ${payment.className}`;
+        badge.textContent = payment.label;
+        return badge;
+    }
+
 
     function getPrescriptionStatus(prescription) {
         const lines = Array.isArray(prescription.medicines)
@@ -271,7 +385,7 @@ document.addEventListener("DOMContentLoaded", function () {
         if (filtered.length === 0) {
             tableBody.innerHTML = `
                 <tr>
-                    <td colspan="7" class="empty-message">
+                    <td colspan="8" class="empty-message">
                         No prescriptions found.
                     </td>
                 </tr>
@@ -305,6 +419,10 @@ document.addEventListener("DOMContentLoaded", function () {
 
                 statusCell.appendChild(badge);
                 row.appendChild(statusCell);
+
+                const paymentCell = document.createElement("td");
+                paymentCell.appendChild(createPaymentBadge(prescription));
+                row.appendChild(paymentCell);
 
                 const actionCell = document.createElement("td");
 
@@ -405,7 +523,9 @@ document.addEventListener("DOMContentLoaded", function () {
             const row = document.createElement("div");
             row.className = "rx-dispense-row";
 
-            const remaining = getRemainingQuantity(line);
+            const prescribedRemaining = getRemainingQuantity(line);
+            const paidQuantity = getPaidQuantity(prescription.id, line, index);
+            const remaining = getRemainingPaidQuantity(prescription.id, line, index);
             const dispensed = getDispensedQuantity(line);
 
             // Prescribed medicine information
@@ -421,9 +541,22 @@ document.addEventListener("DOMContentLoaded", function () {
 
             const quantity = document.createElement("span");
             quantity.textContent =
-                `Prescribed: ${getLineQuantity(line)} | Dispensed: ${dispensed} | Remaining: ${remaining}`;
+                `Prescribed: ${getLineQuantity(line)} | Paid: ${paidQuantity} | Dispensed: ${dispensed} | Paid remaining: ${remaining}`;
 
-            prescribedInfo.append(name, details, quantity);
+            const paymentState = document.createElement("span");
+            paymentState.className = "rx-payment-line-status";
+            if (paidQuantity >= getLineQuantity(line)) {
+                paymentState.textContent = "Payment: Paid";
+                paymentState.classList.add("rx-payment-paid");
+            } else if (paidQuantity > 0) {
+                paymentState.textContent = "Payment: Partially Paid";
+                paymentState.classList.add("rx-payment-partial");
+            } else {
+                paymentState.textContent = "Payment: Unpaid";
+                paymentState.classList.add("rx-payment-unpaid");
+            }
+
+            prescribedInfo.append(name, details, quantity, paymentState);
 
             const selectionWrapper = document.createElement("div");
 
@@ -459,6 +592,9 @@ document.addEventListener("DOMContentLoaded", function () {
             quantityInput.value = String(remaining);
             quantityInput.dataset.lineIndex = index;
             quantityInput.disabled = remaining === 0;
+            quantityInput.title = remaining === 0
+                ? "No paid quantity is available for dispensing."
+                : `You can dispense up to ${remaining} paid unit(s).`;
 
             quantityWrapper.append(quantityLabel, quantityInput);
 
@@ -471,15 +607,15 @@ document.addEventListener("DOMContentLoaded", function () {
             const status = document.createElement("div");
             status.className = "rx-line-status";
 
-            if (remaining === 0) {
+            if (prescribedRemaining === 0) {
                 status.classList.add("done");
                 status.textContent = "Fully dispensed";
-            } else if (dispensed > 0) {
+            } else if (remaining > 0) {
                 status.classList.add("remaining");
-                status.textContent = "Partially dispensed";
+                status.textContent = dispensed > 0 ? "Partially dispensed" : "Paid - Ready to dispense";
             } else {
                 status.classList.add("remaining");
-                status.textContent = "Pending";
+                status.textContent = "Awaiting payment";
             }
 
             statusWrapper.append(statusLabel, status);
@@ -563,6 +699,7 @@ document.addEventListener("DOMContentLoaded", function () {
         addInfoItem("Patient ID", prescription.patientId);
         addInfoItem("Doctor", prescription.doctorName);
         addInfoItem("Prescription Date", formatDate(prescription.prescriptionDate));
+        addInfoItem("Payment Status", getPrescriptionPaymentStatus(prescription).label);
         addInfoItem("Diagnosis", prescription.diagnosis);
         addInfoItem("Follow-up Date", formatDate(prescription.followUpDate));
         addInfoItem(
@@ -627,7 +764,12 @@ document.addEventListener("DOMContentLoaded", function () {
         for (let index = 0; index < prescription.medicines.length; index++) {
 
             const line = prescription.medicines[index];
-            const remaining = getRemainingQuantity(line);
+            const prescribedRemaining = getRemainingQuantity(line);
+            const paidRemaining = getRemainingPaidQuantity(
+                prescription.id,
+                line,
+                index
+            );
 
             const input = inputs.find(
                 item => Number(item.dataset.lineIndex) === index
@@ -644,17 +786,23 @@ document.addEventListener("DOMContentLoaded", function () {
 
             const quantity = Number(input.value);
 
-            if (remaining === 0) {
+            // Unpaid lines are skipped; they cannot be dispensed.
+            if (paidRemaining === 0) {
+                if (Number.isInteger(quantity) && quantity > 0) {
+                    showMessage(`${line.medicineName} has no paid quantity available.`);
+                    return;
+                }
                 continue;
             }
 
             if (
                 !Number.isInteger(quantity) ||
                 quantity <= 0 ||
-                quantity > remaining
+                quantity > paidRemaining ||
+                quantity > prescribedRemaining
             ) {
                 showMessage(
-                    `Enter a valid quantity for ${line.medicineName}. Maximum remaining quantity: ${remaining}.`
+                    `Enter a valid quantity for ${line.medicineName}. Maximum paid quantity available: ${paidRemaining}.`
                 );
                 return;
             }
@@ -691,6 +839,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
             plannedLines.push({
                 lineIndex: index,
+                prescriptionLineId: getPrescriptionLineId(prescription.id, index),
                 inventoryIndex: inventoryIndex,
                 medicine: inventoryMedicine,
                 quantity: quantity
@@ -755,6 +904,7 @@ document.addEventListener("DOMContentLoaded", function () {
                         Math.floor(Math.random() * 100000),
 
                     prescriptionId: prescription.id,
+                    prescriptionLineId: item.prescriptionLineId,
                     patientId: prescription.patientId,
                     patientName: prescription.patientName,
 
@@ -852,7 +1002,8 @@ document.addEventListener("DOMContentLoaded", function () {
     window.addEventListener("storage", function (event) {
         if (
             event.key === PRESCRIPTION_KEY ||
-            event.key === MEDICINE_KEY
+            event.key === MEDICINE_KEY ||
+            event.key === INVOICES_KEY
         ) {
             displayPrescriptions();
 

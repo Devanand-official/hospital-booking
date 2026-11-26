@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Billing | SemasaCare</title>
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/dashboard.css">
+    <link rel="stylesheet" href="../../css/billing/billing-common.css">
+    <link rel="stylesheet" href="../../css/billing/patient-billing.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <script src="../../js/auth.js" defer></script>
+    <script src="../../js/billing/patient-billing.js" defer></script>
+</head>
+
+<body>
+    <div class="dashboard-container">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-brand"><i class="fas fa-heartbeat"></i><span>SemasaCare</span></div>
+            <div class="sidebar-profile">
+                <div class="profile-icon"><i class="fas fa-cash-register"></i></div>
+                <div>
+                    <h3 id="billingName">Billing Staff</h3>
+                    <p>Billing Department</p>
+                </div>
+            </div>
+            <nav class="sidebar-menu">
+                <p class="menu-heading">MAIN MENU</p>
+                <a href="dashboard.html" class="menu-item"><i class="fas fa-chart-pie"></i><span>Dashboard</span></a>
+                <p class="menu-heading">BILLING</p>
+                <a href="patient-billing.html" class="menu-item active"><i class="fas fa-user-injured"></i><span>Patient
+                        Billing</span></a>
+                <a href="create-invoice.html" class="menu-item"><i class="fas fa-file-circle-plus"></i><span>Create
+                        Invoice</span></a>
+                <a href="invoices.html" class="menu-item"><i class="fas fa-file-invoice"></i><span>Invoices</span></a>
+                <a href="payments.html" class="menu-item"><i
+                        class="fas fa-money-bill-wave"></i><span>Payments</span></a>
+                <a href="receipts.html" class="menu-item"><i class="fas fa-receipt"></i><span>Receipts</span></a>
+                <p class="menu-heading">MANAGEMENT</p>
+                <a href="services.html" class="menu-item"><i class="fas fa-list-check"></i><span>Services &amp;
+                        Charges</span></a>
+                <a href="reports.html" class="menu-item"><i class="fas fa-chart-column"></i><span>Billing
+                        Reports</span></a>
+            </nav>
+            <button class="logout-btn" id="logoutBtn" type="button"><i
+                    class="fas fa-sign-out-alt"></i><span>Logout</span></button>
+        </aside>
+
+        <main class="main-content">
+            <header class="top-header">
+                <div class="header-left">
+                    <button id="menuToggle" class="menu-toggle" type="button"><i class="fas fa-bars"></i></button>
+                    <div>
+                        <h2>Patient Billing</h2>
+                        <p>View a patient's invoices, payments and outstanding balance</p>
+                    </div>
+                </div>
+                <div class="header-profile">
+                    <div class="header-avatar"><i class="fas fa-cash-register"></i></div>
+                    <div>
+                        <h4 id="headerName">Billing Staff</h4><span>Billing Department</span>
+                    </div>
+                </div>
+            </header>
+
+            <section class="dashboard-content patient-billing-page">
+                <div class="pb-page-heading">
+                    <div>
+                        <h1>Patient Billing</h1>
+                        <p>Search for a patient to review their complete billing history.</p>
+                    </div>
+                    <a class="pb-secondary-btn" href="create-invoice.html"><i class="fas fa-plus"></i> Create
+                        Invoice</a>
+                </div>
+
+                <section class="pb-card pb-search-card">
+                    <label for="patientSearch">Search Patient</label>
+                    <div class="pb-search-row">
+                        <div class="pb-search-input"><i class="fas fa-search"></i><input id="patientSearch"
+                                type="search" placeholder="Enter patient name, Patient ID or phone number..."
+                                autocomplete="off"></div>
+                        <button type="button" id="clearSearch" class="pb-secondary-btn">Clear</button>
+                    </div>
+                    <div id="patientSearchResults" class="pb-search-results" aria-live="polite"></div>
+                    <p class="pb-help-text">Search results are taken from registered patients and existing billing
+                        records.</p>
+                </section>
+
+                <div id="patientEmptyState" class="pb-empty-state">
+                    <div class="pb-empty-icon"><i class="fas fa-user-magnifying-glass"></i></div>
+                    <h3>Select a patient</h3>
+                    <p>Patient billing details will appear here after you search and select a patient.</p>
+                </div>
+
+                <div id="patientBillingContent" hidden>
+                    <section class="pb-card pb-patient-card">
+                        <div class="pb-patient-heading">
+                            <div><span class="pb-eyebrow">PATIENT PROFILE</span>
+                                <h2 id="selectedPatientName">—</h2>
+                                <p id="selectedPatientMeta">—</p>
+                            </div>
+                            <span class="pb-patient-tag"><i class="fas fa-user-check"></i> Selected Patient</span>
+                        </div>
+                        <div class="pb-patient-details">
+                            <div><span>Patient ID</span><strong id="selectedPatientId">—</strong></div>
+                            <div><span>Phone Number</span><strong id="selectedPatientPhone">—</strong></div>
+                            <div><span>Email</span><strong id="selectedPatientEmail">—</strong></div>
+                        </div>
+                    </section>
+
+                    <section class="pb-stat-grid">
+                        <article class="pb-stat-card">
+                            <div class="pb-stat-icon blue"><i class="fas fa-file-invoice"></i></div>
+                            <div><span>Total Invoiced</span><strong id="patientTotalInvoiced">₹0.00</strong></div>
+                        </article>
+                        <article class="pb-stat-card">
+                            <div class="pb-stat-icon green"><i class="fas fa-circle-check"></i></div>
+                            <div><span>Total Paid</span><strong id="patientTotalPaid">₹0.00</strong></div>
+                        </article>
+                        <article class="pb-stat-card">
+                            <div class="pb-stat-icon orange"><i class="fas fa-wallet"></i></div>
+                            <div><span>Outstanding Balance</span><strong id="patientOutstanding">₹0.00</strong></div>
+                        </article>
+                        <article class="pb-stat-card">
+                            <div class="pb-stat-icon purple"><i class="fas fa-receipt"></i></div>
+                            <div><span>Invoices</span><strong id="patientInvoiceCount">0</strong></div>
+                        </article>
+                    </section>
+
+                    <section class="pb-card">
+                        <div class="pb-section-heading">
+                            <div>
+                                <h2>Invoice History</h2>
+                                <p>All invoices associated with this patient.</p>
+                            </div><a href="invoices.html" class="pb-text-link">View all invoices <i
+                                    class="fas fa-arrow-right"></i></a>
+                        </div>
+                        <div class="pb-table-wrap">
+                            <table class="pb-table">
+                                <thead>
+                                    <tr>
+                                        <th>Invoice ID</th>
+                                        <th>Date</th>
+                                        <th>Billing Type</th>
+                                        <th>Amount</th>
+                                        <th>Paid</th>
+                                        <th>Balance</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="patientInvoicesBody">
+                                    <tr>
+                                        <td colspan="7" class="pb-empty-cell">No invoices found.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+
+                    <section class="pb-card">
+                        <div class="pb-section-heading">
+                            <div>
+                                <h2>Payment History</h2>
+                                <p>Recorded payment transactions for this patient.</p>
+                            </div><a href="receipts.html" class="pb-text-link">Open receipts <i
+                                    class="fas fa-arrow-right"></i></a>
+                        </div>
+                        <div class="pb-table-wrap">
+                            <table class="pb-table">
+                                <thead>
+                                    <tr>
+                                        <th>Payment ID</th>
+                                        <th>Invoice ID</th>
+                                        <th>Date</th>
+                                        <th>Method</th>
+                                        <th>Reference</th>
+                                        <th>Amount</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="patientPaymentsBody">
+                                    <tr>
+                                        <td colspan="6" class="pb-empty-cell">No payments found.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+                    <p id="patientBillingNotice" class="pb-notice" role="status"></p>
+                </div>
+            </section>
+        </main>
+    </div>
+</body>
+
+</html>

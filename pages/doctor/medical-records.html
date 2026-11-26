@@ -11,6 +11,7 @@
     <link rel="stylesheet" href="../../css/dashboard.css">
     <link rel="stylesheet" href="../../css/doctor-medical-records.css">
     <link rel="stylesheet" href="../../css/doctor-medical-records-enhancements.css">
+    <link rel="stylesheet" href="../../css/doctor-lab-results.css">
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
@@ -466,12 +467,13 @@
                                     <th>Request Date</th>
                                     <th>Priority</th>
                                     <th>Status</th>
+                                    <th>Report</th>
                                 </tr>
                             </thead>
 
                             <tbody id="doctorLabHistoryBody">
                                 <tr>
-                                    <td colspan="6" class="empty-message">
+                                    <td colspan="7" class="empty-message">
                                         Loading laboratory requests...
                                     </td>
                                 </tr>
@@ -479,6 +481,27 @@
                         </table>
                     </div>
                 </section>
+
+                <div class="doctor-lab-report-modal" id="doctorLabReportModal">
+                    <div class="doctor-lab-report-modal-content">
+                        <div class="doctor-lab-report-modal-header">
+                            <div>
+                                <h3>Laboratory Report</h3>
+                                <p>Submitted diagnostic test results</p>
+                            </div>
+                            <button type="button" id="closeDoctorLabReport" aria-label="Close report">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                        <div id="doctorLabReportContent"></div>
+                        <div class="doctor-lab-report-modal-actions">
+                            <button type="button" id="closeDoctorLabReportBtn">Close</button>
+                            <button type="button" id="printDoctorLabReport">
+                                <i class="fas fa-print"></i> Print Report
+                            </button>
+                        </div>
+                    </div>
+                </div>
 
 
                 <!-- RADIOLOGY REQUEST HISTORY -->

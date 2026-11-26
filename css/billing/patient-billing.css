@@ -1,0 +1,480 @@
+/* SemasaCare Patient Billing */
+.patient-billing-page {
+    display: grid;
+    gap: 20px;
+}
+
+.pb-page-heading,
+.pb-section-heading,
+.pb-patient-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.pb-page-heading h1 {
+    margin: 0 0 6px;
+    color: #12364a;
+    font-size: 25px;
+}
+
+.pb-page-heading p,
+.pb-section-heading p {
+    margin: 0;
+    color: #6b8292;
+    font-size: 14px;
+}
+
+.pb-card {
+    background: #fff;
+    border: 1px solid #e3ebef;
+    border-radius: 13px;
+    padding: 22px;
+    box-shadow: 0 4px 16px rgba(20, 55, 72, .035);
+    min-width: 0;
+}
+
+.pb-search-card label {
+    display: block;
+    margin-bottom: 9px;
+    color: #24485c;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.pb-search-row {
+    display: flex;
+    gap: 10px;
+}
+
+.pb-search-input {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    flex: 1;
+    border: 1px solid #d7e3e9;
+    border-radius: 9px;
+    padding: 0 14px;
+    min-height: 46px;
+    color: #78909e;
+}
+
+.pb-search-input:focus-within {
+    border-color: #078f91;
+    box-shadow: 0 0 0 3px rgba(8, 143, 145, .1);
+}
+
+.pb-search-input input {
+    width: 100%;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: #17384b;
+    font: inherit;
+    font-size: 14px;
+}
+
+.pb-help-text {
+    color: #8295a1;
+    font-size: 12px;
+    margin: 9px 0 0;
+}
+
+.pb-secondary-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border: 1px solid #d7e4e9;
+    border-radius: 8px;
+    padding: 11px 15px;
+    background: #fff;
+    color: #087f83;
+    text-decoration: none;
+    font: 600 13px inherit;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.pb-secondary-btn:hover {
+    background: #eefafa;
+    border-color: #9ed5d4;
+}
+
+.pb-search-results {
+    display: grid;
+    gap: 7px;
+    margin-top: 12px;
+}
+
+.pb-patient-result {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    text-align: left;
+    border: 1px solid #e6edf0;
+    border-radius: 9px;
+    padding: 11px 13px;
+    background: #fbfdfe;
+    cursor: pointer;
+    color: #1c4053;
+}
+
+.pb-patient-result:hover {
+    border-color: #0b9998;
+    background: #f2fbfb;
+}
+
+.pb-result-avatar {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 9px;
+    color: #087f83;
+    background: #e4f6f5;
+}
+
+.pb-result-main {
+    display: grid;
+    gap: 3px;
+    flex: 1;
+}
+
+.pb-result-main strong {
+    font-size: 13px;
+}
+
+.pb-result-main small {
+    color: #78909e;
+    font-size: 11px;
+}
+
+.pb-result-arrow {
+    color: #8da2ad;
+    font-size: 12px;
+}
+
+.pb-no-results {
+    color: #7a8f9b;
+    padding: 12px 2px;
+    font-size: 13px;
+}
+
+.pb-empty-state {
+    text-align: center;
+    padding: 48px 20px;
+    border: 1px dashed #cbdce3;
+    border-radius: 13px;
+    background: #fbfdfe;
+}
+
+.pb-empty-state[hidden],
+#patientBillingContent[hidden] {
+    display: none !important;
+}
+
+.pb-empty-icon {
+    display: grid;
+    place-items: center;
+    margin: 0 auto 13px;
+    width: 54px;
+    height: 54px;
+    border-radius: 15px;
+    background: #e8f6f6;
+    color: #078b8d;
+    font-size: 22px;
+}
+
+.pb-empty-state h3 {
+    margin: 0 0 7px;
+    color: #24485c;
+}
+
+.pb-empty-state p {
+    margin: 0;
+    color: #8295a1;
+    font-size: 13px;
+}
+
+.pb-patient-card {
+    border-left: 4px solid #078f91;
+}
+
+.pb-eyebrow {
+    color: #078f91;
+    font-size: 10px;
+    letter-spacing: 1.2px;
+    font-weight: 700;
+}
+
+.pb-patient-heading h2 {
+    margin: 5px 0;
+    color: #17384b;
+    font-size: 21px;
+}
+
+.pb-patient-heading p {
+    margin: 0;
+    color: #718896;
+    font-size: 13px;
+}
+
+.pb-patient-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    border-radius: 20px;
+    padding: 8px 11px;
+    background: #e8f7f3;
+    color: #16805c;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.pb-patient-details {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 19px;
+}
+
+.pb-patient-details div {
+    display: grid;
+    gap: 5px;
+    padding: 12px;
+    border-radius: 8px;
+    background: #f5f8f9;
+    min-width: 0;
+}
+
+.pb-patient-details span,
+.pb-stat-card span {
+    color: #718896;
+    font-size: 11px;
+}
+
+.pb-patient-details strong {
+    color: #1d4053;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.pb-stat-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.pb-stat-card {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 17px;
+    border: 1px solid #e3ebef;
+    border-radius: 12px;
+    background: #fff;
+    min-width: 0;
+}
+
+.pb-stat-card>div:last-child {
+    display: grid;
+    gap: 6px;
+    min-width: 0;
+}
+
+.pb-stat-card strong {
+    color: #12394e;
+    font-size: 20px;
+    white-space: nowrap;
+}
+
+.pb-stat-icon {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    flex: 0 0 42px;
+}
+
+.pb-stat-icon.blue {
+    color: #2769df;
+    background: #eaf1ff;
+}
+
+.pb-stat-icon.green {
+    color: #13865c;
+    background: #e5f7ee;
+}
+
+.pb-stat-icon.orange {
+    color: #d77a08;
+    background: #fff3df;
+}
+
+.pb-stat-icon.purple {
+    color: #8254d9;
+    background: #f1eaff;
+}
+
+.pb-section-heading {
+    margin-bottom: 17px;
+}
+
+.pb-section-heading h2 {
+    margin: 0 0 5px;
+    color: #17384b;
+    font-size: 17px;
+}
+
+.pb-text-link {
+    color: #078b8d;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.pb-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.pb-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 760px;
+    font-size: 12px;
+}
+
+.pb-table th {
+    padding: 12px 11px;
+    text-align: left;
+    background: #f3f7f8;
+    color: #526f7f;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.pb-table td {
+    padding: 13px 11px;
+    border-bottom: 1px solid #eaf0f2;
+    color: #36566a;
+    white-space: nowrap;
+}
+
+.pb-table tbody tr:hover {
+    background: #fbfdfd;
+}
+
+.pb-primary-cell {
+    color: #087f83 !important;
+    font-weight: 700;
+}
+
+.pb-paid {
+    color: #13865c !important;
+    font-weight: 600;
+}
+
+.pb-balance {
+    color: #c16a0b !important;
+    font-weight: 600;
+}
+
+.pb-status {
+    display: inline-block;
+    padding: 5px 9px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.pb-status.paid {
+    color: #13865c;
+    background: #e4f7ed;
+}
+
+.pb-status.partially-paid {
+    color: #9b650c;
+    background: #fff3dc;
+}
+
+.pb-status.unpaid {
+    color: #bd4c43;
+    background: #ffeded;
+}
+
+.pb-empty-cell {
+    text-align: center;
+    color: #8195a0 !important;
+    padding: 25px !important;
+}
+
+.pb-notice {
+    margin: 0;
+    color: #8195a0;
+    font-size: 11px;
+}
+
+@media (max-width:1100px) {
+    .pb-stat-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width:650px) {
+
+    .pb-page-heading,
+    .pb-section-heading,
+    .pb-patient-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .pb-search-row {
+        flex-direction: column;
+    }
+
+    .pb-secondary-btn {
+        width: 100%;
+    }
+
+    .pb-patient-details {
+        grid-template-columns: 1fr;
+    }
+
+    .pb-stat-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 9px;
+    }
+
+    .pb-stat-card {
+        padding: 12px;
+        gap: 9px;
+    }
+
+    .pb-stat-icon {
+        width: 35px;
+        height: 35px;
+        flex-basis: 35px;
+    }
+
+    .pb-stat-card strong {
+        font-size: 16px;
+    }
+
+    .pb-card {
+        padding: 16px;
+    }
+}
+
+@media (max-width:390px) {
+    .pb-stat-grid {
+        grid-template-columns: 1fr;
+    }
+}

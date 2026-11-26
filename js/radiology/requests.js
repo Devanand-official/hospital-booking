@@ -38,7 +38,6 @@ document.addEventListener("DOMContentLoaded", () => {
         detailInstructions: document.getElementById("detailInstructions"),
 
         acceptButton: document.getElementById("acceptRequestBtn"),
-        rejectButton: document.getElementById("rejectRequestBtn"),
         modalNote: document.getElementById("requestModalNote"),
 
         sidebar: document.getElementById("sidebar"),
@@ -50,6 +49,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
     let requests = [];
     let selectedRequestId = null;
+
+    // Radiology technicians should review and schedule doctor requests,
+    // not reject them. Remove the legacy Reject button if it still exists in HTML.
+    document.getElementById("rejectRequestBtn")?.remove();
 
     /* -------------------------------------
        AUTHENTICATION
@@ -531,13 +534,9 @@ document.addEventListener("DOMContentLoaded", () => {
             elements.acceptButton.style.display = isPending ? "" : "none";
         }
 
-        if (elements.rejectButton) {
-            elements.rejectButton.style.display = isPending ? "" : "none";
-        }
-
         if (elements.modalNote) {
             elements.modalNote.textContent = isPending
-                ? "Review the request before accepting or rejecting it."
+                ? "Review the request before accepting it for scheduling."
                 : `Current status: ${getStatusLabel(status)}.`;
         }
 
@@ -591,43 +590,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     /* -------------------------------------
-       REJECT REQUEST
-    ------------------------------------- */
-
-    function rejectRequest() {
-        if (!selectedRequestId) return;
-
-        const request = requests.find(item =>
-            getRequestId(item) === selectedRequestId
-        );
-
-        if (!request) return;
-
-        const status = getStatus(request);
-
-        if (!["pending", "awaiting review"].includes(status)) {
-            alert("Only pending requests can be rejected.");
-            return;
-        }
-
-        const confirmed = window.confirm(
-            "Are you sure you want to reject this imaging request?"
-        );
-
-        if (!confirmed) return;
-
-        request.status = "Rejected";
-        request.rejectedAt = new Date().toISOString();
-        request.rejectedBy = currentUser.name || currentUser.email;
-
-        saveRequests();
-        closeRequestModal();
-        loadRequests();
-
-        alert("Imaging request rejected.");
-    }
-
-    /* -------------------------------------
        EVENT LISTENERS
     ------------------------------------- */
 
@@ -648,7 +610,6 @@ document.addEventListener("DOMContentLoaded", () => {
     elements.closeModal?.addEventListener("click", closeRequestModal);
 
     elements.acceptButton?.addEventListener("click", acceptRequest);
-    elements.rejectButton?.addEventListener("click", rejectRequest);
 
     elements.modal?.addEventListener("click", event => {
         if (event.target === elements.modal) {

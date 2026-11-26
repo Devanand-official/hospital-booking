@@ -90,6 +90,17 @@ document.addEventListener("DOMContentLoaded", () => {
     };
 
 
+
+    const paymentBadgeStyle = document.createElement("style");
+    paymentBadgeStyle.textContent = `
+        .lab-payment-badge { display:inline-flex; align-items:center; margin-top:5px; padding:3px 8px; border-radius:999px; font-size:11px; font-weight:700; line-height:1.4; }
+        .lab-payment-badge.payment-paid { color:#166534; background:#dcfce7; }
+        .lab-payment-badge.payment-partial { color:#92400e; background:#fef3c7; }
+        .lab-payment-badge.payment-unpaid { color:#991b1b; background:#fee2e2; }
+        .lab-payment-badge.payment-exempt { color:#1d4ed8; background:#dbeafe; }
+    `;
+    document.head.appendChild(paymentBadgeStyle);
+
     /* =========================================
        4. GENERAL HELPERS
     ========================================= */
@@ -235,6 +246,196 @@ document.addEventListener("DOMContentLoaded", () => {
             sample.collectedAt?.split("T")[0] ||
             ""
         );
+    }
+
+
+
+    /* =========================================
+       LAB PAYMENT VERIFICATION
+    ========================================= */
+
+    const INVOICES_KEY = "semasacareInvoices";
+
+    function normalizeLabName(value) {
+        return String(value || "").trim().toLowerCase()
+            .replace(/[_-]+/g, " ")
+            .replace(/\s+/g, " ");
+    }
+
+    function isPaymentExemptRequest(request) {
+        const priority = String(request?.priority || request?.urgency || request?.severity || "")
+            .trim().toLowerCase();
+        return ["urgent", "critical", "emergency"].includes(priority);
+    }
+
+    function getLabRequestTestNames(request) {
+        const raw = request?.tests || request?.testNames || request?.investigations;
+        if (Array.isArray(raw) && raw.length) {
+            return raw.map(item => {
+                if (typeof item === "string") return item.trim();
+                return String(item?.name || item?.testName || item?.label || "").trim();
+            }).filter(Boolean);
+        }
+
+        const direct = request?.testName || request?.test || request?.testType ||
+            request?.investigation || request?.testTitle;
+        if (direct && typeof direct === "object") {
+            const name = direct.name || direct.testName || direct.label;
+            return name ? [String(name).trim()] : [];
+        }
+        return direct ? [String(direct).trim()] : [];
+    }
+
+    function getLabPaymentCheckForSample(sample) {
+        const requests = getRequests();
+        const requestId = String(getRequestId(sample));
+        const request = requests.find(item =>
+            String(item.requestId || item.labRequestId || item.id || item.orderId || "") === requestId
+        );
+
+        if (!request) {
+            return { allowed: false, message: "The original Lab request could not be found. Please ask the Lab supervisor to verify it." };
+        }
+
+        if (isPaymentExemptRequest(request)) {
+            return { allowed: true, exempt: true };
+        }
+
+        let invoices = [];
+        try {
+            const parsed = JSON.parse(localStorage.getItem(INVOICES_KEY) || "[]");
+            invoices = Array.isArray(parsed) ? parsed : [];
+        } catch (error) {
+            console.error("Unable to read billing invoices:", error);
+        }
+
+        const testNames = getLabRequestTestNames(request);
+        if (!testNames.length) {
+            return { allowed: false, message: "The requested Lab test names could not be identified. Ask Billing to verify the invoice." };
+        }
+
+        const matchingItems = invoices
+            .filter(invoice => String(invoice.status || "").toLowerCase() !== "cancelled")
+            .flatMap(invoice => Array.isArray(invoice.items) ? invoice.items : [])
+            .filter(item =>
+                normalizeLabName(item.sourceType) === "laboratory" &&
+                String(item.sourceRequestId || item.requestId || "") === requestId
+            );
+
+        const unpaid = [];
+        testNames.forEach(testName => {
+            const matching = matchingItems.filter(item =>
+                normalizeLabName(item.sourceItemName || item.itemName || item.description || item.name) === normalizeLabName(testName)
+            );
+
+            if (!matching.length) {
+                unpaid.push(`${testName} (not invoiced)`);
+                return;
+            }
+
+            const total = matching.reduce((sum, item) => {
+                const quantity = Number(item.quantity ?? 1);
+                const unitPrice = Number(item.unitPrice ?? item.rate ?? 0);
+                const explicitTotal = Number(item.total ?? item.lineTotal ?? item.amount);
+                const lineTotal = Number.isFinite(explicitTotal) && explicitTotal > 0
+                    ? explicitTotal
+                    : quantity * unitPrice;
+                return sum + lineTotal;
+            }, 0);
+
+            const paid = matching.reduce((sum, item) => sum + Number(item.paidAmount || 0), 0);
+            if (!(total > 0) || paid + 0.009 < total) {
+                unpaid.push(`${testName} (₹${Math.max(0, total - paid).toFixed(2)} due)`);
+            }
+        });
+
+        return unpaid.length
+            ? { allowed: false, message: `Full payment is required before normal Lab processing. Pending: ${unpaid.join(", ")}. Please contact Billing.` }
+            : { allowed: true, exempt: false };
+    }
+
+
+    function getLabPaymentStatusForSample(sample) {
+        const requests = getRequests();
+        const requestId = String(getRequestId(sample));
+        const request = requests.find(item =>
+            String(item.requestId || item.labRequestId || item.id || item.orderId || "") === requestId
+        );
+
+        if (!request) {
+            return { status: "Unpaid", label: "Unpaid", className: "payment-unpaid" };
+        }
+        if (isPaymentExemptRequest(request)) {
+            return { status: "Exempt", label: "Urgent – payment bypass", className: "payment-exempt" };
+        }
+
+        let invoices = [];
+        try {
+            const parsed = JSON.parse(localStorage.getItem(INVOICES_KEY) || "[]");
+            invoices = Array.isArray(parsed) ? parsed : [];
+        } catch (error) {
+            console.error("Unable to read billing invoices:", error);
+        }
+
+        const testNames = getLabRequestTestNames(request);
+        if (!testNames.length) {
+            return { status: "Unpaid", label: "Unpaid", className: "payment-unpaid" };
+        }
+
+        const items = invoices
+            .filter(invoice => String(invoice.status || "").toLowerCase() !== "cancelled")
+            .flatMap(invoice => Array.isArray(invoice.items) ? invoice.items : [])
+            .filter(item =>
+                normalizeLabName(item.sourceType) === "laboratory" &&
+                String(item.sourceRequestId || item.requestId || "") === requestId
+            );
+
+        let anyPaid = false;
+        let allFullyPaid = true;
+
+        testNames.forEach(testName => {
+            const matching = items.filter(item =>
+                normalizeLabName(item.sourceItemName || item.itemName || item.description || item.name) === normalizeLabName(testName)
+            );
+            if (!matching.length) {
+                allFullyPaid = false;
+                return;
+            }
+
+            const total = matching.reduce((sum, item) => {
+                const quantity = Number(item.quantity ?? 1);
+                const unitPrice = Number(item.unitPrice ?? item.rate ?? 0);
+                const explicitTotal = Number(item.total ?? item.lineTotal ?? item.amount);
+                const lineTotal = Number.isFinite(explicitTotal) && explicitTotal > 0
+                    ? explicitTotal : quantity * unitPrice;
+                return sum + lineTotal;
+            }, 0);
+            const paid = matching.reduce((sum, item) => sum + Number(item.paidAmount || 0), 0);
+            if (paid > 0) anyPaid = true;
+            if (!(total > 0) || paid + 0.009 < total) allFullyPaid = false;
+        });
+
+        if (allFullyPaid) {
+            return { status: "Paid", label: "Paid", className: "payment-paid" };
+        }
+        if (anyPaid) {
+            return { status: "Partial", label: "Partially Paid", className: "payment-partial" };
+        }
+        return { status: "Unpaid", label: "Unpaid", className: "payment-unpaid" };
+    }
+
+    function paymentBadgeHTMLForSample(sample) {
+        const payment = getLabPaymentStatusForSample(sample);
+        return `<span class="lab-payment-badge ${payment.className}">${escapeHTML(payment.label)}</span>`;
+    }
+
+    function requireLabPaymentForSample(sample) {
+        const result = getLabPaymentCheckForSample(sample);
+        if (!result.allowed) {
+            alert(result.message);
+            return false;
+        }
+        return true;
     }
 
 
@@ -439,7 +640,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
                     <td>
                         <span class="test-name">
-                            ${escapeHTML(getTestName(sample))}
+                            ${escapeHTML(getTestName(sample))}<br>${paymentBadgeHTMLForSample(sample)}
                         </span>
                     </td>
 
@@ -650,6 +851,8 @@ document.addEventListener("DOMContentLoaded", () => {
             return;
         }
 
+        if (!requireLabPaymentForSample(sample)) return;
+
         elements.form?.reset();
 
         if (elements.sampleId) {
@@ -851,6 +1054,9 @@ document.addEventListener("DOMContentLoaded", () => {
         const status = elements.processingStatus.value;
 
         const sample = samples[sampleIndex];
+
+        // Re-check at save time so a stale modal cannot bypass payment verification.
+        if (!requireLabPaymentForSample(sample)) return;
 
         sample.processingStatus = status;
 

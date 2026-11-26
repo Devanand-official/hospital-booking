@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Receipts | SemasaCare</title>
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/dashboard.css">
+    <link rel="stylesheet" href="../../css/billing/receipts.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <script src="../../js/auth.js" defer></script>
+    <script src="../../js/billing/receipts.js" defer></script>
+</head>
+
+<body>
+    <div class="dashboard-container">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-brand"><i class="fas fa-heartbeat"></i><span>SemasaCare</span></div>
+            <div class="sidebar-profile">
+                <div class="profile-icon"><i class="fas fa-cash-register"></i></div>
+                <div>
+                    <h3 id="billingName">Billing Staff</h3>
+                    <p>Billing Department</p>
+                </div>
+            </div>
+            <nav class="sidebar-menu">
+                <p class="menu-heading">MAIN MENU</p>
+                <a href="dashboard.html" class="menu-item"><i class="fas fa-chart-pie"></i><span>Dashboard</span></a>
+                <p class="menu-heading">BILLING</p>
+                <a href="patient-billing.html" class="menu-item"><i class="fas fa-user-injured"></i><span>Patient
+                        Billing</span></a>
+                <a href="create-invoice.html" class="menu-item"><i class="fas fa-file-circle-plus"></i><span>Create
+                        Invoice</span></a>
+                <a href="invoices.html" class="menu-item"><i class="fas fa-file-invoice"></i><span>Invoices</span></a>
+                <a href="payments.html" class="menu-item"><i
+                        class="fas fa-money-bill-wave"></i><span>Payments</span></a>
+                <a href="receipts.html" class="menu-item active"><i class="fas fa-receipt"></i><span>Receipts</span></a>
+                <p class="menu-heading">MANAGEMENT</p>
+                <a href="services.html" class="menu-item"><i class="fas fa-list-check"></i><span>Services &
+                        Charges</span></a>
+                <a href="reports.html" class="menu-item"><i class="fas fa-chart-column"></i><span>Billing
+                        Reports</span></a>
+            </nav>
+            <button class="logout-btn" id="logoutBtn" type="button"><i
+                    class="fas fa-sign-out-alt"></i><span>Logout</span></button>
+        </aside>
+
+        <main class="main-content">
+            <header class="top-header">
+                <div class="header-left">
+                    <button id="menuToggle" class="menu-toggle" type="button"><i class="fas fa-bars"></i></button>
+                    <div>
+                        <h2>Receipts</h2>
+                        <p>View and print patient payment receipts</p>
+                    </div>
+                </div>
+                <div class="header-profile">
+                    <div class="header-avatar"><i class="fas fa-cash-register"></i></div>
+                    <div>
+                        <h4 id="headerName">Billing Staff</h4><span>Billing Department</span>
+                    </div>
+                </div>
+            </header>
+
+            <section class="dashboard-content receipts-content">
+                <div class="page-heading">
+                    <div>
+                        <h1>Payment Receipts</h1>
+                        <p>Receipts are generated from successfully recorded payment transactions.</p>
+                    </div>
+                    <a class="receipts-link" href="payments.html"><i class="fas fa-money-bill-wave"></i> Go to
+                        Payments</a>
+                </div>
+
+                <div class="receipts-stats">
+                    <article class="receipt-stat"><span>Total Receipts</span><strong
+                            id="receiptCount">0</strong><small>Recorded transactions</small></article>
+                    <article class="receipt-stat"><span>Total Received</span><strong
+                            id="receiptTotal">₹0.00</strong><small>Sum of receipt amounts</small></article>
+                    <article class="receipt-stat"><span>Latest Receipt</span><strong
+                            id="latestReceipt">—</strong><small>Most recent transaction</small></article>
+                </div>
+
+                <section class="section-card">
+                    <div class="section-heading">
+                        <div>
+                            <h3>Receipt Register</h3>
+                            <p>Search, review and print payment receipts.</p>
+                        </div>
+                    </div>
+                    <div class="receipts-filters">
+                        <div class="receipts-search"><i class="fas fa-search"></i><input id="receiptSearch"
+                                type="search" placeholder="Search receipt, invoice or patient"></div>
+                        <select id="receiptMethodFilter" aria-label="Filter by payment method">
+                            <option value="all">All payment methods</option>
+                            <option value="Cash">Cash</option>
+                            <option value="UPI">UPI</option>
+                            <option value="Card">Card</option>
+                            <option value="Bank Transfer">Bank Transfer</option>
+                            <option value="Other">Other</option>
+                        </select>
+                        <input id="receiptDateFilter" type="date" aria-label="Filter by payment date">
+                    </div>
+                    <div class="table-responsive">
+                        <table class="dashboard-table receipts-table">
+                            <thead>
+                                <tr>
+                                    <th>Receipt ID</th>
+                                    <th>Invoice ID</th>
+                                    <th>Patient</th>
+                                    <th>Payment Date</th>
+                                    <th>Method</th>
+                                    <th>Amount</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="receiptsTableBody">
+                                <tr>
+                                    <td colspan="7" class="empty-message">Loading receipts...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p class="receipts-note">Receipts are based on local browser payment records. They are not tax
+                        invoices or gateway-confirmed payment documents.</p>
+                </section>
+            </section>
+        </main>
+    </div>
+
+    <div class="receipt-modal-backdrop" id="receiptModal" aria-hidden="true">
+        <section class="receipt-modal" role="dialog" aria-modal="true" aria-labelledby="receiptModalTitle">
+            <div class="receipt-modal-toolbar">
+                <h2 id="receiptModalTitle">Payment Receipt</h2>
+                <div><button type="button" id="printReceiptBtn" class="receipt-print-btn"><i class="fas fa-print"></i>
+                        Print</button><button type="button" id="closeReceiptModal" class="receipt-close"
+                        aria-label="Close">&times;</button></div>
+            </div>
+            <div id="receiptPaper" class="receipt-paper"></div>
+        </section>
+    </div>
+</body>
+
+</html>
