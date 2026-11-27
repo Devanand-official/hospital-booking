@@ -100,15 +100,15 @@ document.addEventListener("DOMContentLoaded", function () {
         const address = document.getElementById("address").value.trim();
         const emergencyContact = document.getElementById("emergencyContact").value.trim();
 
-        if (!name || !email || !phone || !dob || !gender || !address) {
+        if (!name || !phone || !dob || !gender || !address) {
             showMessage("Please complete all required fields.", "error");
             return;
         }
 
-        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-            showMessage("Please enter a valid email address.", "error");
-            return;
-        }
+        // if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        //     showMessage("Please enter a valid email address.", "error");
+        //     return;
+        // }
 
         if (!/^\d{10}$/.test(phone)) {
             showMessage("Phone number must contain exactly 10 digits.", "error");

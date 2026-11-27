@@ -12,6 +12,8 @@
     <link rel="stylesheet" href="../../css/doctor-medical-records.css">
     <link rel="stylesheet" href="../../css/doctor-medical-records-enhancements.css">
     <link rel="stylesheet" href="../../css/doctor-lab-results.css">
+    <link rel="stylesheet" href="../../css/doctor-history-date-filters.css">
+    <link rel="stylesheet" href="../../css/doctor-radiology-history-status.css">
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
@@ -443,7 +445,7 @@
                         <span class="lab-history-count" id="doctorLabRequestCount">0 Requests</span>
                     </div>
 
-                    <div class="lab-history-toolbar">
+                    <div class="lab-history-toolbar doctor-history-toolbar">
                         <input type="search" id="doctorLabSearch" placeholder="Search patient, request ID or test..."
                             aria-label="Search laboratory requests">
 
@@ -455,6 +457,15 @@
                             <option value="completed">Completed</option>
                             <option value="cancelled">Cancelled</option>
                         </select>
+
+                        <div class="doctor-history-date-range">
+                            <label for="doctorLabDateFrom">From</label>
+                            <input type="date" id="doctorLabDateFrom" aria-label="Laboratory request date from">
+                            <label for="doctorLabDateTo">To</label>
+                            <input type="date" id="doctorLabDateTo" aria-label="Laboratory request date to">
+                            <button type="button" id="doctorLabDateClear"
+                                class="doctor-history-clear-btn">Clear</button>
+                        </div>
                     </div>
 
                     <div class="table-responsive">
@@ -521,7 +532,7 @@
                         </span>
                     </div>
 
-                    <div class="lab-history-toolbar">
+                    <div class="lab-history-toolbar doctor-history-toolbar">
                         <input type="search" id="doctorRadiologySearch"
                             placeholder="Search patient, request ID or examination..."
                             aria-label="Search radiology requests">
@@ -534,6 +545,15 @@
                             <option value="completed">Completed</option>
                             <option value="cancelled">Cancelled</option>
                         </select>
+
+                        <div class="doctor-history-date-range">
+                            <label for="doctorRadiologyDateFrom">From</label>
+                            <input type="date" id="doctorRadiologyDateFrom" aria-label="Radiology request date from">
+                            <label for="doctorRadiologyDateTo">To</label>
+                            <input type="date" id="doctorRadiologyDateTo" aria-label="Radiology request date to">
+                            <button type="button" id="doctorRadiologyDateClear"
+                                class="doctor-history-clear-btn">Clear</button>
+                        </div>
                     </div>
 
                     <div class="table-responsive">

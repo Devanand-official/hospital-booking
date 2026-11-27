@@ -381,3 +381,13 @@
     width: 100%;
     overflow-x: auto !important;
 }
+
+.lab-status-badge.accepted {
+    background: #e8f1ff;
+    color: #1556a0;
+}
+
+.lab-status-badge.released {
+    background: #e4f6ec;
+    color: #087443;
+}

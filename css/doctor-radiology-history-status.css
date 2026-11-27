@@ -1,0 +1,63 @@
+/* Doctor Medical Records - Radiology Request History
+   Uses the exact markup class emitted by doctor-radiology-history.js:
+   <span class="lab-status-badge STATUS">...</span>
+*/
+
+.doctor-radiology-history .lab-status-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 5px 9px;
+    border: 0;
+    border-radius: 20px;
+    font-family: inherit;
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 1.4;
+    white-space: nowrap;
+}
+
+/* Pending */
+.doctor-radiology-history .lab-status-badge.pending {
+    color: #b87917;
+    background: #fff3dc;
+}
+
+/* Accepted and Scheduled */
+.doctor-radiology-history .lab-status-badge.accepted,
+.doctor-radiology-history .lab-status-badge.scheduled {
+    color: #3478b8;
+    background: #e8f2fc;
+}
+
+/* In Progress */
+.doctor-radiology-history .lab-status-badge.progress {
+    color: #7656b2;
+    background: #f0eaff;
+}
+
+/* Completed and Report Released */
+.doctor-radiology-history .lab-status-badge.completed,
+.doctor-radiology-history .lab-status-badge.released {
+    color: #218653;
+    background: #e3f5eb;
+}
+
+/* Cancelled and Rejected */
+.doctor-radiology-history .lab-status-badge.cancelled,
+.doctor-radiology-history .lab-status-badge.rejected {
+    color: #c34d4a;
+    background: #fdebea;
+}
+
+/* Accepted - Teal */
+.doctor-radiology-history .lab-status-badge.accepted {
+    color: #087f8c;
+    background: #abf8f8;
+}
+
+/* Scheduled - Blue */
+.doctor-radiology-history .lab-status-badge.scheduled {
+    color: #3478b8;
+    background: #e8f2fc;
+}

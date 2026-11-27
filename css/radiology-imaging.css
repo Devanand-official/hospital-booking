@@ -683,3 +683,72 @@
         display: none;
     }
 }
+
+/* ==========================================
+   IMAGING QUEUE - SCHEDULE DATE FILTER
+========================================== */
+
+.imaging-table-toolbar {
+    flex-wrap: wrap;
+}
+
+.imaging-date-filter {
+    display: flex;
+    flex: 1 1 100%;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 9px;
+    margin-top: 2px;
+}
+
+.imaging-date-filter label {
+    color: #526b76;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.imaging-date-filter input[type="date"] {
+    min-width: 150px;
+    height: 42px;
+    padding: 0 10px;
+    border: 1px solid #dfe7e9;
+    border-radius: 7px;
+    background: #ffffff;
+    color: #526b76;
+    font-family: inherit;
+    font-size: 12px;
+    outline: none;
+}
+
+.imaging-date-filter input[type="date"]:focus {
+    border-color: #078b91;
+}
+
+.imaging-date-clear-btn {
+    min-height: 42px;
+    padding: 0 13px;
+    border: 1px solid #dce7e9;
+    border-radius: 7px;
+    background: #ffffff;
+    color: #087f91;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.imaging-date-clear-btn:hover {
+    background: #edf8f8;
+    border-color: #078b91;
+}
+
+@media (max-width: 600px) {
+    .imaging-date-filter {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .imaging-date-filter input[type="date"],
+    .imaging-date-clear-btn {
+        width: 100%;
+    }
+}

@@ -216,11 +216,10 @@ document.addEventListener("DOMContentLoaded", () => {
                             class="doctor-action"
                             data-action="edit"
                             data-id="${escapeHTML(doctor.id)}"
-                            title="${
-                              profileCompleted
-                                ? "Edit Profile"
-                                : "Complete Profile"
-                            }">
+                            title="${profileCompleted
+            ? "Edit Profile"
+            : "Complete Profile"
+          }">
 
                             <i class="fas fa-edit"></i>
 
@@ -500,7 +499,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   if (addDoctorBtn) {
     addDoctorBtn.addEventListener("click", () => {
-      window.location.href = "../user-management.html";
+      window.location.href = "user-management.html";
     });
   }
 

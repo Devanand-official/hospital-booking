@@ -19,6 +19,9 @@ document.addEventListener("DOMContentLoaded", () => {
         search: document.getElementById("requestSearch"),
         statusFilter: document.getElementById("statusFilter"),
         priorityFilter: document.getElementById("priorityFilter"),
+        dateFrom: document.getElementById("requestDateFrom"),
+        dateTo: document.getElementById("requestDateTo"),
+        clearDateFilter: document.getElementById("clearRequestDateFilter"),
         refreshButton: document.getElementById("refreshRequests"),
 
         tableBody: document.getElementById("requestsTableBody"),
@@ -154,6 +157,22 @@ document.addEventListener("DOMContentLoaded", () => {
 
     function getStatus(request) {
         return String(request.status || "Pending").trim().toLowerCase();
+    }
+
+    function getRequestDateKey(request) {
+        const value = getRequestDate(request);
+        if (!value) return "";
+
+        const raw = String(value).trim();
+        if (/^\\d{4}-\\d{2}-\\d{2}$/.test(raw)) return raw;
+
+        const parsed = new Date(raw);
+        if (Number.isNaN(parsed.getTime())) return "";
+
+        const year = parsed.getFullYear();
+        const month = String(parsed.getMonth() + 1).padStart(2, "0");
+        const day = String(parsed.getDate()).padStart(2, "0");
+        return `${year}-${month}-${day}`;
     }
 
     function formatDate(dateValue) {
@@ -341,6 +360,9 @@ document.addEventListener("DOMContentLoaded", () => {
             elements.priorityFilter?.value || "all"
         ).toLowerCase();
 
+        const fromDate = elements.dateFrom?.value || "";
+        const toDate = elements.dateTo?.value || "";
+
         return requests.filter(request => {
             const searchableText = [
                 getRequestId(request),
@@ -369,7 +391,14 @@ document.addEventListener("DOMContentLoaded", () => {
                 selectedPriority === "all" ||
                 priority === selectedPriority;
 
-            return matchesSearch && matchesStatus && matchesPriority;
+            const requestDate = getRequestDateKey(request);
+            const matchesDate =
+                (!fromDate && !toDate) ||
+                (Boolean(requestDate) &&
+                    (!fromDate || requestDate >= fromDate) &&
+                    (!toDate || requestDate <= toDate));
+
+            return matchesSearch && matchesStatus && matchesPriority && matchesDate;
         });
     }
 
@@ -604,6 +633,14 @@ document.addEventListener("DOMContentLoaded", () => {
     elements.search?.addEventListener("input", renderRequests);
     elements.statusFilter?.addEventListener("change", renderRequests);
     elements.priorityFilter?.addEventListener("change", renderRequests);
+    elements.dateFrom?.addEventListener("change", renderRequests);
+    elements.dateTo?.addEventListener("change", renderRequests);
+
+    elements.clearDateFilter?.addEventListener("click", () => {
+        if (elements.dateFrom) elements.dateFrom.value = "";
+        if (elements.dateTo) elements.dateTo.value = "";
+        renderRequests();
+    });
 
     elements.refreshButton?.addEventListener("click", loadRequests);
 

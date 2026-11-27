@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Appointment | SemasaCare</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <link rel="stylesheet" href="../css/reception-appointments.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="dashboard-container">
+        <aside class="sidebar">
+            <div class="sidebar-brand"><i class="fas fa-heartbeat"></i><span>SemasaCare</span></div>
+            <div class="sidebar-profile">
+                <div class="profile-icon"><i class="fas fa-user-tie"></i></div>
+                <div>
+                    <h3 id="staffName">Staff</h3>
+                    <p id="staffRole">Receptionist</p>
+                </div>
+            </div>
+            <nav class="sidebar-menu">
+                <p class="menu-heading">MAIN MENU</p>
+                <a href="dashboards/receptionist-dashboard.html" class="menu-item"><i
+                        class="fas fa-chart-pie"></i><span>Dashboard</span></a>
+                <a href="manage-appointments.html" class="menu-item"><i class="fas fa-calendar-check"></i><span>Manage
+                        Appointments</span></a>
+                <a href="patient-registration.html" class="menu-item"><i class="fas fa-user-plus"></i><span>Register
+                        Patient</span></a>
+                <a href="patient-list.html" class="menu-item"><i class="fas fa-user-injured"></i><span>Patient
+                        Records</span></a>
+                <a href="doctors.html" class="menu-item"><i class="fas fa-user-doctor"></i><span>Doctors</span></a>
+                <p class="menu-heading">RECEPTION SERVICES</p>
+                <a href="reception-appointments.html" class="menu-item active"><i
+                        class="fas fa-calendar-plus"></i><span>New Appointment</span></a>
+                <a href="appointments.html" class="menu-item"><i class="fas fa-globe"></i><span>Online Booking
+                        Page</span></a>
+            </nav>
+            <button class="logout-btn" id="logoutBtn"><i class="fas fa-sign-out-alt"></i><span>Logout</span></button>
+        </aside>
+
+        <main class="main-content">
+            <header class="top-header">
+                <div class="header-left">
+                    <button id="menuToggle" class="menu-toggle" aria-label="Toggle menu"><i
+                            class="fas fa-bars"></i></button>
+                    <div>
+                        <h2>New Appointment</h2>
+                        <p>Create an appointment for a registered patient</p>
+                    </div>
+                </div>
+                <div class="header-right">
+                    <div class="header-user">
+                        <div class="header-avatar"><i class="fas fa-user-tie"></i></div>
+                        <div>
+                            <h4 id="headerName">Staff</h4>
+                            <p id="headerRole">Receptionist</p>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <section class="dashboard-content">
+                <div class="page-heading">
+                    <div>
+                        <h1>Book Patient Appointment</h1>
+                        <p>Verify the Patient ID, then enter the appointment details.</p>
+                    </div>
+                </div>
+
+                <div class="section-card reception-booking-card">
+                    <div class="section-heading">
+                        <h2><i class="fas fa-user-check"></i> Patient Verification</h2>
+                    </div>
+                    <div id="pageMessage" class="page-message" role="status" aria-live="polite"></div>
+
+                    <div class="patient-lookup">
+                        <div class="form-group patient-id-field">
+                            <label for="patientId">Patient ID *</label>
+                            <input type="text" id="patientId" placeholder="Enter registered Patient ID"
+                                autocomplete="off" required>
+                            <small>Use the Patient ID generated during patient registration.</small>
+                        </div>
+                        <button type="button" id="lookupPatientBtn" class="action-btn"><i class="fas fa-search"></i>
+                            Find Patient</button>
+                    </div>
+
+                    <div id="patientDetails" class="patient-details" hidden>
+                        <div class="patient-details-heading"><i class="fas fa-circle-check"></i><strong>Patient
+                                found</strong><span id="verifiedPatientId"></span></div>
+                        <div class="form-grid">
+                            <div class="form-group"><label for="patientName">Full Name</label><input id="patientName"
+                                    type="text" readonly></div>
+                            <div class="form-group"><label for="patientDob">Date of Birth</label><input id="patientDob"
+                                    type="date" readonly></div>
+                            <div class="form-group"><label for="patientAge">Age</label><input id="patientAge"
+                                    type="text" readonly></div>
+                            <div class="form-group"><label for="patientGender">Gender</label><input id="patientGender"
+                                    type="text" readonly></div>
+                            <div class="form-group"><label for="patientPhone">Phone Number</label><input
+                                    id="patientPhone" type="tel" readonly></div>
+                            <div class="form-group"><label for="patientEmail">Email Address</label><input
+                                    id="patientEmail" type="email" readonly></div>
+                            <div class="form-group"><label for="patientBloodGroup">Blood Group</label><input
+                                    id="patientBloodGroup" type="text" readonly></div>
+                            <div class="form-group"><label for="patientEmergencyContact">Emergency Contact</label><input
+                                    id="patientEmergencyContact" type="text" readonly></div>
+                            <div class="form-group full-width"><label for="patientAddress">Address</label><textarea
+                                    id="patientAddress" rows="2" readonly></textarea></div>
+                        </div>
+                    </div>
+
+                    <form id="receptionAppointmentForm">
+                        <div class="section-heading appointment-section-heading">
+                            <h2><i class="fas fa-calendar-check"></i> Appointment Information</h2>
+                        </div>
+                        <p class="form-hint">Verify a registered patient before completing these fields.</p>
+                        <div class="form-grid">
+                            <div class="form-group full-width">
+                                <label for="doctorSelect">Select Doctor *</label>
+                                <select id="doctorSelect" required>
+                                    <option value="">Loading doctors...</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="appointmentDate">Appointment Date *</label>
+                                <input type="date" id="appointmentDate" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="appointmentTime">Appointment Time *</label>
+                                <select id="appointmentTime" required>
+                                    <option value="">Select time</option>
+                                    <option value="09:00 AM">09:00 AM</option>
+                                    <option value="10:00 AM">10:00 AM</option>
+                                    <option value="11:00 AM">11:00 AM</option>
+                                    <option value="12:00 PM">12:00 PM</option>
+                                    <option value="02:00 PM">02:00 PM</option>
+                                    <option value="03:00 PM">03:00 PM</option>
+                                    <option value="04:00 PM">04:00 PM</option>
+                                    <option value="05:00 PM">05:00 PM</option>
+                                </select>
+                            </div>
+                            <div class="form-group full-width">
+                                <label for="appointmentReason">Reason for Appointment</label>
+                                <textarea id="appointmentReason" rows="3"
+                                    placeholder="Briefly describe the patient's concern..."></textarea>
+                            </div>
+                        </div>
+                        <div class="form-actions">
+                            <button type="reset" class="reset-btn"><i class="fas fa-rotate-left"></i> Clear
+                                Form</button>
+                            <button type="submit" class="submit-btn" id="bookAppointmentBtn" disabled><i
+                                    class="fas fa-calendar-plus"></i> Create Appointment</button>
+                        </div>
+                    </form>
+
+                    <div id="bookingSuccess" class="booking-success" hidden>
+                        <div class="success-icon"><i class="fas fa-check"></i></div>
+                        <h2>Appointment Created Successfully</h2>
+                        <div id="bookingDetails"></div>
+                        <button type="button" id="bookAnotherBtn" class="action-btn">Book Another Appointment</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="../js/auth.js"></script>
+    <script src="../js/reception-appointments.js"></script>
+</body>
+
+</html>

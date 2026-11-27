@@ -158,3 +158,92 @@
         grid-template-columns: 1fr;
     }
 }
+
+/* ==========================================
+   FIX: DOCTOR LAB HISTORY REPORT COLUMN
+   Add this file AFTER doctor-lab-results.css
+========================================== */
+
+/* Keep the seven-column history table readable.
+   On smaller screens, the table scrolls horizontally instead of
+   squeezing the Report column into a few pixels. */
+.doctor-lab-history .table-responsive {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+}
+
+.doctor-lab-history .doctor-lab-history-table {
+    width: 100%;
+    min-width: 1080px;
+    table-layout: auto;
+    border-collapse: collapse;
+}
+
+.doctor-lab-history .doctor-lab-history-table th,
+.doctor-lab-history .doctor-lab-history-table td {
+    vertical-align: middle;
+    padding: 16px 14px;
+}
+
+/* Give the Report heading and cells enough room. */
+.doctor-lab-history .doctor-lab-history-table th:last-child,
+.doctor-lab-history .doctor-lab-history-table td:last-child {
+    width: 160px;
+    min-width: 160px;
+    max-width: 190px;
+    white-space: nowrap;
+    text-align: center;
+}
+
+/* Prevent "Not submitted" from breaking one character per line. */
+.doctor-lab-history .doctor-lab-report-pending {
+    display: inline-block;
+    white-space: nowrap;
+    word-break: normal;
+    overflow-wrap: normal;
+    line-height: 1.4;
+    min-width: 100px;
+}
+
+/* Keep report buttons on one line and comfortably clickable. */
+.doctor-lab-history .doctor-lab-report-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+    word-break: normal;
+    overflow-wrap: normal;
+    min-width: 112px;
+    max-width: 100%;
+}
+
+/* Avoid unusually tall rows caused by inherited table-cell wrapping. */
+.doctor-lab-history .doctor-lab-history-table tbody tr {
+    height: auto;
+}
+
+.doctor-lab-history .doctor-lab-history-table tbody td {
+    word-break: normal;
+    overflow-wrap: break-word;
+}
+
+/* Report column is the exception: never break its label/button. */
+.doctor-lab-history .doctor-lab-history-table tbody td:last-child {
+    word-break: keep-all;
+    overflow-wrap: normal;
+}
+
+@media (max-width: 768px) {
+    .doctor-lab-history .doctor-lab-history-table {
+        min-width: 1080px;
+    }
+
+    .doctor-lab-history .doctor-lab-history-table th:last-child,
+    .doctor-lab-history .doctor-lab-history-table td:last-child {
+        width: 160px;
+        min-width: 160px;
+    }
+}

@@ -10,6 +10,7 @@
     <link rel="stylesheet" href="../../css/style.css">
     <link rel="stylesheet" href="../../css/dashboard.css">
     <link rel="stylesheet" href="../../css/radiology-requests.css">
+    <!-- <link rel="stylesheet" href="../../css/radiology-request-date-filter.css"> -->
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
@@ -220,6 +221,17 @@
                             <option value="urgent">Urgent</option>
                             <option value="critical">Critical</option>
                         </select>
+
+                        <div class="request-date-filter">
+                            <label for="requestDateFrom">Date From</label>
+                            <input type="date" id="requestDateFrom" aria-label="Request date from">
+
+                            <label for="requestDateTo">Date To</label>
+                            <input type="date" id="requestDateTo" aria-label="Request date to">
+
+                            <button type="button" id="clearRequestDateFilter" class="request-date-clear-btn">Clear
+                                Dates</button>
+                        </div>
 
                     </div>
 

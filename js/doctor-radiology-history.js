@@ -1,7 +1,7 @@
 /* ==========================================
    SEMASACARE - DOCTOR RADIOLOGY HISTORY
-   Reads completed reports from:
-   semasacareRadiologyResults
+   Fixed auth binding and visible diagnostics
+   Reads completed reports from semasacareRadiologyResults
 ========================================== */
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -10,16 +10,13 @@ document.addEventListener("DOMContentLoaded", () => {
     const REQUEST_KEY = "semasacareRadiologyRequests";
     const RESULTS_KEY = "semasacareRadiologyResults";
 
-    const currentUser = window.SemasaAuth?.getCurrentUser?.();
-    if (!currentUser || currentUser.role !== "doctor") return;
-
-    const doctorId = String(currentUser.id ?? "").trim();
-    const doctorEmail = String(currentUser.email || "").trim().toLowerCase();
-
     const elements = {
         count: document.getElementById("doctorRadiologyRequestCount"),
         search: document.getElementById("doctorRadiologySearch"),
         filter: document.getElementById("doctorRadiologyStatusFilter"),
+        dateFrom: document.getElementById("doctorRadiologyDateFrom"),
+        dateTo: document.getElementById("doctorRadiologyDateTo"),
+        dateClear: document.getElementById("doctorRadiologyDateClear"),
         table: document.getElementById("doctorRadiologyHistoryBody"),
         modal: document.getElementById("doctorRadiologyReportModal"),
         reportContent: document.getElementById("doctorRadiologyReportContent"),
@@ -28,8 +25,53 @@ document.addEventListener("DOMContentLoaded", () => {
         print: document.getElementById("printDoctorRadiologyReport")
     };
 
-    if (!elements.table) return;
+    function showMessage(message) {
+        if (elements.table) {
+            elements.table.innerHTML = `<tr><td colspan="7" class="empty-message">${escapeHTML(message)}</td></tr>`;
+        }
+        if (elements.count) elements.count.textContent = "0 Requests";
+    }
 
+    function escapeHTML(value) {
+        return String(value ?? "").replace(/[&<>"']/g, character => ({
+            "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;"
+        })[character]);
+    }
+
+    if (!elements.table) {
+        console.error("Doctor Radiology History: table body #doctorRadiologyHistoryBody was not found.");
+        return;
+    }
+
+    // Use the global binding pattern used by the other SemasaCare modules.
+    // A top-level `const SemasaAuth` is not necessarily exposed as window.SemasaAuth.
+    let currentUser = null;
+    try {
+        if (typeof SemasaAuth !== "undefined" && typeof SemasaAuth.getCurrentUser === "function") {
+            currentUser = SemasaAuth.getCurrentUser();
+        } else if (window.SemasaAuth?.getCurrentUser) {
+            currentUser = window.SemasaAuth.getCurrentUser();
+        }
+    } catch (error) {
+        console.error("Doctor Radiology History: authentication lookup failed.", error);
+        showMessage("Unable to read your login session. Please refresh and sign in again.");
+        return;
+    }
+
+    if (!currentUser) {
+        console.error("Doctor Radiology History: no current user was returned by SemasaAuth.");
+        showMessage("Login session not found. Please sign in again, then reopen Medical Records.");
+        return;
+    }
+
+    if (String(currentUser.role || "").trim().toLowerCase() !== "doctor") {
+        console.error("Doctor Radiology History: expected doctor role; received:", currentUser.role);
+        showMessage("This section is available to doctor accounts only.");
+        return;
+    }
+
+    const doctorId = String(currentUser.id ?? "").trim();
+    const doctorEmail = String(currentUser.email || "").trim().toLowerCase();
     let activeReport = null;
 
     function readStorage(key) {
@@ -40,16 +82,6 @@ document.addEventListener("DOMContentLoaded", () => {
             console.error("Radiology history storage error:", key, error);
             return [];
         }
-    }
-
-    function escapeHTML(value) {
-        return String(value ?? "").replace(/[&<>"']/g, character => ({
-            "&": "&amp;",
-            "<": "&lt;",
-            ">": "&gt;",
-            '"': "&quot;",
-            "'": "&#039;"
-        })[character]);
     }
 
     function normalize(value) {
@@ -63,12 +95,6 @@ document.addEventListener("DOMContentLoaded", () => {
             (doctorId && recordDoctorId && recordDoctorId === doctorId) ||
             (doctorEmail && recordDoctorEmail && recordDoctorEmail === doctorEmail)
         );
-    }
-
-    function getPatientKey(record) {
-        if (record.patientId) return `id:${String(record.patientId).trim()}`;
-        if (record.patientEmail) return `email:${normalize(record.patientEmail)}`;
-        return `name:${normalize(record.patientName)}`;
     }
 
     function samePatient(a, b) {
@@ -92,31 +118,34 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     function getExamination(record) {
-        return record.examination ||
-            record.examinationType ||
-            record.scanName ||
-            record.procedureName ||
-            record.testName ||
-            (Array.isArray(record.examinations) ? record.examinations.join(", ") : "") ||
-            "Imaging Examination";
+        const direct = record.examination || record.examinationType ||
+            record.scanName || record.procedureName || record.testName;
+        if (direct) return typeof direct === "object"
+            ? String(direct.name || direct.label || direct.examinationName || "Imaging Examination")
+            : String(direct);
+
+        const list = record.examinations || record.examinationItems;
+        if (Array.isArray(list)) {
+            return list.map(item => typeof item === "string"
+                ? item
+                : String(item?.name || item?.examinationName || item?.label || "Imaging Examination")
+            ).join(", ");
+        }
+        return "Imaging Examination";
     }
 
     function formatDate(value) {
         if (!value) return "N/A";
         const raw = String(value);
         let date;
-
         if (/^\d{4}-\d{2}-\d{2}$/.test(raw)) {
             const [year, month, day] = raw.split("-").map(Number);
             date = new Date(year, month - 1, day);
         } else {
             date = new Date(raw);
         }
-
         if (Number.isNaN(date.getTime())) return "N/A";
-        return date.toLocaleDateString("en-IN", {
-            day: "2-digit", month: "short", year: "numeric"
-        });
+        return date.toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" });
     }
 
     function formatDateTime(value) {
@@ -124,60 +153,121 @@ document.addEventListener("DOMContentLoaded", () => {
         const date = new Date(value);
         if (Number.isNaN(date.getTime())) return formatDate(value);
         return date.toLocaleString("en-IN", {
-            day: "2-digit", month: "short", year: "numeric",
-            hour: "2-digit", minute: "2-digit"
+            day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit"
         });
     }
 
-    function getRequestStatus(record) {
-        const value = normalize(record.status).replace(/[_-]+/g, " ");
-        if (/cancel|reject/.test(value)) return "cancelled";
-        if (/complete|released|verified|finalized/.test(value)) return "completed";
-        if (/progress|scanning|imaging|performing/.test(value)) return "progress";
-        if (/schedule|booked|accepted|confirmed/.test(value)) return "scheduled";
+    function getRequestStatus(record, matchingResults = []) {
+        const requestStatus = normalize(record.status).replace(/[_-]+/g, " ");
+
+        // A linked final result takes precedence over a stale request status.
+        // "Completed" in the Radiology Results module means the result is ready
+        // for the Doctor to review; no releasedAt field is required in this flow.
+        if (matchingResults.some(result => {
+            const resultStatus = normalize(result.status);
+            return ["released", "verified", "finalized"].includes(resultStatus) ||
+                Boolean(result.releasedAt || result.verifiedAt || result.finalizedAt);
+        }) || /report released|released report/.test(requestStatus)) {
+            return "released";
+        }
+
+        if (matchingResults.some(result => normalize(result.status) === "completed")) {
+            return "completed";
+        }
+
+        if (/reject/.test(requestStatus)) return "rejected";
+        if (/cancel/.test(requestStatus)) return "cancelled";
+        if (/complete|completed/.test(requestStatus)) return "completed";
+        if (/progress|scanning|imaging|performing|in progress/.test(requestStatus)) return "progress";
+        if (/schedule|booked|confirmed/.test(requestStatus)) return "scheduled";
+        if (/accept/.test(requestStatus)) return "accepted";
+        if (/pending|submit|requested/.test(requestStatus)) return "pending";
+
         return "pending";
     }
 
-    // Drafts are deliberately excluded. Only submitted/completed reports
-    // from the Radiology Results module are visible to the doctor.
+    function getRequestStatusLabel(status) {
+        const labels = {
+            pending: "Pending",
+            accepted: "Accepted",
+            scheduled: "Scheduled",
+            progress: "In Progress",
+            completed: "Completed",
+            released: "Report Released",
+            cancelled: "Cancelled",
+            rejected: "Rejected"
+        };
+        return labels[status] || "Pending";
+    }
+
     function isSubmittedResult(result) {
         const status = normalize(result.status);
         return ["completed", "released", "verified", "finalized"].includes(status) ||
             Boolean(result.releasedAt || result.verifiedAt || result.finalizedAt);
     }
 
+
+    function getLocalDateKey(value) {
+        if (!value) return "";
+        const raw = String(value).trim();
+        if (/^\d{4}-\d{2}-\d{2}$/.test(raw)) return raw;
+
+        const date = new Date(raw);
+        if (Number.isNaN(date.getTime())) return "";
+
+        const year = date.getFullYear();
+        const month = String(date.getMonth() + 1).padStart(2, "0");
+        const day = String(date.getDate()).padStart(2, "0");
+        return `${year}-${month}-${day}`;
+    }
+
+    function isWithinDateRange(recordDate, fromDate, toDate) {
+        const dateKey = getLocalDateKey(recordDate);
+        if (!dateKey) return !fromDate && !toDate;
+        if (fromDate && dateKey < fromDate) return false;
+        if (toDate && dateKey > toDate) return false;
+        return true;
+    }
+
     function getDoctorRequests() {
-        return readStorage(REQUEST_KEY)
-            .filter(belongsToDoctor)
-            .sort((a, b) =>
-                String(b.requestDate || b.createdAt || "")
-                    .localeCompare(String(a.requestDate || a.createdAt || ""))
-            );
+        const all = readStorage(REQUEST_KEY);
+        const owned = all.filter(belongsToDoctor);
+        console.info("Doctor Radiology History:", {
+            currentDoctorId: doctorId,
+            currentDoctorEmail: doctorEmail,
+            storedRequests: all.length,
+            matchingDoctorRequests: owned.length,
+            resultsStored: readStorage(RESULTS_KEY).length
+        });
+        return owned.sort((a, b) =>
+            String(b.requestDate || b.requestedAt || b.createdAt || "")
+                .localeCompare(String(a.requestDate || a.requestedAt || a.createdAt || ""))
+        );
     }
 
     function getMatchingResults(request) {
         const requestId = getRequestId(request);
-        const results = readStorage(RESULTS_KEY).filter(result => {
+        return readStorage(RESULTS_KEY).filter(result => {
             if (!result || !isSubmittedResult(result)) return false;
 
             const resultRequestId = getResultRequestId(result);
-            const hasRequestReference = Boolean(resultRequestId && requestId);
-            const requestMatches = hasRequestReference
-                ? resultRequestId === requestId
-                : samePatient(result, request) &&
-                normalize(getExamination(result)) === normalize(getExamination(request));
+            const hasExactRequestLink = Boolean(resultRequestId && requestId &&
+                resultRequestId === requestId);
 
-            if (!requestMatches || !samePatient(result, request)) return false;
+            const requestMatches = hasExactRequestLink ||
+                (!resultRequestId && samePatient(result, request) &&
+                    normalize(getExamination(result)) === normalize(getExamination(request)));
 
-            // If the result carries doctor ownership, it must agree with this doctor.
-            // If those fields are absent, the exact doctor-owned request link is used.
+            // When requestId matches exactly, patientId may legitimately be blank
+            // in older Doctor-created requests. Do not hide that linked report.
+            if (!requestMatches) return false;
+            if (!hasExactRequestLink && !samePatient(result, request)) return false;
+
             const resultHasDoctor = Boolean(
                 String(result.doctorId ?? "").trim() || normalize(result.doctorEmail)
             );
             return !resultHasDoctor || belongsToDoctor(result);
-        });
-
-        return results.sort((a, b) =>
+        }).sort((a, b) =>
             new Date(b.completedAt || b.updatedAt || b.createdAt || 0) -
             new Date(a.completedAt || a.updatedAt || a.createdAt || 0)
         );
@@ -189,73 +279,56 @@ document.addEventListener("DOMContentLoaded", () => {
 
         const requests = getDoctorRequests().filter(request => {
             const searchable = [
-                getRequestId(request),
-                request.patientName,
-                request.patientId,
-                getExamination(request)
+                getRequestId(request), request.patientName, request.patientId, getExamination(request)
             ].join(" ").toLowerCase();
+            const requestDate = request.requestDate || request.requestedAt || request.createdAt || "";
+            const fromDate = elements.dateFrom?.value || "";
+            const toDate = elements.dateTo?.value || "";
+            const matchesDate = isWithinDateRange(requestDate, fromDate, toDate);
 
             return (!search || searchable.includes(search)) &&
-                (selectedStatus === "all" || getRequestStatus(request) === selectedStatus);
+                (selectedStatus === "all" ||
+                    getRequestStatus(request, getMatchingResults(request)) === selectedStatus) &&
+                matchesDate;
         });
 
         if (elements.count) {
-            elements.count.textContent =
-                `${requests.length} Request${requests.length === 1 ? "" : "s"}`;
+            elements.count.textContent = `${requests.length} Request${requests.length === 1 ? "" : "s"}`;
         }
 
         if (!requests.length) {
-            elements.table.innerHTML = `
-                <tr><td colspan="7" class="empty-message">No radiology requests found.</td></tr>
-            `;
+            elements.table.innerHTML = `<tr><td colspan="7" class="empty-message">No radiology requests found for this doctor. Check the request storage key and doctorId/doctorEmail values.</td></tr>`;
             return;
         }
 
         elements.table.innerHTML = requests.map(request => {
             const reports = getMatchingResults(request);
-            const status = getRequestStatus(request);
-            const priority = String(request.priority || "Routine");
+            const status = getRequestStatus(request, reports);
             const reportActions = reports.length
-                ? reports.map((report, index) => {
+                ? reports.map(report => {
                     const reportId = String(report.resultId || report.id || "");
-                    const label = reports.length > 1
-                        ? `View ${escapeHTML(getExamination(report))}`
-                        : "View Report";
-                    return `
-                        <button type="button"
-                            class="medical-view-btn"
-                            data-report-id="${escapeHTML(reportId)}">
-                            <i class="fas fa-eye"></i> ${label}
-                        </button>
-                    `;
+                    const label = reports.length > 1 ? `View ${escapeHTML(getExamination(report))}` : "View Report";
+                    return `<button type="button" class="medical-view-btn" data-report-id="${escapeHTML(reportId)}">
+                        <i class="fas fa-eye"></i> ${label}
+                    </button>`;
                 }).join(" ")
                 : `<span class="radiology-report-pending">Not Released</span>`;
 
-            return `
-                <tr>
-                    <td><strong>${escapeHTML(getRequestId(request) || "N/A")}</strong></td>
-                    <td>${escapeHTML(request.patientName || "Unknown Patient")}</td>
-                    <td>${escapeHTML(getExamination(request))}</td>
-                    <td>${escapeHTML(formatDate(
-                request.requestDate || request.requestedAt || request.createdAt
-            ))}</td>
-                    <td>${escapeHTML(priority)}</td>
-                    <td>
-                        <span class="lab-status-badge ${escapeHTML(status)}">
-                            ${escapeHTML(status === "progress" ? "In Progress" :
-                status.charAt(0).toUpperCase() + status.slice(1))}
-                        </span>
-                    </td>
-                    <td>${reportActions}</td>
-                </tr>
-            `;
+            return `<tr>
+                <td><strong>${escapeHTML(getRequestId(request) || "N/A")}</strong></td>
+                <td>${escapeHTML(request.patientName || "Unknown Patient")}</td>
+                <td>${escapeHTML(getExamination(request))}</td>
+                <td>${escapeHTML(formatDate(request.requestDate || request.requestedAt || request.createdAt))}</td>
+                <td>${escapeHTML(request.priority || "Routine")}</td>
+                <td><span class="lab-status-badge ${escapeHTML(status)}">${escapeHTML(getRequestStatusLabel(status))}</span></td>
+                <td>${reportActions}</td>
+            </tr>`;
         }).join("");
     }
 
     function openReport(report) {
         if (!elements.modal || !elements.reportContent) return;
         activeReport = report;
-
         const fields = [
             ["Report ID", report.resultId || report.id],
             ["Schedule ID", report.scheduleId],
@@ -272,14 +345,9 @@ document.addEventListener("DOMContentLoaded", () => {
             ["Recommendations", report.recommendations],
             ["Additional Notes", report.notes]
         ];
-
         elements.reportContent.innerHTML = fields.map(([label, value]) => `
-            <div class="doctor-radiology-report-field">
-                <span>${escapeHTML(label)}</span>
-                <p>${escapeHTML(value || "N/A")}</p>
-            </div>
+            <div class="doctor-radiology-report-field"><span>${escapeHTML(label)}</span><p>${escapeHTML(value || "N/A")}</p></div>
         `).join("");
-
         elements.modal.classList.add("show");
     }
 
@@ -290,59 +358,24 @@ document.addEventListener("DOMContentLoaded", () => {
 
     function printReport() {
         if (!activeReport) return;
-
         const report = activeReport;
         const printWindow = window.open("", "_blank", "width=900,height=750");
         if (!printWindow) {
             alert("Please allow pop-ups to print the report.");
             return;
         }
-
         const fields = [
-            ["Report ID", report.resultId || report.id],
-            ["Schedule ID", report.scheduleId],
-            ["Request ID", getResultRequestId(report)],
-            ["Patient Name", report.patientName],
-            ["Patient ID", report.patientId],
-            ["Examination", getExamination(report)],
-            ["Doctor", report.doctorName],
-            ["Completed Date", formatDateTime(report.completedAt)],
-            ["Technician", report.technician || report.recordedBy],
-            ["Findings", report.findings],
-            ["Impression / Conclusion", report.impression],
-            ["Recommendations", report.recommendations],
+            ["Report ID", report.resultId || report.id], ["Schedule ID", report.scheduleId],
+            ["Request ID", getResultRequestId(report)], ["Patient Name", report.patientName],
+            ["Patient ID", report.patientId], ["Examination", getExamination(report)],
+            ["Doctor", report.doctorName], ["Completed Date", formatDateTime(report.completedAt)],
+            ["Technician", report.technician || report.recordedBy], ["Findings", report.findings],
+            ["Impression / Conclusion", report.impression], ["Recommendations", report.recommendations],
             ["Additional Notes", report.notes]
         ];
-
-        printWindow.document.write(`
-            <!DOCTYPE html>
-            <html lang="en">
-            <head>
-                <meta charset="UTF-8">
-                <title>Radiology Report - ${escapeHTML(report.resultId || report.id)}</title>
-                <style>
-                    body { font-family: Arial, sans-serif; margin: 35px; color: #183b4a; }
-                    h1 { color: #087f78; border-bottom: 2px solid #087f78; padding-bottom: 12px; }
-                    .field { margin: 18px 0; page-break-inside: avoid; }
-                    .field strong { display: block; color: #087f78; margin-bottom: 5px; }
-                    .field p { white-space: pre-wrap; line-height: 1.6; margin: 0; }
-                    @page { size: A4; margin: 15mm; }
-                </style>
-            </head>
-            <body>
-                <h1>SemasaCare - Radiology Report</h1>
-                ${fields.map(([label, value]) => `
-                    <div class="field">
-                        <strong>${escapeHTML(label)}</strong>
-                        <p>${escapeHTML(value || "N/A")}</p>
-                    </div>
-                `).join("")}
-                <hr>
-                <small>SemasaCare Hospital Management System</small>
-            </body>
-            </html>
-        `);
-
+        printWindow.document.write(`<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>Radiology Report</title>
+            <style>body{font-family:Arial,sans-serif;margin:35px;color:#183b4a}h1{color:#087f78;border-bottom:2px solid #087f78;padding-bottom:12px}.field{margin:18px 0;page-break-inside:avoid}.field strong{display:block;color:#087f78;margin-bottom:5px}.field p{white-space:pre-wrap;line-height:1.6;margin:0}@page{size:A4;margin:15mm}</style>
+            </head><body><h1>SemasaCare - Radiology Report</h1>${fields.map(([label, value]) => `<div class="field"><strong>${escapeHTML(label)}</strong><p>${escapeHTML(value || "N/A")}</p></div>`).join("")}<hr><small>SemasaCare Hospital Management System</small></body></html>`);
         printWindow.document.close();
         printWindow.focus();
         printWindow.setTimeout(() => printWindow.print(), 500);
@@ -351,34 +384,42 @@ document.addEventListener("DOMContentLoaded", () => {
     elements.table.addEventListener("click", event => {
         const button = event.target.closest("[data-report-id]");
         if (!button) return;
-
         const reportId = button.dataset.reportId;
-        const requestOwnedReports = getDoctorRequests().flatMap(getMatchingResults);
-        const report = requestOwnedReports.find(item =>
+        const report = getDoctorRequests().flatMap(getMatchingResults).find(item =>
             String(item.resultId || item.id || "") === reportId
         );
-
         if (report) openReport(report);
     });
 
     elements.search?.addEventListener("input", renderHistory);
     elements.filter?.addEventListener("change", renderHistory);
+    elements.dateFrom?.addEventListener("change", renderHistory);
+    elements.dateTo?.addEventListener("change", renderHistory);
+    elements.dateClear?.addEventListener("click", () => {
+        if (elements.dateFrom) elements.dateFrom.value = "";
+        if (elements.dateTo) elements.dateTo.value = "";
+        renderHistory();
+    });
     elements.close?.addEventListener("click", closeReport);
     elements.closeButton?.addEventListener("click", closeReport);
     elements.print?.addEventListener("click", printReport);
-
     elements.modal?.addEventListener("click", event => {
         if (event.target === elements.modal) closeReport();
     });
-
-    window.addEventListener("storage", event => {
-        if (!event.key || event.key === REQUEST_KEY || event.key === RESULTS_KEY) {
-            renderHistory();
+    document.addEventListener("keydown", event => {
+        if (event.key === "Escape" && elements.modal?.classList.contains("show")) {
+            closeReport();
         }
     });
 
-    window.addEventListener("semasacare:radiologyRequestsUpdated", renderHistory);
-    window.addEventListener("semasacare:radiologyResultsUpdated", renderHistory);
+    window.addEventListener("storage", event => {
+        if (!event.key || event.key === REQUEST_KEY || event.key === RESULTS_KEY) renderHistory();
+    });
+    [
+        "semasacare:radiologyRequestsUpdated", "radiologyRequestsUpdated",
+        "semasacare:radiologyResultsUpdated", "radiologyResultsUpdated"
+    ].forEach(eventName => window.addEventListener(eventName, renderHistory));
 
     renderHistory();
+    console.log("Doctor Radiology History initialized.");
 });

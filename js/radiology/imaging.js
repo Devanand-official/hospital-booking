@@ -30,6 +30,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
         search: document.getElementById("imagingSearch"),
         statusFilter: document.getElementById("imagingStatusFilter"),
+        dateFrom: document.getElementById("imagingDateFrom"),
+        dateTo: document.getElementById("imagingDateTo"),
+        clearDateFilter: document.getElementById("clearImagingDateFilter"),
         refreshBtn: document.getElementById("refreshImaging"),
 
         queueBody: document.getElementById("imagingQueueBody"),
@@ -264,6 +267,22 @@ document.addEventListener("DOMContentLoaded", () => {
         return `${year}-${month}-${day}`;
     }
 
+    function getScheduleDateKey(schedule) {
+        const value = String(schedule.scheduleDate || "").trim();
+        if (!value) return "";
+
+        // HTML date inputs use YYYY-MM-DD; compare these directly.
+        if (/^\\d{4}-\\d{2}-\\d{2}$/.test(value)) return value;
+
+        const parsed = new Date(value);
+        if (Number.isNaN(parsed.getTime())) return "";
+
+        const year = parsed.getFullYear();
+        const month = String(parsed.getMonth() + 1).padStart(2, "0");
+        const day = String(parsed.getDate()).padStart(2, "0");
+        return `${year}-${month}-${day}`;
+    }
+
     function formatDate(dateValue) {
         if (!dateValue) return "—";
 
@@ -392,6 +411,9 @@ document.addEventListener("DOMContentLoaded", () => {
         const selectedStatus =
             elements.statusFilter.value.toLowerCase();
 
+        const fromDate = elements.dateFrom?.value || "";
+        const toDate = elements.dateTo?.value || "";
+
         const filteredSchedules = schedules.filter(schedule => {
             const status = getStatus(schedule).toLowerCase();
 
@@ -413,7 +435,14 @@ document.addEventListener("DOMContentLoaded", () => {
             const matchesStatus =
                 selectedStatus === "all" || status === selectedStatus;
 
-            return matchesSearch && matchesStatus;
+            const scheduleDate = getScheduleDateKey(schedule);
+            const matchesDate =
+                (!fromDate && !toDate) ||
+                (Boolean(scheduleDate) &&
+                    (!fromDate || scheduleDate >= fromDate) &&
+                    (!toDate || scheduleDate <= toDate));
+
+            return matchesSearch && matchesStatus && matchesDate;
         });
 
         filteredSchedules.sort((a, b) => {
@@ -869,6 +898,15 @@ document.addEventListener("DOMContentLoaded", () => {
         "change",
         displayImagingQueue
     );
+
+    elements.dateFrom?.addEventListener("change", displayImagingQueue);
+    elements.dateTo?.addEventListener("change", displayImagingQueue);
+
+    elements.clearDateFilter?.addEventListener("click", () => {
+        if (elements.dateFrom) elements.dateFrom.value = "";
+        if (elements.dateTo) elements.dateTo.value = "";
+        displayImagingQueue();
+    });
 
     elements.refreshBtn.addEventListener(
         "click",

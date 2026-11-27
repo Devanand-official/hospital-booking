@@ -930,3 +930,72 @@ body {
 .request-table .action-btn i {
     font-size: 12px;
 }
+
+/* ==========================================
+   RADIOLOGY IMAGING REQUESTS - DATE FILTER
+========================================== */
+
+.request-toolbar {
+    flex-wrap: wrap;
+}
+
+.request-date-filter {
+    display: flex;
+    flex: 1 1 100%;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 9px;
+    margin-top: 3px;
+}
+
+.request-date-filter label {
+    color: #526b76;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.request-date-filter input[type="date"] {
+    min-width: 155px;
+    height: 42px;
+    padding: 0 11px;
+    border: 1px solid #dfe7e9;
+    border-radius: 7px;
+    background: #ffffff;
+    color: #526b76;
+    font-family: inherit;
+    font-size: 12px;
+    outline: none;
+}
+
+.request-date-filter input[type="date"]:focus {
+    border-color: #078b91;
+}
+
+.request-date-clear-btn {
+    min-height: 42px;
+    padding: 0 13px;
+    border: 1px solid #dce7e9;
+    border-radius: 7px;
+    background: #ffffff;
+    color: #087f91;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.request-date-clear-btn:hover {
+    background: #edf8f8;
+    border-color: #078b91;
+}
+
+@media (max-width: 650px) {
+    .request-date-filter {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .request-date-filter input[type="date"],
+    .request-date-clear-btn {
+        width: 100%;
+    }
+}

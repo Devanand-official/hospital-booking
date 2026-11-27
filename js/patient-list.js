@@ -70,7 +70,7 @@ document.addEventListener("DOMContentLoaded", function () {
             <span>Dashboard</span>
         </a>
 
-        <a href="user-management.html" class="menu-item">
+        <a href="./admin/user-management.html" class="menu-item">
             <i class="fas fa-users"></i>
             <span>User Management</span>
         </a>
@@ -109,12 +109,12 @@ document.addEventListener("DOMContentLoaded", function () {
 
                 <p class="menu-heading">SYSTEM</p>
 
-                <a href="reports-analytics.html" class="menu-item">
+                <a href="./admin/reports-analytics.html" class="menu-item">
                     <i class="fas fa-chart-line"></i>
                     <span>Reports & Analytics</span>
                 </a>
 
-                <a href="hospital-settings.html" class="menu-item">
+                <a href="./admin/hospital-settings.html" class="menu-item">
                     <i class="fas fa-cog"></i>
                     <span>Hospital Settings</span>
                 </a>
@@ -159,11 +159,10 @@ document.addEventListener("DOMContentLoaded", function () {
       tableBody.innerHTML = `
                 <tr>
                     <td colspan="6" class="empty-message">
-                        ${
-                          patients.length === 0
-                            ? "No patient records found. Register a patient first."
-                            : "No matching patients found."
-                        }
+                        ${patients.length === 0
+          ? "No patient records found. Register a patient first."
+          : "No matching patients found."
+        }
                     </td>
                 </tr>
             `;
