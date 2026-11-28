@@ -20,7 +20,7 @@ document.addEventListener("DOMContentLoaded", function () {
         };
 
         window.location.href =
-            dashboardPaths[currentUser.role] || "login.html";
+            dashboardPaths[currentUser.role] || "../login.html";
         return;
     }
 

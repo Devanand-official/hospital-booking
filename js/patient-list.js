@@ -130,7 +130,12 @@ document.addEventListener("DOMContentLoaded", function () {
   // Read records from the same storage key used by registration.
   function getPatients() {
     try {
-      return JSON.parse(localStorage.getItem("semasacarePatients")) || [];
+      const storedPatients = JSON.parse(
+        localStorage.getItem("semasacarePatients")
+      );
+
+      return Array.isArray(storedPatients) ? storedPatients : [];
+
     } catch (error) {
       console.error("Unable to read patient records:", error);
       return [];
@@ -141,13 +146,13 @@ document.addEventListener("DOMContentLoaded", function () {
     const patients = getPatients();
 
     const filteredPatients = patients.filter(function (patient) {
-      const searchText = searchTerm.toLowerCase();
+      const searchText = String(searchTerm).toLowerCase();
 
       return (
-        (patient.name || "").toLowerCase().includes(searchText) ||
-        (patient.email || "").toLowerCase().includes(searchText) ||
-        (patient.phone || "").toLowerCase().includes(searchText) ||
-        (patient.id || "").toLowerCase().includes(searchText)
+        String(patient.name || "").toLowerCase().includes(searchText) ||
+        String(patient.email || "").toLowerCase().includes(searchText) ||
+        String(patient.phone || "").toLowerCase().includes(searchText) ||
+        String(patient.id || "").toLowerCase().includes(searchText)
       );
     });
 

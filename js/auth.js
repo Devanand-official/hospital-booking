@@ -157,6 +157,13 @@ const SemasaAuth = (() => {
             };
         }
 
+        if (user.isActive === false) {
+            return {
+                success: false,
+                message: "This account is inactive. Please contact the administrator."
+            };
+        }
+
         // Create login session without storing password
         const session = {
             id: user.id,
