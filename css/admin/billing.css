@@ -1,0 +1,80 @@
+/* SemasaCare Admin Billing Monitoring
+   Uses the shared Admin dashboard shell and design tokens. */
+
+.billing-page-heading { align-items: center; }
+.billing-heading-actions { display:flex; align-items:center; gap:16px; flex-wrap:wrap; }
+.billing-refresh-btn {
+  border:0; border-radius:7px; padding:11px 15px; background:#078b8c;
+  color:#fff; font-size:12px; font-weight:600; cursor:pointer;
+}
+.billing-refresh-btn:hover { background:#067677; }
+.billing-stats-grid .billing-stat-card { min-width:0; }
+.billing-stats-grid .billing-stat-card:nth-child(1) { border-left:4px solid #2694d6; }
+.billing-stats-grid .billing-stat-card:nth-child(2) { border-left:4px solid #27a46d; }
+.billing-stats-grid .billing-stat-card:nth-child(3) { border-left:4px solid #e69b30; }
+.billing-stats-grid .billing-stat-card:nth-child(4) { border-left:4px solid #8865cf; }
+.billing-stat-card small { display:block; margin-top:5px; color:#82919a; font-size:10px; }
+.billing-section-heading { margin-bottom:17px; }
+.billing-section-heading h2 { margin:0 0 6px; color:#173f4d; font-size:17px; }
+.billing-section-heading p { color:#82919a; font-size:12px; }
+.billing-department-grid {
+  display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:15px;
+}
+.billing-department-card {
+  min-width:0; display:flex; align-items:center; gap:12px; padding:16px;
+  background:#fff; border:1px solid #e7eeee; border-radius:9px;
+}
+.billing-department-icon {
+  width:42px; height:42px; flex:0 0 42px; display:grid; place-items:center;
+  border-radius:9px; font-size:18px;
+}
+.billing-department-icon.lab { color:#2694d6; background:#e3f3ff; }
+.billing-department-icon.radiology { color:#8865cf; background:#f0eaff; }
+.billing-department-icon.pharmacy { color:#27a46d; background:#e5f7ef; }
+.billing-department-icon.general { color:#e69b30; background:#fff2df; }
+.billing-department-card h4 { color:#173f4d; font-size:13px; margin:0 0 5px; }
+.billing-department-card p { display:flex; flex-direction:column; gap:3px; color:#82919a; font-size:11px; }
+.billing-department-card p strong { color:#173f4d; font-size:13px; }
+.billing-department-card p small { font-size:10px; }
+.billing-filters { display:grid; grid-template-columns:minmax(220px,1fr) 190px 190px; gap:10px; margin-bottom:15px; }
+.billing-payment-filters { grid-template-columns:minmax(220px,1fr) 190px; }
+.billing-filters input,.billing-filters select {
+  min-width:0; width:100%; min-height:38px; padding:8px 11px;
+  border:1px solid #d9e3e8; border-radius:7px; background:#fff;
+  color:#52656d; font:inherit; font-size:11px;
+}
+.record-count {
+  padding:7px 11px; border-radius:20px; background:#f0f5f8;
+  color:#71869a; font-size:10px; white-space:nowrap;
+}
+.dashboard-table { min-width:900px; }
+.dashboard-table th { white-space:nowrap; }
+.dashboard-table td { vertical-align:middle; }
+.billing-status {
+  display:inline-flex; align-items:center; justify-content:center;
+  padding:5px 10px; border-radius:20px; font-size:10px; font-weight:700;
+  white-space:nowrap;
+}
+.billing-status.paid { color:#087443; background:#e8f7ef; }
+.billing-status.partially-paid { color:#946200; background:#fff6df; }
+.billing-status.unpaid { color:#b42318; background:#fff0ef; }
+.billing-readonly-note {
+  display:flex; align-items:center; gap:8px; color:#71869a;
+  font-size:11px; padding:2px 3px 15px;
+}
+.billing-readonly-note i { color:#078b8c; }
+@media(max-width:1100px) {
+  .billing-department-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media(max-width:850px) {
+  .billing-page-heading { align-items:flex-start; flex-direction:column; }
+  .billing-heading-actions { justify-content:space-between; width:100%; }
+  .billing-filters,.billing-payment-filters { grid-template-columns:1fr 1fr; }
+  .billing-filters input { grid-column:1/-1; }
+}
+@media(max-width:560px) {
+  .billing-department-grid { grid-template-columns:1fr; }
+  .billing-filters,.billing-payment-filters { grid-template-columns:1fr; }
+  .billing-filters input { grid-column:auto; }
+  .billing-heading-actions { align-items:flex-start; flex-direction:column; }
+}

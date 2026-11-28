@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Billing Monitoring | SemasaCare Admin</title>
+
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/admin.css">
+  <link rel="stylesheet" href="../../css/dashboard.css">
+  <link rel="stylesheet" href="../../css/admin/billing.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+  <div class="dashboard-container">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <i class="fas fa-heartbeat"></i>
+        <span>SemasaCare</span>
+      </div>
+
+      <div class="sidebar-profile">
+        <div class="profile-icon"><i class="fas fa-user-shield"></i></div>
+        <div>
+          <h3 id="adminName">Hospital Admin</h3>
+          <p>System Admin</p>
+        </div>
+      </div>
+
+      <nav class="sidebar-menu">
+        <p class="menu-heading">MAIN MENU</p>
+        <a href="../dashboards/admin-dashboard.html" class="menu-item">
+          <i class="fas fa-chart-pie"></i><span>Dashboard</span>
+        </a>
+        <a href="user-management.html" class="menu-item">
+          <i class="fas fa-users"></i><span>User Management</span>
+        </a>
+        <a href="../patient-list.html" class="menu-item">
+          <i class="fas fa-user-injured"></i><span>Patient Records</span>
+        </a>
+        <a href="manage-doctors.html" class="menu-item">
+          <i class="fas fa-user-doctor"></i><span>Doctors</span>
+        </a>
+        <a href="departments.html" class="menu-item">
+          <i class="fas fa-hospital"></i><span>Departments</span>
+        </a>
+
+        <p class="menu-heading">HOSPITAL SERVICES</p>
+        <a href="pharmacy-monitoring.html" class="menu-item">
+          <i class="fas fa-pills"></i><span>Pharmacy</span>
+        </a>
+        <a href="laboratory-monitoring.html" class="menu-item">
+          <i class="fas fa-flask"></i><span>Laboratory</span>
+        </a>
+        <a href="radiology-monitoring.html" class="menu-item">
+          <i class="fas fa-x-ray"></i><span>Radiology</span>
+        </a>
+        <a href="billing.html" class="menu-item active" aria-current="page">
+          <i class="fas fa-file-invoice-dollar"></i><span>Billing &amp; Payments</span>
+        </a>
+
+        <p class="menu-heading">SYSTEM</p>
+        <a href="reports-analytics.html" class="menu-item">
+          <i class="fas fa-chart-line"></i><span>Reports &amp; Analytics</span>
+        </a>
+        <a href="hospital-settings.html" class="menu-item">
+          <i class="fas fa-cog"></i><span>Hospital Settings</span>
+        </a>
+      </nav>
+
+      <button class="logout-btn" id="logoutBtn" type="button">
+        <i class="fas fa-sign-out-alt"></i><span>Logout</span>
+      </button>
+    </aside>
+
+    <main class="main-content">
+      <header class="top-header">
+        <div class="header-left">
+          <button id="menuToggle" class="menu-toggle" type="button" aria-label="Toggle sidebar">
+            <i class="fas fa-bars"></i>
+          </button>
+          <div>
+            <h2>Billing Monitoring</h2>
+            <p>Monitor patient invoices, collections and payment activity.</p>
+          </div>
+        </div>
+        <div class="header-right">
+          <div class="header-user">
+            <div class="header-avatar"><i class="fas fa-user-shield"></i></div>
+            <div>
+              <h4 id="headerAdminName">Hospital Admin</h4>
+              <p>System Admin</p>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <section class="dashboard-content">
+        <div class="page-heading billing-page-heading">
+          <div>
+            <h1>Billing Overview</h1>
+            <p>Read-only overview of invoices, payment collection and department balances.</p>
+          </div>
+          <div class="billing-heading-actions">
+            <span class="current-date" id="billingCurrentDate"></span>
+            <button class="billing-refresh-btn" id="refreshBilling" type="button">
+              <i class="fas fa-rotate"></i> Refresh Data
+            </button>
+          </div>
+        </div>
+
+        <div class="stats-grid billing-stats-grid">
+          <article class="stat-card billing-stat-card">
+            <div class="stat-icon patients-icon"><i class="fas fa-file-invoice"></i></div>
+            <div><p>Total Invoices</p><h2 id="totalInvoices">0</h2><small>All recorded invoices</small></div>
+          </article>
+          <article class="stat-card billing-stat-card">
+            <div class="stat-icon doctors-icon"><i class="fas fa-circle-check"></i></div>
+            <div><p>Paid Invoices</p><h2 id="paidInvoices">0</h2><small>Fully settled invoices</small></div>
+          </article>
+          <article class="stat-card billing-stat-card">
+            <div class="stat-icon appointments-icon"><i class="fas fa-clock"></i></div>
+            <div><p>Unpaid / Partial</p><h2 id="openInvoices">0</h2><small>Invoices with balance due</small></div>
+          </article>
+          <article class="stat-card billing-stat-card">
+            <div class="stat-icon staff-icon"><i class="fas fa-wallet"></i></div>
+            <div><p>Total Collection</p><h2 id="totalCollection">₹0.00</h2><small>Recorded payment transactions</small></div>
+          </article>
+        </div>
+
+        <section class="section-card">
+          <div class="section-heading billing-section-heading">
+            <div>
+              <h2>Department Payment Tracker</h2>
+              <p>Outstanding invoice item balances grouped by department.</p>
+            </div>
+          </div>
+          <div class="billing-department-grid">
+            <article class="billing-department-card">
+              <div class="billing-department-icon lab"><i class="fas fa-flask"></i></div>
+              <div><h4>Laboratory</h4><p><strong id="labOutstanding">₹0.00</strong><small id="labPendingCount">0 unpaid items</small></p></div>
+            </article>
+            <article class="billing-department-card">
+              <div class="billing-department-icon radiology"><i class="fas fa-x-ray"></i></div>
+              <div><h4>Radiology</h4><p><strong id="radiologyOutstanding">₹0.00</strong><small id="radiologyPendingCount">0 unpaid items</small></p></div>
+            </article>
+            <article class="billing-department-card">
+              <div class="billing-department-icon pharmacy"><i class="fas fa-pills"></i></div>
+              <div><h4>Pharmacy</h4><p><strong id="pharmacyOutstanding">₹0.00</strong><small id="pharmacyPendingCount">0 unpaid items</small></p></div>
+            </article>
+            <article class="billing-department-card">
+              <div class="billing-department-icon general"><i class="fas fa-hospital"></i></div>
+              <div><h4>Other / General</h4><p><strong id="generalOutstanding">₹0.00</strong><small id="generalPendingCount">0 unpaid items</small></p></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="section-card">
+          <div class="section-heading billing-section-heading">
+            <div>
+              <h2>Invoice Register</h2>
+              <p>Read-only list of generated patient invoices and their payment status.</p>
+            </div>
+            <span class="record-count" id="invoiceRecordCount">0 records</span>
+          </div>
+          <div class="billing-filters">
+            <input type="search" id="invoiceSearch" placeholder="Search invoice, patient or Patient ID...">
+            <select id="invoiceStatusFilter" aria-label="Filter invoices by payment status">
+              <option value="all">All Payment Statuses</option>
+              <option value="Paid">Paid</option>
+              <option value="Partially Paid">Partially Paid</option>
+              <option value="Unpaid">Unpaid</option>
+            </select>
+            <select id="invoiceDepartmentFilter" aria-label="Filter invoices by department">
+              <option value="all">All Departments</option>
+              <option value="Laboratory">Laboratory</option>
+              <option value="Radiology">Radiology</option>
+              <option value="Pharmacy">Pharmacy</option>
+              <option value="General">Other / General</option>
+            </select>
+          </div>
+          <div class="table-container">
+            <table class="dashboard-table">
+              <thead><tr>
+                <th>Invoice ID</th><th>Patient</th><th>Department</th><th>Invoice Date</th>
+                <th>Total</th><th>Paid</th><th>Balance</th><th>Status</th>
+              </tr></thead>
+              <tbody id="invoiceTableBody">
+                <tr><td colspan="8" class="empty-message">Loading invoices...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="section-card">
+          <div class="section-heading billing-section-heading">
+            <div>
+              <h2>Payment Transactions</h2>
+              <p>Recorded payment ledger entries. No payment actions are available to Admin.</p>
+            </div>
+            <span class="record-count" id="paymentRecordCount">0 records</span>
+          </div>
+          <div class="billing-filters billing-payment-filters">
+            <input type="search" id="paymentSearch" placeholder="Search payment, invoice or patient...">
+            <select id="paymentDepartmentFilter" aria-label="Filter payment transactions by department">
+              <option value="all">All Departments</option>
+              <option value="Laboratory">Laboratory</option>
+              <option value="Radiology">Radiology</option>
+              <option value="Pharmacy">Pharmacy</option>
+              <option value="General">Other / General</option>
+            </select>
+          </div>
+          <div class="table-container">
+            <table class="dashboard-table">
+              <thead><tr>
+                <th>Payment ID</th><th>Invoice ID</th><th>Patient</th><th>Payment Date</th>
+                <th>Method</th><th>Department</th><th>Received By</th><th>Amount</th>
+              </tr></thead>
+              <tbody id="paymentTableBody">
+                <tr><td colspan="8" class="empty-message">Loading payments...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+        <p class="billing-readonly-note"><i class="fas fa-eye"></i> Admin access is view-only. Invoice creation and payment recording remain in the Billing module.</p>
+      </section>
+    </main>
+  </div>
+
+  <script src="../../js/auth.js"></script>
+  <script src="../../js/admin/billing.js"></script>
+</body>
+</html>
