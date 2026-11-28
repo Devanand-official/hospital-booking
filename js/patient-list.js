@@ -23,6 +23,7 @@ document.addEventListener("DOMContentLoaded", function () {
     doctor: "Doctor",
     pharmacist: "Pharmacist",
     laboratory: "Laboratory Technician",
+    radiology: "Radiology Technician",
     accountant: "Accountant",
   };
 
@@ -85,24 +86,29 @@ document.addEventListener("DOMContentLoaded", function () {
                     <span>Doctors</span>
                 </a>
 
-                <a href="#" class="menu-item">
+                <a href="./admin/departments.html" class="menu-item">
                     <i class="fas fa-hospital"></i>
                     <span>Departments</span>
                 </a>
 
                 <p class="menu-heading">HOSPITAL SERVICES</p>
 
-                <a href="#" class="menu-item">
+                <a href="./admin/pharmacy-monitoring.html" class="menu-item">
                     <i class="fas fa-pills"></i>
                     <span>Pharmacy</span>
                 </a>
 
-                <a href="#" class="menu-item">
+                <a href="./admin/laboratory-monitoring.html" class="menu-item">
                     <i class="fas fa-flask"></i>
                     <span>Laboratory</span>
                 </a>
 
-                <a href="#" class="menu-item">
+                <a href="./admin/radiology-monitoring.html" class="menu-item">
+                    <i class="fas fa-x-ray"></i>
+                    <span>Radiology</span>
+                </a>
+
+                <a href="./admin/billing.html" class="menu-item">
                     <i class="fas fa-file-invoice-dollar"></i>
                     <span>Billing & Payments</span>
                 </a>
@@ -131,11 +137,10 @@ document.addEventListener("DOMContentLoaded", function () {
   function getPatients() {
     try {
       const storedPatients = JSON.parse(
-        localStorage.getItem("semasacarePatients")
+        localStorage.getItem("semasacarePatients"),
       );
 
       return Array.isArray(storedPatients) ? storedPatients : [];
-
     } catch (error) {
       console.error("Unable to read patient records:", error);
       return [];
@@ -149,10 +154,18 @@ document.addEventListener("DOMContentLoaded", function () {
       const searchText = String(searchTerm).toLowerCase();
 
       return (
-        String(patient.name || "").toLowerCase().includes(searchText) ||
-        String(patient.email || "").toLowerCase().includes(searchText) ||
-        String(patient.phone || "").toLowerCase().includes(searchText) ||
-        String(patient.id || "").toLowerCase().includes(searchText)
+        String(patient.name || "")
+          .toLowerCase()
+          .includes(searchText) ||
+        String(patient.email || "")
+          .toLowerCase()
+          .includes(searchText) ||
+        String(patient.phone || "")
+          .toLowerCase()
+          .includes(searchText) ||
+        String(patient.id || "")
+          .toLowerCase()
+          .includes(searchText)
       );
     });
 
@@ -164,10 +177,11 @@ document.addEventListener("DOMContentLoaded", function () {
       tableBody.innerHTML = `
                 <tr>
                     <td colspan="6" class="empty-message">
-                        ${patients.length === 0
-          ? "No patient records found. Register a patient first."
-          : "No matching patients found."
-        }
+                        ${
+                          patients.length === 0
+                            ? "No patient records found. Register a patient first."
+                            : "No matching patients found."
+                        }
                     </td>
                 </tr>
             `;

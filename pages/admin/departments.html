@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Department Management | SemasaCare</title>
+
+    <link rel="stylesheet" href="../../css/style.css" />
+    <link rel="stylesheet" href="../../css/dashboard.css" />
+    <link rel="stylesheet" href="../../css/departments.css" />
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+  </head>
+
+  <body>
+    <div class="dashboard-container">
+      <!-- SIDEBAR -->
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-brand">
+          <i class="fas fa-heartbeat"></i>
+          <span>SemasaCare</span>
+        </div>
+
+        <div class="sidebar-profile">
+          <div class="profile-icon">
+            <i class="fas fa-user-shield"></i>
+          </div>
+          <div>
+            <h3>Administrator</h3>
+            <p>System Admin</p>
+          </div>
+        </div>
+
+        <nav class="sidebar-menu">
+          <p class="menu-heading">MAIN MENU</p>
+
+          <a href="../dashboards/admin-dashboard.html" class="menu-item">
+            <i class="fas fa-chart-pie"></i>
+            <span>Dashboard</span>
+          </a>
+
+          <a href="user-management.html" class="menu-item">
+            <i class="fas fa-users"></i>
+            <span>User Management</span>
+          </a>
+
+          <a href="../patient-list.html" class="menu-item">
+            <i class="fas fa-user-injured"></i>
+            <span>Patient Records</span>
+          </a>
+
+          <a href="manage-doctors.html" class="menu-item">
+            <i class="fas fa-user-doctor"></i>
+            <span>Doctors</span>
+          </a>
+
+          <a href="departments.html" class="menu-item active">
+            <i class="fas fa-hospital"></i>
+            <span>Departments</span>
+          </a>
+
+          <p class="menu-heading">HOSPITAL SERVICES</p>
+
+          <a href="pharmacy-monitoring.html" class="menu-item">
+            <i class="fas fa-pills"></i>
+            <span>Pharmacy</span>
+          </a>
+
+          <a href="laboratory-monitoring.html" class="menu-item">
+            <i class="fas fa-flask"></i>
+            <span>Laboratory</span>
+          </a>
+
+          <a href="radiology.html" class="menu-item">
+            <i class="fas fa-x-ray"></i>
+            <span>Radiology</span>
+          </a>
+
+          <a href="billing.html" class="menu-item">
+            <i class="fas fa-file-invoice-dollar"></i>
+            <span>Billing & Payments</span>
+          </a>
+
+          <p class="menu-heading">SYSTEM</p>
+
+          <a href="reports-analytics.html" class="menu-item">
+            <i class="fas fa-chart-line"></i>
+            <span>Reports & Analytics</span>
+          </a>
+
+          <a href="hospital-settings.html" class="menu-item">
+            <i class="fas fa-cog"></i>
+            <span>Hospital Settings</span>
+          </a>
+        </nav>
+
+        <button class="logout-btn" id="logoutBtn">
+          <i class="fas fa-sign-out-alt"></i>
+          <span>Logout</span>
+        </button>
+      </aside>
+
+      <!-- MAIN CONTENT -->
+      <main class="main-content">
+        <!-- HEADER -->
+        <header class="top-header">
+          <div class="header-left">
+            <button
+              id="menuToggle"
+              class="menu-toggle"
+              aria-label="Toggle sidebar"
+            >
+              <i class="fas fa-bars"></i>
+            </button>
+
+            <div>
+              <h2>Department Management</h2>
+              <p>Manage hospital departments and doctor assignments.</p>
+            </div>
+          </div>
+
+          <div class="header-right">
+            <div class="header-user">
+              <div class="header-avatar">
+                <i class="fas fa-user-shield"></i>
+              </div>
+
+              <div>
+                <h4 id="adminName">Hospital Admin</h4>
+                <p>System Admin</p>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <!-- PAGE CONTENT -->
+        <section class="dashboard-content departments-content">
+          <div class="page-heading">
+            <div>
+              <h1>Department Management</h1>
+              <p>Manage departments, assigned doctors and department status.</p>
+            </div>
+
+            <button class="add-department-btn" id="addDepartmentBtn">
+              <i class="fas fa-plus"></i>
+              Add Department
+            </button>
+          </div>
+
+          <!-- SUMMARY CARDS -->
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-icon patients-icon">
+                <i class="fas fa-hospital"></i>
+              </div>
+              <div>
+                <p>Total Departments</p>
+                <h2 id="totalDepartments">0</h2>
+              </div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-icon appointments-icon">
+                <i class="fas fa-circle-check"></i>
+              </div>
+              <div>
+                <p>Active Departments</p>
+                <h2 id="activeDepartments">0</h2>
+              </div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-icon staff-icon">
+                <i class="fas fa-user-doctor"></i>
+              </div>
+              <div>
+                <p>Assigned Doctors</p>
+                <h2 id="assignedDoctorsCount">0</h2>
+              </div>
+            </div>
+          </div>
+
+          <!-- DEPARTMENT DIRECTORY -->
+          <div class="section-card">
+            <div class="department-toolbar">
+              <div>
+                <h2>Department Directory</h2>
+                <p>View and manage hospital departments.</p>
+              </div>
+
+              <div class="department-filters">
+                <div class="department-search">
+                  <i class="fas fa-search"></i>
+                  <input
+                    type="search"
+                    id="departmentSearch"
+                    placeholder="Search departments..."
+                  />
+                </div>
+
+                <select id="departmentStatusFilter">
+                  <option value="all">All Status</option>
+                  <option value="active">Active</option>
+                  <option value="inactive">Inactive</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="table-container">
+              <table class="department-table">
+                <thead>
+                  <tr>
+                    <th>Department ID</th>
+                    <th>Department Name</th>
+                    <th>Department Head</th>
+                    <th>Assigned Doctors</th>
+                    <th>Contact</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+
+                <tbody id="departmentsTableBody">
+                  <tr>
+                    <td colspan="7" class="empty-table">
+                      Loading departments...
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="department-footer">
+              <span id="departmentCount">Showing 0 departments</span>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- ADD / EDIT DEPARTMENT MODAL -->
+    <div class="department-modal" id="departmentModal">
+      <div class="department-modal-content">
+        <div class="modal-header">
+          <div>
+            <h2 id="modalTitle">Add Department</h2>
+            <p>Enter the department information below.</p>
+          </div>
+
+          <button
+            type="button"
+            class="modal-close"
+            id="closeDepartmentModal"
+            aria-label="Close"
+          >
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+
+        <form id="departmentForm">
+          <input type="hidden" id="departmentId" />
+
+          <div class="department-form-grid">
+            <div class="form-group full-width">
+              <label for="departmentName">Department Name *</label>
+              <input
+                type="text"
+                id="departmentName"
+                required
+                maxlength="80"
+                placeholder="Enter department name"
+              />
+            </div>
+
+            <div class="form-group full-width">
+              <label for="departmentDescription">Description</label>
+              <textarea
+                id="departmentDescription"
+                rows="3"
+                maxlength="500"
+                placeholder="Enter department description"
+              ></textarea>
+            </div>
+
+            <div class="form-group">
+              <label for="departmentHead">Department Head</label>
+              <select id="departmentHead">
+                <option value="">Select department head</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="departmentContact">Contact Number</label>
+              <input
+                type="tel"
+                id="departmentContact"
+                maxlength="20"
+                placeholder="Enter contact number"
+              />
+            </div>
+
+            <div class="form-group full-width">
+              <label for="assignedDoctors">Assign Doctors</label>
+              <select
+                id="assignedDoctors"
+                multiple
+                size="5"
+                aria-describedby="doctorSelectionHelp"
+              ></select>
+              <small id="doctorSelectionHelp">
+                Hold Ctrl (Windows) or Command (Mac) to select multiple doctors.
+              </small>
+            </div>
+
+            <div class="form-group">
+              <label for="departmentStatus">Department Status</label>
+              <select id="departmentStatus">
+                <option value="active">Active</option>
+                <option value="inactive">Inactive</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="modal-actions">
+            <button type="button" class="cancel-btn" id="cancelDepartmentBtn">
+              Cancel
+            </button>
+
+            <button type="submit" class="save-department-btn">
+              <i class="fas fa-save"></i>
+              Save Department
+            </button>
+          </div>
+
+          <p id="departmentFormMessage" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+
+    <!-- VIEW DEPARTMENT MODAL -->
+    <div class="department-modal" id="viewDepartmentModal">
+      <div class="department-modal-content view-department-content">
+        <div class="modal-header">
+          <div>
+            <h2>Department Details</h2>
+            <p>Department information and assigned doctors.</p>
+          </div>
+
+          <button
+            type="button"
+            class="modal-close"
+            id="closeViewModal"
+            aria-label="Close"
+          >
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+
+        <div id="departmentDetails"></div>
+      </div>
+    </div>
+
+    <script src="../../js/auth.js"></script>
+    <script src="../../js/departments.js"></script>
+  </body>
+</html>

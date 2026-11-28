@@ -1,0 +1,532 @@
+/* =========================================================
+   SemasaCare Admin - Radiology Monitoring
+   Uses the shared style.css, admin.css and dashboard.css.
+   This file styles only Radiology-specific content.
+========================================================= */
+
+:root {
+  --radiology-teal: #078b8c;
+  --radiology-line: #e5ecef;
+  --radiology-muted: #82919a;
+}
+
+button,
+input,
+select {
+  font-family: Arial, sans-serif;
+}
+
+/* Header and page heading */
+.top-header .header-left h2 {
+  color: #103b49;
+}
+.page-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+.page-heading h1 {
+  color: #173f4d;
+  font-size: 24px;
+  margin-bottom: 7px;
+}
+.page-heading p {
+  color: #81919a;
+  font-size: 13px;
+}
+.refresh-btn {
+  border: 0;
+  border-radius: 7px;
+  background: #078b8c;
+  color: #fff;
+  padding: 10px 15px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.refresh-btn:hover {
+  background: #066f70;
+}
+
+/* Three cards per row, matching Laboratory Monitoring */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 25px;
+}
+.stats-grid .stat-card {
+  min-height: 103px;
+  padding: 20px;
+  background: #fff;
+  border: 1px solid #e5ecef;
+  border-left: 4px solid transparent;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+.stats-grid .stat-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+}
+.stats-grid .stat-card:nth-child(1) {
+  border-left-color: #2694d6;
+}
+.stats-grid .stat-card:nth-child(2) {
+  border-left-color: #27a46d;
+}
+.stats-grid .stat-card:nth-child(3) {
+  border-left-color: #e69b30;
+}
+.stats-grid .stat-card:nth-child(4) {
+  border-left-color: #8865cf;
+}
+.stats-grid .stat-card:nth-child(5) {
+  border-left-color: #078b8c;
+}
+
+.stat-icon {
+  width: 48px;
+  height: 48px;
+  flex: 0 0 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9px;
+  font-size: 20px;
+}
+.stat-icon.blue {
+  background: #e3f3ff;
+  color: #2694d6;
+}
+.stat-icon.orange {
+  background: #fff2df;
+  color: #e69b30;
+}
+.stat-icon.purple {
+  background: #f0eaff;
+  color: #8865cf;
+}
+.stat-icon.cyan {
+  background: #e2f6f7;
+  color: #078b8c;
+}
+.stat-icon.green {
+  background: #e5f7ef;
+  color: #27a46d;
+}
+.stat-card span {
+  display: block;
+  color: #82919a;
+  font-size: 12px;
+}
+.stat-card h3 {
+  color: #173f4d;
+  font-size: 25px;
+  margin: 5px 0 0;
+}
+.stat-card small {
+  display: block;
+  color: #82919a;
+  font-size: 10px;
+  margin-top: 5px;
+}
+
+/* White content sections */
+.panel {
+  background: #fff;
+  padding: 20px;
+  border: 1px solid #e5ecef;
+  border-radius: 10px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+}
+.panel-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.panel-heading h2 {
+  color: #173f4d;
+  font-size: 17px;
+  margin: 0 0 7px;
+}
+.panel-heading p {
+  color: #82919a;
+  font-size: 12px;
+  margin: 0;
+}
+.record-count {
+  flex-shrink: 0;
+  color: #607780;
+  background: #f0f5f7;
+  padding: 7px 11px;
+  border-radius: 20px;
+  font-size: 11px;
+}
+
+/* Search and filters */
+.filters {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.filters input,
+.filters select {
+  min-height: 38px;
+  padding: 8px 11px;
+  border: 1px solid #d9e3e8;
+  border-radius: 7px;
+  color: #344b55;
+  background: #fff;
+  font-size: 12px;
+  outline: none;
+}
+.filters input {
+  flex: 1;
+  min-width: 180px;
+}
+.filters select {
+  min-width: 190px;
+}
+.filters input:focus,
+.filters select:focus {
+  border-color: #078b8c;
+  box-shadow: 0 0 0 2px rgba(7, 139, 140, 0.1);
+}
+
+/* Tables */
+.table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+.table-wrapper table {
+  width: 100%;
+  min-width: 850px;
+  border-collapse: collapse;
+}
+.table-wrapper th {
+  padding: 14px 12px;
+  background: #f4f8f9;
+  color: #607780;
+  font-size: 11px;
+  font-weight: 600;
+  text-align: left;
+  text-transform: none;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+.table-wrapper td {
+  padding: 14px 12px;
+  color: #52656d;
+  font-size: 12px;
+  border-bottom: 1px solid #edf1f2;
+  vertical-align: middle;
+}
+.table-wrapper tbody tr:hover {
+  background: #f8fbfb;
+}
+.table-wrapper tbody tr:last-child td {
+  border-bottom: 0;
+}
+.empty-cell {
+  text-align: center !important;
+  color: #9aa8ae !important;
+  padding: 25px !important;
+}
+.primary-cell {
+  color: #087f80;
+  font-weight: 700;
+}
+.table-wrapper td small {
+  display: block;
+  color: #91a0a8;
+  font-size: 10px;
+  margin-top: 4px;
+}
+
+/* Status, priority and payment labels */
+.status-badge,
+.priority-badge,
+.payment-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.status-badge.pending {
+  background: #fff3dc;
+  color: #c78a21;
+}
+.status-badge.scheduled {
+  background: #e6efff;
+  color: #426ec1;
+}
+.status-badge.progress {
+  background: #e0f5f7;
+  color: #087f8c;
+}
+.status-badge.completed,
+.status-badge.released {
+  background: #e2f6eb;
+  color: #218c55;
+}
+.status-badge.cancelled {
+  background: #fde8e7;
+  color: #d34d49;
+}
+.status-badge.draft {
+  background: #f0eaff;
+  color: #7550a8;
+}
+.priority-badge.urgent,
+.priority-badge.critical {
+  background: #fde8e8;
+  color: #b42323;
+}
+.priority-badge.high {
+  background: #fff0df;
+  color: #a95b12;
+}
+.priority-badge.routine,
+.priority-badge.normal,
+.priority-badge.low {
+  background: #edf2f5;
+  color: #607783;
+}
+.payment-badge.paid {
+  background: #e5f6eb;
+  color: #237b49;
+}
+.payment-badge.partial {
+  background: #fff4df;
+  color: #a96a0b;
+}
+.payment-badge.unpaid {
+  background: #fdeaea;
+  color: #b63d3d;
+}
+.payment-badge.exempt {
+  background: #e8f1ff;
+  color: #3268b2;
+}
+.view-btn {
+  border: 1px solid #cfe4e4;
+  background: #f1fafa;
+  color: #087f80;
+  padding: 6px 9px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.view-btn:hover {
+  background: #e1f2f2;
+}
+.last-updated {
+  text-align: right;
+  color: #7c8d96;
+  font-size: 10px;
+  margin: 6px 2px 12px;
+}
+.data-note {
+  font-size: 11px;
+  line-height: 1.5;
+  color: #687f89;
+  background: #eaf1f4;
+  padding: 12px 14px;
+  border-radius: 8px;
+}
+.data-note i {
+  margin-right: 6px;
+  color: #477b8b;
+}
+
+/* Details modal */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  background: rgba(12, 34, 43, 0.55);
+  padding: 20px;
+  align-items: center;
+  justify-content: center;
+}
+.modal-overlay.show {
+  display: flex;
+}
+.details-modal {
+  width: min(760px, 100%);
+  max-height: 90vh;
+  overflow: auto;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+}
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 20px 22px;
+  border-bottom: 1px solid var(--radiology-line);
+}
+.modal-header h2 {
+  margin: 0 0 5px;
+  font-size: 18px;
+  color: #173f4d;
+}
+.modal-header p {
+  margin: 0;
+  color: #82919a;
+  font-size: 11px;
+}
+.modal-close {
+  border: 0;
+  background: #f0f4f5;
+  border-radius: 7px;
+  width: 32px;
+  height: 32px;
+  font-size: 23px;
+  color: #52666f;
+  cursor: pointer;
+}
+.modal-body {
+  padding: 20px 22px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.detail-item {
+  border: 1px solid #e9eff1;
+  border-radius: 8px;
+  padding: 11px;
+  min-width: 0;
+}
+.detail-item span {
+  display: block;
+  font-size: 10px;
+  color: #82929a;
+  margin-bottom: 6px;
+}
+.detail-item strong {
+  font-size: 12px;
+  color: #304a55;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.modal-footer {
+  padding: 14px 22px;
+  border-top: 1px solid var(--radiology-line);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.close-btn {
+  border: 0;
+  background: #078b8c;
+  color: #fff;
+  border-radius: 7px;
+  padding: 9px 18px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.readonly-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: #e6f4f4;
+  color: #087f80;
+  padding: 7px 11px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+@media (max-width: 1100px) {
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 850px) {
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .page-heading {
+    align-items: flex-start;
+  }
+}
+@media (max-width: 600px) {
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+  .page-heading {
+    flex-direction: column;
+  }
+  .page-heading h1 {
+    font-size: 21px;
+  }
+  .panel {
+    padding: 16px;
+  }
+  .panel-heading {
+    align-items: flex-start;
+  }
+  .filters {
+    flex-direction: column;
+  }
+  .filters select {
+    width: 100%;
+  }
+  .modal-body {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 850px) {
+  .stats-grid .stat-card:hover {
+    transform: none;
+  }
+}
+/* Radiology Statistics - Correct Border Colors */
+
+.stats-grid .stat-card {
+  border-left: 4px solid transparent;
+}
+
+/* 1. Total Requests - Blue */
+.stats-grid .stat-card:nth-child(1) {
+  border-left-color: #2694d6;
+}
+
+/* 2. Pending Requests - Green */
+.stats-grid .stat-card:nth-child(2) {
+  border-left-color: #27a46d;
+}
+
+/* 3. Scheduled Procedures - Orange */
+.stats-grid .stat-card:nth-child(3) {
+  border-left-color: #e69b30;
+}
+
+/* 4. Imaging In Progress - Purple */
+.stats-grid .stat-card:nth-child(4) {
+  border-left-color: #8865cf;
+}
+
+/* 5. Released Reports - Teal */
+.stats-grid .stat-card:nth-child(5) {
+  border-left-color: #27a46d;
+}

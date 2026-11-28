@@ -1,0 +1,490 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Radiology Monitoring | SemasaCare Admin</title>
+    <link rel="stylesheet" href="../../css/style.css" />
+    <link rel="stylesheet" href="../../css/admin.css" />
+    <link rel="stylesheet" href="../../css/dashboard.css" />
+    <link rel="stylesheet" href="../../css/admin/radiology.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+    <script src="../../js/auth.js" defer></script>
+    <script src="../../js/admin/radiology.js" defer></script>
+  </head>
+  <body>
+    <div class="dashboard-container">
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-brand">
+          <i class="fas fa-heartbeat"></i>
+          <span>SemasaCare</span>
+        </div>
+
+        <div class="sidebar-profile">
+          <div class="profile-icon">
+            <i class="fas fa-user-shield"></i>
+          </div>
+          <div>
+            <h3 id="adminName">Hospital Admin</h3>
+            <p>System Admin</p>
+          </div>
+        </div>
+
+        <nav class="sidebar-menu">
+          <p class="menu-heading">MAIN MENU</p>
+
+          <a href="../dashboards/admin-dashboard.html" class="menu-item">
+            <i class="fas fa-chart-pie"></i>
+            <span>Dashboard</span>
+          </a>
+
+          <a href="user-management.html" class="menu-item">
+            <i class="fas fa-users"></i>
+            <span>User Management</span>
+          </a>
+
+          <a href="../patient-list.html" class="menu-item">
+            <i class="fas fa-user-injured"></i>
+            <span>Patient Records</span>
+          </a>
+
+          <a href="manage-doctors.html" class="menu-item">
+            <i class="fas fa-user-doctor"></i>
+            <span>Doctors</span>
+          </a>
+
+          <a href="departments.html" class="menu-item">
+            <i class="fas fa-hospital"></i>
+            <span>Departments</span>
+          </a>
+
+          <p class="menu-heading">HOSPITAL SERVICES</p>
+
+          <a href="pharmacy-monitoring.html" class="menu-item">
+            <i class="fas fa-pills"></i>
+            <span>Pharmacy</span>
+          </a>
+
+          <a href="laboratory-monitoring.html" class="menu-item">
+            <i class="fas fa-flask"></i>
+            <span>Laboratory</span>
+          </a>
+
+          <a href="radiology.html" class="menu-item active" aria-current="page">
+            <i class="fas fa-x-ray"></i>
+            <span>Radiology</span>
+          </a>
+
+          <a href="billing.html" class="menu-item">
+            <i class="fas fa-file-invoice-dollar"></i>
+            <span>Billing &amp; Payments</span>
+          </a>
+
+          <p class="menu-heading">SYSTEM</p>
+
+          <a href="reports-analytics.html" class="menu-item">
+            <i class="fas fa-chart-line"></i>
+            <span>Reports &amp; Analytics</span>
+          </a>
+
+          <a href="hospital-settings.html" class="menu-item">
+            <i class="fas fa-cog"></i>
+            <span>Hospital Settings</span>
+          </a>
+        </nav>
+
+        <button class="logout-btn" id="logoutBtn" type="button">
+          <i class="fas fa-sign-out-alt"></i>
+          <span>Logout</span>
+        </button>
+      </aside>
+
+      <main class="main-content">
+        <header class="top-header">
+          <div class="header-left">
+            <button
+              class="menu-toggle"
+              id="menuToggle"
+              type="button"
+              aria-label="Toggle navigation"
+            >
+              <i class="fas fa-bars"></i>
+            </button>
+            <div>
+              <h2>Radiology Monitoring</h2>
+              <p>Monitor imaging requests, procedures, results and reports</p>
+            </div>
+          </div>
+          <div class="header-right">
+            <div class="header-user">
+              <div class="header-avatar">
+                <i class="fas fa-user-shield"></i>
+              </div>
+              <div>
+                <h4 id="headerAdminName">Administrator</h4>
+                <p>System Admin</p>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <section class="dashboard-content">
+          <div class="page-heading">
+            <div>
+              <h1>Radiology Overview</h1>
+              <p>Current radiology activity and operational status</p>
+            </div>
+            <button class="refresh-btn" id="refreshBtn" type="button">
+              <i class="fas fa-rotate"></i> Refresh Data
+            </button>
+          </div>
+
+          <div class="stats-grid">
+            <article class="stat-card">
+              <div class="stat-icon blue">
+                <i class="fas fa-file-medical"></i>
+              </div>
+              <div>
+                <span>Total Requests</span>
+                <h3 id="totalRequests">0</h3>
+                <small>All radiology requests</small>
+              </div>
+            </article>
+            <article class="stat-card">
+              <div class="stat-icon orange">
+                <i class="fas fa-hourglass-half"></i>
+              </div>
+              <div>
+                <span>Pending Requests</span>
+                <h3 id="pendingRequests">0</h3>
+                <small>Awaiting acceptance</small>
+              </div>
+            </article>
+            <article class="stat-card">
+              <div class="stat-icon purple">
+                <i class="fas fa-calendar-check"></i>
+              </div>
+              <div>
+                <span>Scheduled Procedures</span>
+                <h3 id="scheduledProcedures">0</h3>
+                <small>Not cancelled or completed</small>
+              </div>
+            </article>
+            <article class="stat-card">
+              <div class="stat-icon cyan"><i class="fas fa-x-ray"></i></div>
+              <div>
+                <span>Imaging In Progress</span>
+                <h3 id="imagingInProgress">0</h3>
+                <small>Active imaging records</small>
+              </div>
+            </article>
+            <article class="stat-card">
+              <div class="stat-icon green">
+                <i class="fas fa-file-circle-check"></i>
+              </div>
+              <div>
+                <span>Released Reports</span>
+                <h3 id="releasedReports">0</h3>
+                <small>Reports marked Released</small>
+              </div>
+            </article>
+          </div>
+
+          <section class="panel">
+            <div class="panel-heading">
+              <div>
+                <h2>Radiology Requests</h2>
+                <p>Requests created by the Doctor module</p>
+              </div>
+              <span class="record-count" id="requestCount">0 records</span>
+            </div>
+            <div class="filters">
+              <input
+                type="search"
+                id="requestSearch"
+                placeholder="Search request, patient, doctor or examination..."
+              />
+              <select id="requestStatusFilter">
+                <option value="all">All Request Statuses</option>
+                <option value="pending">Pending</option>
+                <option value="scheduled">Accepted / Scheduled</option>
+                <option value="progress">In Progress</option>
+                <option value="completed">Completed</option>
+                <option value="cancelled">Cancelled</option>
+              </select>
+            </div>
+            <div class="table-wrapper">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Request ID</th>
+                    <th>Patient</th>
+                    <th>Examination</th>
+                    <th>Doctor</th>
+                    <th>Request Date</th>
+                    <th>Priority</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="requestsTableBody">
+                  <tr>
+                    <td colspan="8" class="empty-cell">Loading requests...</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-heading">
+              <div>
+                <h2>Scheduled Procedures</h2>
+                <p>Accepted and scheduled radiology procedures</p>
+              </div>
+              <span class="record-count" id="scheduleCount">0 records</span>
+            </div>
+            <div class="filters">
+              <input
+                type="search"
+                id="scheduleSearch"
+                placeholder="Search schedule, patient, examination, room or technician..."
+              />
+              <select id="scheduleStatusFilter">
+                <option value="all">All Schedule Statuses</option>
+                <option value="scheduled">Scheduled</option>
+                <option value="progress">In Progress</option>
+                <option value="completed">Completed</option>
+                <option value="cancelled">Cancelled</option>
+              </select>
+            </div>
+            <div class="table-wrapper">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Schedule ID</th>
+                    <th>Request ID</th>
+                    <th>Patient</th>
+                    <th>Examination</th>
+                    <th>Date & Time</th>
+                    <th>Room</th>
+                    <th>Technician</th>
+                    <th>Status</th>
+                    <th>Payment</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="schedulesTableBody">
+                  <tr>
+                    <td colspan="10" class="empty-cell">
+                      Loading schedules...
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-heading">
+              <div>
+                <h2>Imaging Records</h2>
+                <p>Recorded imaging procedures and completion details</p>
+              </div>
+              <span class="record-count" id="imageCount">0 records</span>
+            </div>
+            <div class="filters">
+              <input
+                type="search"
+                id="imageSearch"
+                placeholder="Search imaging record, patient, examination or technician..."
+              />
+            </div>
+            <div class="table-wrapper">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Schedule ID</th>
+                    <th>Patient</th>
+                    <th>Examination</th>
+                    <th>Technician</th>
+                    <th>Started At</th>
+                    <th>Completed At</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="imagesTableBody">
+                  <tr>
+                    <td colspan="8" class="empty-cell">
+                      Loading imaging records...
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-heading">
+              <div>
+                <h2>Radiology Results</h2>
+                <p>View recorded findings, impressions and result status</p>
+              </div>
+              <span class="record-count" id="resultCount">0 records</span>
+            </div>
+            <div class="filters">
+              <input
+                type="search"
+                id="resultSearch"
+                placeholder="Search result, patient, examination or doctor..."
+              />
+              <select id="resultStatusFilter">
+                <option value="all">All Result Statuses</option>
+                <option value="draft">Draft</option>
+                <option value="completed">Completed</option>
+              </select>
+            </div>
+            <div class="table-wrapper">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Result ID</th>
+                    <th>Patient</th>
+                    <th>Examination</th>
+                    <th>Doctor</th>
+                    <th>Recorded By</th>
+                    <th>Updated</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="resultsTableBody">
+                  <tr>
+                    <td colspan="8" class="empty-cell">Loading results...</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-heading">
+              <div>
+                <h2>Radiology Reports</h2>
+                <p>View report drafts and released reports</p>
+              </div>
+              <span class="record-count" id="reportCount">0 records</span>
+            </div>
+            <div class="filters">
+              <input
+                type="search"
+                id="reportSearch"
+                placeholder="Search report, patient, examination or reviewer..."
+              />
+              <select id="reportStatusFilter">
+                <option value="all">All Report Statuses</option>
+                <option value="draft">Draft</option>
+                <option value="released">Released</option>
+              </select>
+            </div>
+            <div class="table-wrapper">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Report ID</th>
+                    <th>Patient</th>
+                    <th>Examination</th>
+                    <th>Reviewer</th>
+                    <th>Prepared By</th>
+                    <th>Report Date</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="reportsTableBody">
+                  <tr>
+                    <td colspan="8" class="empty-cell">Loading reports...</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-heading">
+              <div>
+                <h2>Recorded Staff Activity</h2>
+                <p>
+                  Activity derived from technician, scheduler, result recorder
+                  and reviewer fields
+                </p>
+              </div>
+            </div>
+            <div class="table-wrapper">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Staff Member</th>
+                    <th>Scheduled Procedures</th>
+                    <th>Imaging Records</th>
+                    <th>Results Recorded</th>
+                    <th>Reports Prepared</th>
+                  </tr>
+                </thead>
+                <tbody id="staffActivityBody">
+                  <tr>
+                    <td colspan="5" class="empty-cell">Loading activity...</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <p class="last-updated" id="lastUpdated">Last updated: —</p>
+          <p class="data-note">
+            <i class="fas fa-circle-info"></i> This page displays records
+            available in the current browser's local storage. Production
+            multi-user monitoring requires shared backend data and server-side
+            access control.
+          </p>
+        </section>
+      </main>
+    </div>
+
+    <div class="modal-overlay" id="detailsModal" aria-hidden="true">
+      <section
+        class="details-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="modalTitle"
+      >
+        <div class="modal-header">
+          <div>
+            <h2 id="modalTitle">Record Details</h2>
+            <p id="modalSubtitle">Radiology record information</p>
+          </div>
+          <button
+            class="modal-close"
+            id="closeModalBtn"
+            type="button"
+            aria-label="Close"
+          >
+            &times;
+          </button>
+        </div>
+        <div class="modal-body" id="modalBody"></div>
+        <div class="modal-footer">
+          <span class="readonly-badge"
+            ><i class="fas fa-eye"></i> View only</span
+          ><button class="close-btn" id="modalDoneBtn" type="button">
+            Close
+          </button>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>

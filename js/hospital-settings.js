@@ -10,12 +10,12 @@ document.addEventListener("DOMContentLoaded", function () {
   const currentUser = SemasaAuth.getCurrentUser();
 
   if (!currentUser) {
-    window.location.href = "login.html";
+    window.location.href = "../login.html";
     return;
   }
 
   if (currentUser.role !== "admin") {
-    window.location.href = "login.html";
+    window.location.href = "../login.html";
     return;
   }
 

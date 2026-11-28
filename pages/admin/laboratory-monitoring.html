@@ -1,0 +1,512 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Laboratory Monitoring | SemasaCare</title>
+
+    <link rel="stylesheet" href="../../css/style.css" />
+    <link rel="stylesheet" href="../../css/dashboard.css" />
+    <link rel="stylesheet" href="../../css/admin/laboratory-monitoring.css" />
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+  </head>
+
+  <body>
+    <div class="dashboard-container">
+      <!-- SIDEBAR -->
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-brand">
+          <i class="fas fa-heartbeat"></i>
+          <span>SemasaCare</span>
+        </div>
+
+        <div class="sidebar-profile">
+          <div class="profile-icon">
+            <i class="fas fa-user-shield"></i>
+          </div>
+          <div>
+            <h3 id="sidebarAdminName">Administrator</h3>
+            <p>System Admin</p>
+          </div>
+        </div>
+
+        <nav class="sidebar-menu">
+          <p class="menu-heading">MAIN MENU</p>
+
+          <a href="../dashboards/admin-dashboard.html" class="menu-item">
+            <i class="fas fa-chart-pie"></i>
+            <span>Dashboard</span>
+          </a>
+
+          <a href="user-management.html" class="menu-item">
+            <i class="fas fa-users"></i>
+            <span>User Management</span>
+          </a>
+
+          <a href="../patient-list.html" class="menu-item">
+            <i class="fas fa-user-injured"></i>
+            <span>Patient Records</span>
+          </a>
+
+          <a href="manage-doctors.html" class="menu-item">
+            <i class="fas fa-user-doctor"></i>
+            <span>Doctors</span>
+          </a>
+
+          <a href="departments.html" class="menu-item">
+            <i class="fas fa-hospital"></i>
+            <span>Departments</span>
+          </a>
+
+          <p class="menu-heading">HOSPITAL SERVICES</p>
+
+          <a href="pharmacy-monitoring.html" class="menu-item">
+            <i class="fas fa-pills"></i>
+            <span>Pharmacy</span>
+          </a>
+
+          <a href="laboratory-monitoring.html" class="menu-item active">
+            <i class="fas fa-flask"></i>
+            <span>Laboratory</span>
+          </a>
+
+          <a href="radiology-monitoring.html" class="menu-item">
+            <i class="fas fa-x-ray"></i>
+            <span>Radiology</span>
+          </a>
+
+          <a href="billing.html" class="menu-item">
+            <i class="fas fa-file-invoice-dollar"></i>
+            <span>Billing &amp; Payments</span>
+          </a>
+
+          <p class="menu-heading">SYSTEM</p>
+
+          <a href="reports-analytics.html" class="menu-item">
+            <i class="fas fa-chart-line"></i>
+            <span>Reports &amp; Analytics</span>
+          </a>
+
+          <a href="hospital-settings.html" class="menu-item">
+            <i class="fas fa-cog"></i>
+            <span>Hospital Settings</span>
+          </a>
+        </nav>
+
+        <button class="logout-btn" id="logoutBtn">
+          <i class="fas fa-sign-out-alt"></i>
+          <span>Logout</span>
+        </button>
+      </aside>
+
+      <!-- MAIN CONTENT -->
+      <main class="main-content">
+        <!-- HEADER -->
+        <header class="top-header">
+          <div class="header-left">
+            <button
+              id="menuToggle"
+              class="menu-toggle"
+              aria-label="Toggle sidebar"
+            >
+              <i class="fas fa-bars"></i>
+            </button>
+
+            <div>
+              <h2>Laboratory Monitoring</h2>
+              <p>Monitor laboratory requests, samples, results and reports.</p>
+            </div>
+          </div>
+
+          <div class="header-right">
+            <div class="header-user">
+              <div class="header-avatar">
+                <i class="fas fa-user-shield"></i>
+              </div>
+              <div>
+                <h4 id="adminName">Hospital Admin</h4>
+                <p>System Admin</p>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <!-- LABORATORY CONTENT -->
+        <section class="laboratory-admin-content">
+          <div class="laboratory-page-heading">
+            <div>
+              <h1>Laboratory Overview</h1>
+              <p>
+                Read-only monitoring of laboratory operations and diagnostic
+                reports.
+              </p>
+            </div>
+
+            <div class="laboratory-heading-actions">
+              <span class="laboratory-date" id="laboratoryCurrentDate"></span>
+              <button class="laboratory-refresh-btn" id="refreshBtn">
+                <i class="fas fa-sync-alt"></i>
+                Refresh
+              </button>
+            </div>
+          </div>
+
+          <!-- STATISTICS -->
+          <div class="laboratory-stat-grid">
+            <article class="laboratory-stat-card">
+              <div class="laboratory-stat-icon requests">
+                <i class="fas fa-file-medical"></i>
+              </div>
+              <div>
+                <p>Total Requests</p>
+                <h2 id="totalRequests">0</h2>
+              </div>
+            </article>
+
+            <article class="laboratory-stat-card">
+              <div class="laboratory-stat-icon awaiting">
+                <i class="fas fa-hourglass-half"></i>
+              </div>
+              <div>
+                <p>Awaiting Samples</p>
+                <h2 id="awaitingSamples">0</h2>
+              </div>
+            </article>
+
+            <article class="laboratory-stat-card">
+              <div class="laboratory-stat-icon collected">
+                <i class="fas fa-vial"></i>
+              </div>
+              <div>
+                <p>Samples Collected</p>
+                <h2 id="samplesCollected">0</h2>
+              </div>
+            </article>
+
+            <article class="laboratory-stat-card">
+              <div class="laboratory-stat-icon processing">
+                <i class="fas fa-microscope"></i>
+              </div>
+              <div>
+                <p>Tests In Progress</p>
+                <h2 id="testsInProgress">0</h2>
+              </div>
+            </article>
+
+            <article class="laboratory-stat-card">
+              <div class="laboratory-stat-icon released">
+                <i class="fas fa-file-circle-check"></i>
+              </div>
+              <div>
+                <p>Released Reports</p>
+                <h2 id="releasedReports">0</h2>
+              </div>
+            </article>
+          </div>
+
+          <!-- REQUESTS -->
+          <section class="laboratory-panel">
+            <div class="laboratory-panel-heading">
+              <div>
+                <h2>Laboratory Requests</h2>
+                <p>Requests created by the Doctor module.</p>
+              </div>
+
+              <div class="laboratory-filters">
+                <label class="sr-only" for="requestSearch">
+                  Search requests
+                </label>
+                <input
+                  type="search"
+                  id="requestSearch"
+                  placeholder="Search patient, doctor, test..."
+                />
+
+                <label class="sr-only" for="requestStatusFilter">
+                  Filter requests
+                </label>
+                <select id="requestStatusFilter">
+                  <option value="">All Status</option>
+                  <option value="awaiting">Awaiting Sample</option>
+                  <option value="collected">Sample Collected</option>
+                  <option value="released">Report Released</option>
+                  <option value="cancelled">Cancelled</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="laboratory-table-wrap">
+              <table class="laboratory-table">
+                <thead>
+                  <tr>
+                    <th>Request ID</th>
+                    <th>Patient</th>
+                    <th>Test</th>
+                    <th>Doctor</th>
+                    <th>Request Date</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="requestsTableBody">
+                  <tr>
+                    <td colspan="7" class="empty-message">
+                      Loading requests...
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <p class="laboratory-table-count" id="requestCount">
+              Showing 0 requests
+            </p>
+          </section>
+
+          <!-- SAMPLES -->
+          <section class="laboratory-panel">
+            <div class="laboratory-panel-heading">
+              <div>
+                <h2>Sample Collection &amp; Processing</h2>
+                <p>Collected specimens and their recorded processing status.</p>
+              </div>
+
+              <div class="laboratory-filters">
+                <label class="sr-only" for="sampleSearch">
+                  Search samples
+                </label>
+                <input
+                  type="search"
+                  id="sampleSearch"
+                  placeholder="Search sample, patient, test..."
+                />
+
+                <label class="sr-only" for="sampleStatusFilter">
+                  Filter sample status
+                </label>
+                <select id="sampleStatusFilter">
+                  <option value="">All Processing Status</option>
+                  <option value="completed">Completed</option>
+                  <option value="in progress">In Progress</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="laboratory-table-wrap">
+              <table class="laboratory-table">
+                <thead>
+                  <tr>
+                    <th>Sample ID</th>
+                    <th>Request ID</th>
+                    <th>Patient</th>
+                    <th>Test</th>
+                    <th>Specimen</th>
+                    <th>Collected By</th>
+                    <th>Processing Status</th>
+                  </tr>
+                </thead>
+                <tbody id="samplesTableBody">
+                  <tr>
+                    <td colspan="7" class="empty-message">
+                      Loading samples...
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <p class="laboratory-table-count" id="sampleCount">
+              Showing 0 samples
+            </p>
+          </section>
+
+          <!-- RESULTS -->
+          <section class="laboratory-panel">
+            <div class="laboratory-panel-heading">
+              <div>
+                <h2>Laboratory Results</h2>
+                <p>View draft, submitted and verified results.</p>
+              </div>
+
+              <div class="laboratory-filters">
+                <label class="sr-only" for="resultSearch">
+                  Search results
+                </label>
+                <input
+                  type="search"
+                  id="resultSearch"
+                  placeholder="Search patient, test, result..."
+                />
+
+                <label class="sr-only" for="resultStatusFilter">
+                  Filter result status
+                </label>
+                <select id="resultStatusFilter">
+                  <option value="">All Status</option>
+                  <option value="draft">Draft</option>
+                  <option value="submitted">Submitted</option>
+                  <option value="verified">Verified</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="laboratory-table-wrap">
+              <table class="laboratory-table">
+                <thead>
+                  <tr>
+                    <th>Result ID</th>
+                    <th>Patient</th>
+                    <th>Test</th>
+                    <th>Result</th>
+                    <th>Flag</th>
+                    <th>Entered By</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="resultsTableBody">
+                  <tr>
+                    <td colspan="8" class="empty-message">
+                      Loading results...
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <p class="laboratory-table-count" id="resultCount">
+              Showing 0 results
+            </p>
+          </section>
+
+          <!-- RELEASED REPORTS -->
+          <section class="laboratory-panel">
+            <div class="laboratory-panel-heading">
+              <div>
+                <h2>Released Laboratory Reports</h2>
+                <p>Reports verified and released by Laboratory staff.</p>
+              </div>
+
+              <div class="laboratory-filters">
+                <label class="sr-only" for="reportSearch">
+                  Search reports
+                </label>
+                <input
+                  type="search"
+                  id="reportSearch"
+                  placeholder="Search report, patient, test..."
+                />
+              </div>
+            </div>
+
+            <div class="laboratory-table-wrap">
+              <table class="laboratory-table">
+                <thead>
+                  <tr>
+                    <th>Report ID</th>
+                    <th>Patient</th>
+                    <th>Test</th>
+                    <th>Verified By</th>
+                    <th>Released By</th>
+                    <th>Released At</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="reportsTableBody">
+                  <tr>
+                    <td colspan="7" class="empty-message">
+                      Loading reports...
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <p class="laboratory-table-count" id="reportCount">
+              Showing 0 reports
+            </p>
+          </section>
+
+          <!-- TECHNICIAN ACTIVITY -->
+          <section class="laboratory-panel">
+            <div class="laboratory-panel-heading">
+              <div>
+                <h2>Technician Activity</h2>
+                <p>
+                  Activity calculated from recorded collection, result entry and
+                  report verification.
+                </p>
+              </div>
+            </div>
+
+            <div class="laboratory-table-wrap">
+              <table class="laboratory-table">
+                <thead>
+                  <tr>
+                    <th>Staff Member</th>
+                    <th>Samples Collected</th>
+                    <th>Results Entered</th>
+                    <th>Reports Verified</th>
+                  </tr>
+                </thead>
+                <tbody id="technicianTableBody">
+                  <tr>
+                    <td colspan="4" class="empty-message">
+                      Loading activity...
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <p class="laboratory-readonly-note">
+            <i class="fas fa-lock"></i>
+            Admin monitoring is read-only. Sample collection, result entry and
+            report release remain Laboratory staff operations.
+          </p>
+
+          <p class="laboratory-last-updated" id="lastUpdated">
+            Last updated: —
+          </p>
+        </section>
+      </main>
+    </div>
+
+    <!-- DETAILS MODAL -->
+    <div class="laboratory-modal-overlay" id="detailsModal">
+      <div class="laboratory-details-modal">
+        <div class="laboratory-modal-header">
+          <div>
+            <h2 id="modalTitle">Record Details</h2>
+            <p id="modalSubtitle">Laboratory record information</p>
+          </div>
+
+          <button
+            class="laboratory-modal-close"
+            id="closeModalBtn"
+            aria-label="Close"
+          >
+            &times;
+          </button>
+        </div>
+
+        <div class="laboratory-modal-body" id="modalBody"></div>
+
+        <div class="laboratory-modal-footer">
+          <span class="laboratory-readonly-label">
+            <i class="fas fa-lock"></i> View only
+          </span>
+          <button class="laboratory-close-btn" id="modalDoneBtn">Close</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="../../js/auth.js"></script>
+    <script src="../../js/admin/laboratory-monitoring.js"></script>
+  </body>
+</html>

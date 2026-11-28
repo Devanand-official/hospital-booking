@@ -1,291 +1,326 @@
 <!doctype html>
 <html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>User Management | SemasaCare</title>
 
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>User Management | SemasaCare</title>
+    <link rel="stylesheet" href="../../css/style.css" />
+    <link rel="stylesheet" href="../../css/dashboard.css" />
+    <link rel="stylesheet" href="../../css/user-management.css" />
 
-  <link rel="stylesheet" href="../../css/style.css" />
-  <link rel="stylesheet" href="../../css/dashboard.css" />
-  <link rel="stylesheet" href="../../css/user-management.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+  </head>
 
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
-</head>
-
-<body>
-  <div class="dashboard-container">
-    <!-- ADMIN SIDEBAR -->
-    <aside class="sidebar">
-      <div class="sidebar-brand">
-        <i class="fas fa-heartbeat"></i>
-        <span>SemasaCare</span>
-      </div>
-
-      <div class="sidebar-profile">
-        <div class="profile-icon">
-          <i class="fas fa-user-shield"></i>
+  <body>
+    <div class="dashboard-container">
+      <!-- ADMIN SIDEBAR -->
+      <aside class="sidebar">
+        <div class="sidebar-brand">
+          <i class="fas fa-heartbeat"></i>
+          <span>SemasaCare</span>
         </div>
-        <div>
-          <h3>Administrator</h3>
-          <p>System Admin</p>
+
+        <div class="sidebar-profile">
+          <div class="profile-icon">
+            <i class="fas fa-user-shield"></i>
+          </div>
+          <div>
+            <h3>Administrator</h3>
+            <p>System Admin</p>
+          </div>
         </div>
-      </div>
 
-      <nav class="sidebar-menu">
-        <p class="menu-heading">MAIN MENU</p>
+        <nav class="sidebar-menu">
+          <p class="menu-heading">MAIN MENU</p>
 
-        <a href="../dashboards/admin-dashboard.html" class="menu-item">
-          <i class="fas fa-chart-pie"></i>
-          Dashboard
-        </a>
+          <a href="../dashboards/admin-dashboard.html" class="menu-item">
+            <i class="fas fa-chart-pie"></i>
+            Dashboard
+          </a>
 
-        <a href="user-management.html" class="menu-item active">
-          <i class="fas fa-users"></i>
-          User Management
-        </a>
+          <a href="user-management.html" class="menu-item active">
+            <i class="fas fa-users"></i>
+            User Management
+          </a>
 
-        <a href="../patient-list.html" class="menu-item">
-          <i class="fas fa-user-injured"></i>
-          Patient Records
-        </a>
+          <a href="../patient-list.html" class="menu-item">
+            <i class="fas fa-user-injured"></i>
+            Patient Records
+          </a>
 
-        <!-- <a href="appointments.html" class="menu-item">
+          <!-- <a href="appointments.html" class="menu-item">
                 <i class="fas fa-calendar-check"></i>
                 Appointments
             </a> -->
 
-        <a href="manage-doctors.html" class="menu-item">
-          <i class="fas fa-user-doctor"></i>
-          <span>Doctors</span>
-        </a>
+          <a href="manage-doctors.html" class="menu-item">
+            <i class="fas fa-user-doctor"></i>
+            <span>Doctors</span>
+          </a>
 
-        <a href="#" class="menu-item">
-          <i class="fas fa-hospital"></i>
-          <span>Departments</span>
-        </a>
+          <a href="departments.html" class="menu-item">
+            <i class="fas fa-hospital"></i>
+            <span>Departments</span>
+          </a>
 
-        <p class="menu-heading">HOSPITAL SERVICES</p>
+          <p class="menu-heading">HOSPITAL SERVICES</p>
 
-        <a href="#" class="menu-item">
-          <i class="fas fa-pills"></i>
-          <span>Pharmacy</span>
-        </a>
+          <a href="pharmacy-monitoring.html" class="menu-item">
+            <i class="fas fa-pills"></i>
+            <span>Pharmacy</span>
+          </a>
 
-        <a href="#" class="menu-item">
-          <i class="fas fa-flask"></i>
-          <span>Laboratory</span>
-        </a>
+          <a href="laboratory-monitoring.html" class="menu-item">
+            <i class="fas fa-flask"></i>
+            <span>Laboratory</span>
+          </a>
 
-        <a href="#" class="menu-item">
-          <i class="fas fa-file-invoice-dollar"></i>
-          <span>Billing & Payments</span>
-        </a>
+          <a href="radiology.html" class="menu-item">
+            <i class="fas fa-x-ray"></i>
+            <span>Radiology</span>
+          </a>
 
-        <p class="menu-heading">SYSTEM</p>
+          <a href="billing.html" class="menu-item">
+            <i class="fas fa-file-invoice-dollar"></i>
+            <span>Billing & Payments</span>
+          </a>
 
-        <a href="reports-analytics.html" class="menu-item">
-          <i class="fas fa-chart-line"></i>
-          <span>Reports & Analytics</span>
-        </a>
+          <p class="menu-heading">SYSTEM</p>
 
-        <a href="hospital-settings.html" class="menu-item">
-          <i class="fas fa-cog"></i>
-          <span>Hospital Settings</span>
-        </a>
-      </nav>
+          <a href="reports-analytics.html" class="menu-item">
+            <i class="fas fa-chart-line"></i>
+            <span>Reports & Analytics</span>
+          </a>
 
-      <button class="logout-btn" id="logoutBtn">
-        <i class="fas fa-sign-out-alt"></i>
-        Logout
-      </button>
-    </aside>
+          <a href="hospital-settings.html" class="menu-item">
+            <i class="fas fa-cog"></i>
+            <span>Hospital Settings</span>
+          </a>
+        </nav>
 
-    <!-- MAIN CONTENT -->
-    <main class="main-content">
-      <header class="top-header">
-        <div class="header-left">
-          <button class="menu-toggle" id="menuToggle">
-            <i class="fas fa-bars"></i>
-          </button>
+        <button class="logout-btn" id="logoutBtn">
+          <i class="fas fa-sign-out-alt"></i>
+          Logout
+        </button>
+      </aside>
 
-          <h2>User Management</h2>
-        </div>
-
-        <div class="header-right">
-          <div class="header-user">
-            <div class="header-avatar">
-              <i class="fas fa-user-shield"></i>
-            </div>
-
-            <div>
-              <h4 id="adminName">Administrator</h4>
-              <p>System Admin</p>
-            </div>
-          </div>
-        </div>
-      </header>
-
-      <section class="dashboard-content">
-        <div class="page-heading">
-          <div>
-            <h1>User Management</h1>
-            <p>Manage SemasaCare patients and staff accounts.</p>
-          </div>
-        </div>
-
-        <!-- USER SUMMARY -->
-        <section class="user-summary">
-          <div class="summary-card">
-            <h3>Total Users</h3>
-            <p id="totalUsers">0</p>
-          </div>
-
-          <div class="summary-card">
-            <h3>Patients</h3>
-            <p id="totalPatients">0</p>
-          </div>
-
-          <div class="summary-card">
-            <h3>Staff</h3>
-            <p id="totalStaff">0</p>
-          </div>
-        </section>
-
-        <!-- ALL USERS -->
-        <section class="user-management-card">
-          <div class="section-heading">
-            <div>
-              <h2>All Users</h2>
-              <p>View and manage registered accounts.</p>
-            </div>
-
-            <input type="search" id="searchUser" placeholder="Search by name or email..." aria-label="Search users" />
-          </div>
-
-          <div class="filter-area">
-            <label for="roleFilter">Filter by role:</label>
-
-            <select id="roleFilter">
-              <option value="all">All Users</option>
-              <option value="patient">Patients</option>
-              <option value="admin">Administrators</option>
-              <option value="receptionist">Receptionists</option>
-              <option value="doctor">Doctors</option>
-              <option value="pharmacist">Pharmacists</option>
-              <option value="laboratory">Laboratory Technicians</option>
-              <option value="accountant">Accountants</option>
-            </select>
-          </div>
-
-          <div class="table-container">
-            <table class="dashboard-table">
-              <thead>
-                <tr>
-                  <th>Name</th>
-                  <th>Email</th>
-                  <th>Phone</th>
-                  <th>Role</th>
-                  <th>Account Type</th>
-                </tr>
-              </thead>
-
-              <tbody id="usersTableBody">
-                <tr>
-                  <td colspan="5">Loading users...</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-
-          <p id="userMessage" class="user-message" aria-live="polite"></p>
-        </section>
-
-        <!-- CREATE STAFF -->
-        <section class="create-staff-card">
-          <div class="section-heading">
-            <div>
-              <h2>Create Staff Account</h2>
-              <p>Add a new employee to SemasaCare.</p>
-            </div>
-          </div>
-
-          <form id="createStaffForm">
-            <div class="staff-form-grid">
-              <div class="form-group">
-                <label for="staffName">Full Name</label>
-                <input type="text" id="staffName" placeholder="Enter full name" required />
-              </div>
-
-              <div class="form-group">
-                <label for="staffEmail">Email Address</label>
-                <input type="email" id="staffEmail" placeholder="Enter email address" required />
-              </div>
-
-              <div class="form-group">
-                <label for="staffPhone">Phone Number</label>
-                <input type="tel" id="staffPhone" placeholder="Enter phone number" required />
-              </div>
-
-              <div class="form-group">
-                <label for="staffRole">Staff Role</label>
-                <select id="staffRole" required>
-                  <option value="">Select staff role</option>
-                  <option value="doctor">Doctor</option>
-                  <option value="receptionist">Receptionist</option>
-                  <option value="pharmacist">Pharmacist</option>
-                  <option value="laboratory">Laboratory Technician</option>
-                  <option value="accountant">Accountant</option>
-                </select>
-              </div>
-
-              <div class="form-group">
-                <label for="staffPassword">Temporary Password</label>
-                <input type="password" id="staffPassword" placeholder="Minimum 8 characters" minlength="8" required />
-              </div>
-            </div>
-
-            <button type="submit" class="create-staff-btn">
-              Create Staff Account
+      <!-- MAIN CONTENT -->
+      <main class="main-content">
+        <header class="top-header">
+          <div class="header-left">
+            <button class="menu-toggle" id="menuToggle">
+              <i class="fas fa-bars"></i>
             </button>
 
-            <p id="staffMessage" aria-live="polite"></p>
-          </form>
+            <h2>User Management</h2>
+          </div>
+
+          <div class="header-right">
+            <div class="header-user">
+              <div class="header-avatar">
+                <i class="fas fa-user-shield"></i>
+              </div>
+
+              <div>
+                <h4 id="adminName">Administrator</h4>
+                <p>System Admin</p>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <section class="dashboard-content">
+          <div class="page-heading">
+            <div>
+              <h1>User Management</h1>
+              <p>Manage SemasaCare patients and staff accounts.</p>
+            </div>
+          </div>
+
+          <!-- USER SUMMARY -->
+          <section class="user-summary">
+            <div class="summary-card">
+              <h3>Total Users</h3>
+              <p id="totalUsers">0</p>
+            </div>
+
+            <div class="summary-card">
+              <h3>Patients</h3>
+              <p id="totalPatients">0</p>
+            </div>
+
+            <div class="summary-card">
+              <h3>Staff</h3>
+              <p id="totalStaff">0</p>
+            </div>
+          </section>
+
+          <!-- ALL USERS -->
+          <section class="user-management-card">
+            <div class="section-heading">
+              <div>
+                <h2>All Users</h2>
+                <p>View and manage registered accounts.</p>
+              </div>
+
+              <input
+                type="search"
+                id="searchUser"
+                placeholder="Search by name or email..."
+                aria-label="Search users"
+              />
+            </div>
+
+            <div class="filter-area">
+              <label for="roleFilter">Filter by role:</label>
+
+              <select id="roleFilter">
+                <option value="all">All Users</option>
+                <option value="patient">Patients</option>
+                <option value="admin">Administrators</option>
+                <option value="receptionist">Receptionists</option>
+                <option value="doctor">Doctors</option>
+                <option value="pharmacist">Pharmacists</option>
+                <option value="laboratory">Laboratory Technicians</option>
+                <option value="radiology">Radiology Technicians</option>
+                <option value="accountant">Accountants</option>
+              </select>
+            </div>
+
+            <div class="table-container">
+              <table class="dashboard-table">
+                <thead>
+                  <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Role</th>
+                    <th>Account Type</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+
+                <tbody id="usersTableBody">
+                  <tr>
+                    <td colspan="7">Loading users...</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <p id="userMessage" class="user-message" aria-live="polite"></p>
+          </section>
+
+          <!-- CREATE STAFF -->
+          <section class="create-staff-card">
+            <div class="section-heading">
+              <div>
+                <h2>Create Staff Account</h2>
+                <p>Add a new employee to SemasaCare.</p>
+              </div>
+            </div>
+
+            <form id="createStaffForm">
+              <div class="staff-form-grid">
+                <div class="form-group">
+                  <label for="staffName">Full Name</label>
+                  <input
+                    type="text"
+                    id="staffName"
+                    placeholder="Enter full name"
+                    required
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label for="staffEmail">Email Address</label>
+                  <input
+                    type="email"
+                    id="staffEmail"
+                    placeholder="Enter email address"
+                    required
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label for="staffPhone">Phone Number</label>
+                  <input
+                    type="tel"
+                    id="staffPhone"
+                    placeholder="Enter phone number"
+                    required
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label for="staffRole">Staff Role</label>
+                  <select id="staffRole" required>
+                    <option value="">Select staff role</option>
+                    <option value="receptionist">Receptionist</option>
+                    <option value="pharmacist">Pharmacist</option>
+                    <option value="laboratory">Laboratory Technician</option>
+                    <option value="radiology">Radiology Technician</option>
+                    <option value="accountant">Accountant</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="staffPassword">Temporary Password</label>
+                  <input
+                    type="password"
+                    id="staffPassword"
+                    placeholder="Minimum 8 characters"
+                    minlength="8"
+                    required
+                  />
+                </div>
+              </div>
+
+              <button type="submit" class="create-staff-btn">
+                Create Staff Account
+              </button>
+
+              <p id="staffMessage" aria-live="polite"></p>
+            </form>
+          </section>
         </section>
-      </section>
-    </main>
-  </div>
+      </main>
+    </div>
 
-  <script src="../../js/auth.js"></script>
-  <script src="../../js/user-management.js"></script>
+    <script src="../../js/auth.js"></script>
+    <script src="../../js/user-management.js"></script>
 
-  <script>
-    document.addEventListener("DOMContentLoaded", function () {
-      const sidebar = document.querySelector(".sidebar");
-      const menuToggle = document.getElementById("menuToggle");
-      const logoutBtn = document.getElementById("logoutBtn");
-      const adminName = document.getElementById("adminName");
+    <!-- <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const sidebar = document.querySelector(".sidebar");
+        const menuToggle = document.getElementById("menuToggle");
+        const logoutBtn = document.getElementById("logoutBtn");
+        const adminName = document.getElementById("adminName");
 
-      const currentUser = SemasaAuth.getCurrentUser();
+        const currentUser = SemasaAuth.getCurrentUser();
 
-      if (currentUser && adminName) {
-        adminName.textContent = currentUser.name;
-      }
+        if (currentUser && adminName) {
+          adminName.textContent = currentUser.name;
+        }
 
-      if (menuToggle && sidebar) {
-        menuToggle.addEventListener("click", function () {
-          sidebar.classList.toggle("active");
-        });
-      }
+        if (menuToggle && sidebar) {
+          menuToggle.addEventListener("click", function () {
+            sidebar.classList.toggle("active");
+          });
+        }
 
-      if (logoutBtn) {
-        logoutBtn.addEventListener("click", function () {
-          localStorage.removeItem("semasacareSession");
-          window.location.href = "../login.html";
-        });
-      }
-    });
-  </script>
-</body>
-
+        if (logoutBtn) {
+          logoutBtn.addEventListener("click", function () {
+            localStorage.removeItem("semasacareSession");
+            window.location.href = "../login.html";
+          });
+        }
+      });
+    </script> -->
+  </body>
 </html>
