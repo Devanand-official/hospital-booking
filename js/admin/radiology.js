@@ -30,10 +30,14 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const $ = (id) => document.getElementById(id);
   const userName = currentUser.name || currentUser.fullName || "Administrator";
-  $("adminName").textContent = userName;
-  $("adminAvatar").textContent = userName.charAt(0).toUpperCase();
-  if ($("headerAdminName")) $("headerAdminName").textContent = userName;
-  if ($("adminName")) $("adminName").textContent = userName;
+
+  if ($("adminName")) {
+    $("adminName").textContent = userName;
+  }
+
+  if ($("headerAdminName")) {
+    $("headerAdminName").textContent = userName;
+  }
 
   const read = (key) => {
     try {
@@ -239,9 +243,12 @@ document.addEventListener("DOMContentLoaded", () => {
       : "routine";
     return `<span class="priority-badge ${safe}">${esc(priority)}</span>`;
   };
+
   const paymentStatus = (record, invoices) => {
-    if (["urgent", "critical", "emergency"].includes(norm(record.priority)))
+    if (["urgent", "critical", "emergency"].includes(norm(record.priority))) {
       return "Urgent – payment bypass";
+    }
+
     const requestId = String(
       record.requestId ||
         record.radiologyRequestId ||
@@ -249,38 +256,48 @@ document.addEventListener("DOMContentLoaded", () => {
         record.request?.id ||
         "",
     );
-    const names =
+
+    // Get individual examination names.
+    const rawNames =
       Array.isArray(record.examinations) && record.examinations.length
-        ? record.examinations
-            .map((x) =>
-              typeof x === "string"
-                ? x
-                : pick(
-                    x,
-                    [
-                      "examinationName",
-                      "examination",
-                      "serviceName",
-                      "testName",
-                      "name",
-                    ],
-                    "",
-                  ),
-            )
-            .filter(Boolean)
+        ? record.examinations.map((x) =>
+            typeof x === "string"
+              ? x
+              : pick(
+                  x,
+                  [
+                    "examinationName",
+                    "examination",
+                    "serviceName",
+                    "testName",
+                    "name",
+                  ],
+                  "",
+                ),
+          )
         : [
             pick(
               record,
               ["examination", "examinationType", "scanName", "testName"],
               "",
             ),
-          ].filter(Boolean);
+          ];
+
+    // Split combined names such as "X-Ray, MRI Scan".
+    const names = rawNames
+      .flatMap((name) => String(name || "").split(","))
+      .map((name) => name.trim())
+      .filter(Boolean);
+
     if (!requestId || !names.length) return "Unpaid";
+
     const clean = (value) =>
       String(value || "")
         .toLowerCase()
         .replace(/[^a-z0-9]+/g, " ")
         .trim();
+
+    // Find invoice items belonging to this Radiology request.
     const items = invoices
       .filter(
         (inv) => !["cancelled", "void", "deleted"].includes(norm(inv.status)),
@@ -291,8 +308,10 @@ document.addEventListener("DOMContentLoaded", () => {
           clean(item.sourceType) === "radiology" &&
           String(item.sourceRequestId || item.requestId || "") === requestId,
       );
-    let partial = false,
-      allPaid = true;
+
+    let partial = false;
+    let allPaid = true;
+
     for (const name of names) {
       const matching = items.filter(
         (item) =>
@@ -303,28 +322,40 @@ document.addEventListener("DOMContentLoaded", () => {
               item.name,
           ) === clean(name),
       );
+
       if (!matching.length) {
         allPaid = false;
         continue;
       }
+
       const total = matching.reduce((sum, item) => {
-        const q = Number(item.quantity ?? 1),
-          rate = Number(item.unitPrice ?? item.rate ?? 0);
+        const quantity = Number(item.quantity ?? 1);
+        const rate = Number(item.unitPrice ?? item.rate ?? 0);
         const explicit = Number(item.total ?? item.lineTotal ?? item.amount);
+
         return (
           sum +
-          (Number.isFinite(explicit) && explicit > 0 ? explicit : q * rate)
+          (Number.isFinite(explicit) && explicit > 0
+            ? explicit
+            : quantity * rate)
         );
       }, 0);
+
       const paid = matching.reduce(
         (sum, item) => sum + Math.max(0, Number(item.paidAmount || 0)),
         0,
       );
+
       if (paid > 0) partial = true;
-      if (!(total > 0) || paid + 0.009 < total) allPaid = false;
+
+      if (!(total > 0) || paid + 0.009 < total) {
+        allPaid = false;
+      }
     }
+
     return allPaid ? "Paid" : partial ? "Partially Paid" : "Unpaid";
   };
+
   const paymentBadge = (status) => {
     const cls =
       status === "Paid"

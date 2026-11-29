@@ -207,6 +207,14 @@ document.addEventListener("DOMContentLoaded", () => {
     labData.results = readStorage(STORAGE.results);
     labData.reports = readStorage(STORAGE.reports);
 
+    console.log("ADMIN LAB DATA LOADED:", {
+      requests: labData.requests.length,
+      samples: labData.samples.length,
+      results: labData.results.length,
+      reports: labData.reports.length,
+      resultRecords: labData.results,
+    });
+
     renderDashboard();
     renderRequests();
     renderSamples();
@@ -281,7 +289,7 @@ document.addEventListener("DOMContentLoaded", () => {
   function renderRequests() {
     const body = $("requestsTableBody");
     const query = $("requestSearch").value;
-    const filter = normalize($("requestStatusFilter").value);
+    const filter = normalize($("resultStatusFilter").value || "all");
 
     const filtered = labData.requests.filter((request) => {
       const searchMatch = matchesSearch(
@@ -436,8 +444,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function renderResults() {
     const body = $("resultsTableBody");
-    const query = $("resultSearch").value;
-    const filter = normalize($("resultStatusFilter").value);
+    const query = $("resultSearch").value.trim().toLowerCase();
+    const filter = $("resultStatusFilter").value;
+
+    console.log("RESULT FILTER:", filter);
 
     const filtered = labData.results.filter((result) => {
       const searchMatch = matchesSearch(
@@ -457,10 +467,13 @@ document.addEventListener("DOMContentLoaded", () => {
         query,
       );
 
-      const statusMatch = !filter || normalize(result.status) === filter;
+      const statusMatch =
+        filter === "all" || normalize(result.status) === normalize(filter);
 
       return searchMatch && statusMatch;
     });
+
+    console.log("FILTERED RESULTS:", filtered);
 
     $("resultCount").textContent = `Showing ${filtered.length} results`;
 
@@ -468,6 +481,8 @@ document.addEventListener("DOMContentLoaded", () => {
       body.innerHTML = emptyRow(8, "No laboratory results found.");
       return;
     }
+
+    // Keep your existing result row rendering code below this point.
 
     body.innerHTML = filtered
       .map((result) => {

@@ -80,16 +80,16 @@ select {
   border-left-color: #2694d6;
 }
 .stats-grid .stat-card:nth-child(2) {
-  border-left-color: #27a46d;
-}
-.stats-grid .stat-card:nth-child(3) {
   border-left-color: #e69b30;
 }
-.stats-grid .stat-card:nth-child(4) {
+.stats-grid .stat-card:nth-child(3) {
   border-left-color: #8865cf;
 }
-.stats-grid .stat-card:nth-child(5) {
+.stats-grid .stat-card:nth-child(4) {
   border-left-color: #078b8c;
+}
+.stats-grid .stat-card:nth-child(5) {
+  border-left-color: #27a46d;
 }
 
 .stat-icon {
@@ -506,27 +506,27 @@ select {
   border-left: 4px solid transparent;
 }
 
-/* 1. Total Requests - Blue */
+/* 1. Total Requests - Blue
 .stats-grid .stat-card:nth-child(1) {
   border-left-color: #2694d6;
 }
 
-/* 2. Pending Requests - Green */
+2. Pending Requests - Green
 .stats-grid .stat-card:nth-child(2) {
   border-left-color: #27a46d;
 }
 
-/* 3. Scheduled Procedures - Orange */
+3. Scheduled Procedures - Orange
 .stats-grid .stat-card:nth-child(3) {
   border-left-color: #e69b30;
 }
 
-/* 4. Imaging In Progress - Purple */
+4. Imaging In Progress - Purple
 .stats-grid .stat-card:nth-child(4) {
   border-left-color: #037c4a;
 }
 
-/* 5. Released Reports - Teal */
+5. Released Reports - Teal
 .stats-grid .stat-card:nth-child(5) {
   border-left-color: #27a46d;
-}
+} */
