@@ -210,6 +210,7 @@
     min-width: 850px;
   }
 }
+
 /* APPOINTMENT STATUS DROPDOWN */
 
 .appointment-status-select {
@@ -232,4 +233,19 @@
 
 .appointment-status-select:hover {
   border-color: #078b8c;
+}
+
+.doctor-appointment-status.checked-in {
+  background: #e1f3ff;
+  color: #0875ad;
+}
+
+.doctor-appointment-status.in-consultation {
+  background: #eee8ff;
+  color: #7040bd;
+}
+
+.doctor-appointment-status.no-show {
+  background: #ffe8e8;
+  color: #c03939;
 }

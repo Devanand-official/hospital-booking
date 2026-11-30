@@ -134,7 +134,7 @@
 
 /* SEARCH AND FILTER */
 
-.appointment-toolbar {
+/* .appointment-toolbar {
   display: grid;
   grid-template-columns: minmax(220px, 1fr) 180px 170px;
   gap: 12px;
@@ -164,7 +164,7 @@
   color: #64748b;
   font-size: 13px;
   margin-bottom: 14px;
-}
+} */
 
 /* APPOINTMENT TABLE */
 
@@ -373,6 +373,7 @@
     padding: 13px;
   }
 }
+
 /* .status-badge.pending {
   background: #fff8e8;
   color: #94620c;
@@ -382,3 +383,197 @@
   font-size: 13px;
   font-weight: 500;
 } */
+/* .date-filter-group {
+  min-width: 180px;
+}
+
+.date-filter-group select,
+.custom-date-range input {
+  width: 100%;
+  min-height: 42px;
+  padding: 9px 12px;
+  border: 1px solid #dce2ea;
+  border-radius: 8px;
+  background: #fff;
+  color: #333;
+  font-size: 14px;
+}
+
+.custom-date-range {
+  display: flex;
+  align-items: end;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.custom-date-range .filter-group {
+  min-width: 160px;
+}
+
+@media (max-width: 600px) {
+  .custom-date-range {
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .custom-date-range .filter-group {
+    width: 100%;
+  }
+} */
+
+/* ==========================================
+   APPOINTMENT SEARCH AND FILTER TOOLBAR
+========================================== */
+
+.appointment-toolbar {
+  display: grid;
+  grid-template-columns: minmax(250px, 1fr) 180px 190px;
+  align-items: end;
+  gap: 14px;
+  margin-bottom: 18px;
+  width: 100%;
+}
+
+/* Search */
+
+.appointment-toolbar>input[type="search"] {
+  width: 100%;
+  height: 46px;
+  min-width: 0;
+  padding: 0 14px;
+  border: 1px solid #d5e0e5;
+  border-radius: 8px;
+  background: #fff;
+  color: #334155;
+  font-size: 13px;
+  outline: none;
+  box-sizing: border-box;
+}
+
+/* Status dropdown */
+
+.appointment-toolbar>select {
+  width: 100%;
+  height: 46px;
+  padding: 0 13px;
+  border: 1px solid #d5e0e5;
+  border-radius: 8px;
+  background: #fff;
+  color: #334155;
+  font-size: 13px;
+  outline: none;
+  cursor: pointer;
+  box-sizing: border-box;
+}
+
+/* Date filter groups */
+
+.appointment-toolbar .filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.appointment-toolbar .filter-group label {
+  color: #334155;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.appointment-toolbar .filter-group select,
+.appointment-toolbar .filter-group input[type="date"] {
+  width: 100%;
+  height: 46px;
+  padding: 0 12px;
+  border: 1px solid #d5e0e5;
+  border-radius: 8px;
+  background: #fff;
+  color: #334155;
+  font-size: 13px;
+  outline: none;
+  box-sizing: border-box;
+  cursor: pointer;
+}
+
+/* Focus effects */
+
+.appointment-toolbar input:focus,
+.appointment-toolbar select:focus {
+  border-color: #087f78;
+  box-shadow: 0 0 0 3px rgba(8, 127, 120, 0.10);
+}
+
+/* Custom date range */
+
+.custom-date-range {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: end;
+  justify-content: flex-end;
+  gap: 14px;
+  width: 100%;
+  padding: 14px;
+  background: #f7fafb;
+  border: 1px solid #e5edf0;
+  border-radius: 8px;
+  box-sizing: border-box;
+}
+
+.custom-date-range .filter-group {
+  width: 190px;
+}
+
+/* Appointment count */
+
+.appointment-count {
+  color: #64748b;
+  font-size: 13px;
+  margin: 0 0 14px;
+}
+
+/* ==========================================
+   RESPONSIVE TOOLBAR
+========================================== */
+
+@media (max-width: 1000px) {
+  .appointment-toolbar {
+    grid-template-columns: minmax(200px, 1fr) 160px;
+  }
+
+  .appointment-toolbar>input[type="search"] {
+    grid-column: 1 / -1;
+  }
+
+  .appointment-toolbar .date-filter-group {
+    grid-column: 1 / -1;
+    max-width: 250px;
+  }
+}
+
+@media (max-width: 600px) {
+  .appointment-toolbar {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .appointment-toolbar>input[type="search"],
+  .appointment-toolbar>select,
+  .appointment-toolbar .date-filter-group {
+    grid-column: 1;
+    width: 100%;
+    max-width: none;
+  }
+
+  .custom-date-range {
+    grid-column: 1;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .custom-date-range .filter-group {
+    width: 100%;
+  }
+}

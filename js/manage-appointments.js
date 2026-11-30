@@ -139,8 +139,107 @@ document.addEventListener("DOMContentLoaded", function () {
     const statusFilter =
         document.getElementById("statusFilter");
 
-    const dateFilter =
-        document.getElementById("dateFilter");
+    const dateRangeFilter =
+        document.getElementById("dateRangeFilter");
+
+    const customDateRange =
+        document.getElementById("customDateRange");
+
+    const startDateFilter =
+        document.getElementById("startDateFilter");
+
+    const endDateFilter =
+        document.getElementById("endDateFilter");
+
+    // DATE RANGE HELPERS
+
+    function getLocalDateString(date) {
+        const year = date.getFullYear();
+        const month = String(date.getMonth() + 1).padStart(2, "0");
+        const day = String(date.getDate()).padStart(2, "0");
+
+        return `${year}-${month}-${day}`;
+    }
+
+    function getDateRange() {
+        const today = new Date();
+        const todayString = getLocalDateString(today);
+
+        const yesterday = new Date(today);
+        yesterday.setDate(yesterday.getDate() - 1);
+
+        const selectedRange = dateRangeFilter.value;
+
+        switch (selectedRange) {
+            case "today":
+                return {
+                    start: todayString,
+                    end: todayString
+                };
+
+            case "yesterday": {
+                const yesterdayString = getLocalDateString(yesterday);
+
+                return {
+                    start: yesterdayString,
+                    end: yesterdayString
+                };
+            }
+
+            case "last7days": {
+                const startDate = new Date(today);
+                startDate.setDate(startDate.getDate() - 6);
+
+                return {
+                    start: getLocalDateString(startDate),
+                    end: todayString
+                };
+            }
+
+            case "thisMonth": {
+                const startDate = new Date(
+                    today.getFullYear(),
+                    today.getMonth(),
+                    1
+                );
+
+                return {
+                    start: getLocalDateString(startDate),
+                    end: todayString
+                };
+            }
+
+            case "custom":
+                return {
+                    start: startDateFilter.value,
+                    end: endDateFilter.value
+                };
+
+            case "all":
+            default:
+                return {
+                    start: null,
+                    end: null
+                };
+        }
+    }
+
+    // DEFAULT DATE FILTER
+    dateRangeFilter.value = "today";
+
+    // function getTodayDateValue() {
+    //     const today = new Date();
+
+    //     const year = today.getFullYear();
+    //     const month = String(today.getMonth() + 1).padStart(2, "0");
+    //     const day = String(today.getDate()).padStart(2, "0");
+
+    //     return `${year}-${month}-${day}`;
+    // }
+
+    // if (dateFilter) {
+    //     dateFilter.value = getTodayDateValue();
+    // }
 
     const appointmentCount =
         document.getElementById("appointmentCount");
@@ -300,201 +399,235 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
 
-/* CONVERT APPOINTMENT TIME TO MINUTES */
+    /* CONVERT APPOINTMENT TIME TO MINUTES */
 
-function convertToMinutes(timeString) {
+    function convertToMinutes(timeString) {
 
-    if (!timeString) return 0;
+        if (!timeString) return 0;
 
-    const time = String(timeString).trim();
+        const time = String(timeString).trim();
 
-    const match = time.match(
-        /^(\d{1,2}):(\d{2})(?::\d{2})?\s*(AM|PM)?$/i
-    );
-
-    if (!match) return 0;
-
-    let hours = Number(match[1]);
-    const minutes = Number(match[2]);
-    const period = match[3]?.toUpperCase();
-
-    if (period === "PM" && hours < 12) {
-        hours += 12;
-    }
-
-    if (period === "AM" && hours === 12) {
-        hours = 0;
-    }
-
-    return hours * 60 + minutes;
-}
-
-    
-// 12. DISPLAY APPOINTMENTS
-
-function displayAppointments() {
-
-    // Get appointments and sort by date and time
-const appointments = getAppointments().sort((a, b) => {
-
-    // First sort by date
-    const dateComparison = String(a.date || "")
-        .localeCompare(String(b.date || ""));
-
-    if (dateComparison !== 0) {
-        return dateComparison;
-    }
-
-    // If dates are equal, sort by time
-    return convertToMinutes(a.time) - convertToMinutes(b.time);
-
-});
-
-    const searchText = searchInput.value
-        .trim()
-        .toLowerCase();
-
-    const selectedStatus = statusFilter.value;
-    const selectedDate = dateFilter.value;
-
-    const filteredAppointments = appointments.filter(a => {
-
-        const matchesSearch = [
-            a.id,
-            a.patientName,
-            a.doctorName,
-            a.specialty
-        ].some(value =>
-            String(value || "")
-                .toLowerCase()
-                .includes(searchText)
+        const match = time.match(
+            /^(\d{1,2}):(\d{2})(?::\d{2})?\s*(AM|PM)?$/i
         );
 
-        const matchesStatus =
-            selectedStatus === "all" ||
-            a.status === selectedStatus;
+        if (!match) return 0;
 
-        const matchesDate =
-            !selectedDate || a.date === selectedDate;
+        let hours = Number(match[1]);
+        const minutes = Number(match[2]);
+        const period = match[3]?.toUpperCase();
 
-        return matchesSearch && matchesStatus && matchesDate;
-
-    });
-
-    appointmentsTableBody.replaceChildren();
-
-    updateSummary(appointments);
-
-    appointmentCount.textContent =
-        "Showing " + filteredAppointments.length +
-        " of " + appointments.length + " appointments";
-
-    if (filteredAppointments.length === 0) {
-
-        const row = document.createElement("tr");
-        const cell = document.createElement("td");
-
-        cell.colSpan = 8;
-        cell.className = "empty-message";
-
-        cell.textContent = appointments.length === 0
-            ? "No appointments have been booked yet."
-            : "No matching appointments found.";
-
-        row.appendChild(cell);
-        appointmentsTableBody.appendChild(row);
-
-        return;
-    }
-
-    filteredAppointments.forEach(appointment => {
-
-        const row = document.createElement("tr");
-
-        row.appendChild(createCell(appointment.id));
-        row.appendChild(createCell(appointment.patientName));
-        row.appendChild(createCell(appointment.doctorName));
-        row.appendChild(createCell(appointment.specialty));
-        row.appendChild(createCell(formatDate(appointment.date)));
-        row.appendChild(createCell(appointment.time));
-
-        // STATUS
-        const statusCell = document.createElement("td");
-
-        statusCell.appendChild(
-            createStatusLabel(appointment.status)
-        );
-
-        row.appendChild(statusCell);
-
-        // ACTION BUTTONS
-        const actionCell = document.createElement("td");
-
-        // Both Admin and Receptionist can VIEW
-        actionCell.appendChild(
-            createActionButton(
-                "View",
-                "view",
-                "view-appointment-btn",
-                appointment.id
-            )
-        );
-
-        // Only Admin can modify appointment status
-        if (isAdmin) {
-
-            if (appointment.status === "Pending") {
-
-                actionCell.appendChild(
-                    createActionButton(
-                        "Confirm",
-                        "confirm",
-                        "confirm-appointment-btn",
-                        appointment.id
-                    )
-                );
-
-            }
-
-            if (
-                appointment.status === "Pending" ||
-                appointment.status === "Confirmed"
-            ) {
-
-                actionCell.appendChild(
-                    createActionButton(
-                        "Cancel",
-                        "cancel",
-                        "cancel-appointment-btn",
-                        appointment.id
-                    )
-                );
-
-            }
-
-            if (appointment.status === "Confirmed") {
-
-                actionCell.appendChild(
-                    createActionButton(
-                        "Complete",
-                        "complete",
-                        "complete-appointment-btn",
-                        appointment.id
-                    )
-                );
-
-            }
-
+        if (period === "PM" && hours < 12) {
+            hours += 12;
         }
 
-        row.appendChild(actionCell);
+        if (period === "AM" && hours === 12) {
+            hours = 0;
+        }
 
-        appointmentsTableBody.appendChild(row);
-
-    });
-}
+        return hours * 60 + minutes;
+    }
 
 
+    // 12. DISPLAY APPOINTMENTS
+
+    function displayAppointments() {
+
+        const appointments = getAppointments().sort((a, b) => {
+
+            const dateComparison = String(a.date || "")
+                .localeCompare(String(b.date || ""));
+
+            if (dateComparison !== 0) {
+                return dateComparison;
+            }
+
+            return convertToMinutes(a.time) -
+                convertToMinutes(b.time);
+        });
+
+        const selectedRange = dateRangeFilter.value;
+        const dateRange = getDateRange();
+
+        // Show custom date inputs only when selected
+        customDateRange.style.display =
+            selectedRange === "custom" ? "flex" : "none";
+
+        // Validate custom date range
+        if (
+            selectedRange === "custom" &&
+            (
+                !dateRange.start ||
+                !dateRange.end ||
+                dateRange.start > dateRange.end
+            )
+        ) {
+            appointmentsTableBody.replaceChildren();
+
+            const row = document.createElement("tr");
+            const cell = document.createElement("td");
+
+            cell.colSpan = 8;
+            cell.className = "empty-message";
+            cell.textContent = "Please select a valid From Date and To Date.";
+
+            row.appendChild(cell);
+            appointmentsTableBody.appendChild(row);
+
+            updateSummary([]);
+
+            appointmentCount.textContent =
+                "Please select a valid date range.";
+
+            return;
+        }
+
+        // Filter appointments by selected date range
+        const dateAppointments = appointments.filter(a => {
+
+            const appointmentDate = String(a.date || "").slice(0, 10);
+
+            if (!appointmentDate) return false;
+
+            if (dateRange.start && appointmentDate < dateRange.start) {
+                return false;
+            }
+
+            if (dateRange.end && appointmentDate > dateRange.end) {
+                return false;
+            }
+
+            return true;
+        });
+
+        // Search and status filters
+        const searchText = searchInput.value
+            .trim()
+            .toLowerCase();
+
+        const selectedStatus = statusFilter.value;
+
+        const filteredAppointments = dateAppointments.filter(a => {
+
+            const matchesSearch = [
+                a.id,
+                a.patientName,
+                a.doctorName,
+                a.specialty
+            ].some(value =>
+                String(value || "")
+                    .toLowerCase()
+                    .includes(searchText)
+            );
+
+            const matchesStatus =
+                selectedStatus === "all" ||
+                a.status === selectedStatus;
+
+            return matchesSearch && matchesStatus;
+        });
+
+        appointmentsTableBody.replaceChildren();
+
+        // Summary cards follow the selected date range
+        updateSummary(dateAppointments);
+
+        appointmentCount.textContent =
+            "Showing " + filteredAppointments.length +
+            " of " + dateAppointments.length +
+            " appointments";
+
+        if (filteredAppointments.length === 0) {
+
+            const row = document.createElement("tr");
+            const cell = document.createElement("td");
+
+            cell.colSpan = 8;
+            cell.className = "empty-message";
+
+            cell.textContent = dateAppointments.length === 0
+                ? "No appointments found for the selected date range."
+                : "No matching appointments found.";
+
+            row.appendChild(cell);
+            appointmentsTableBody.appendChild(row);
+
+            return;
+        }
+
+        filteredAppointments.forEach(appointment => {
+
+            const row = document.createElement("tr");
+
+            row.appendChild(createCell(appointment.id));
+            row.appendChild(createCell(appointment.patientName));
+            row.appendChild(createCell(appointment.doctorName));
+            row.appendChild(createCell(appointment.specialty));
+            row.appendChild(createCell(formatDate(appointment.date)));
+            row.appendChild(createCell(appointment.time));
+
+            const statusCell = document.createElement("td");
+
+            statusCell.appendChild(
+                createStatusLabel(appointment.status)
+            );
+
+            row.appendChild(statusCell);
+
+            const actionCell = document.createElement("td");
+
+            actionCell.appendChild(
+                createActionButton(
+                    "View",
+                    "view",
+                    "view-appointment-btn",
+                    appointment.id
+                )
+            );
+
+            if (isAdmin) {
+
+                if (appointment.status === "Pending") {
+                    actionCell.appendChild(
+                        createActionButton(
+                            "Confirm",
+                            "confirm",
+                            "confirm-appointment-btn",
+                            appointment.id
+                        )
+                    );
+                }
+
+                if (
+                    appointment.status === "Pending" ||
+                    appointment.status === "Confirmed"
+                ) {
+                    actionCell.appendChild(
+                        createActionButton(
+                            "Cancel",
+                            "cancel",
+                            "cancel-appointment-btn",
+                            appointment.id
+                        )
+                    );
+                }
+
+                if (appointment.status === "Confirmed") {
+                    actionCell.appendChild(
+                        createActionButton(
+                            "Complete",
+                            "complete",
+                            "complete-appointment-btn",
+                            appointment.id
+                        )
+                    );
+                }
+            }
+
+            row.appendChild(actionCell);
+            appointmentsTableBody.appendChild(row);
+        });
+    }
 
     // 13. VIEW APPOINTMENT DETAILS
 
@@ -552,70 +685,69 @@ const appointments = getAppointments().sort((a, b) => {
     }
 
 
-    
-// 14. CHANGE APPOINTMENT STATUS
 
-function changeAppointmentStatus(id, newStatus) {
+    // 14. CHANGE APPOINTMENT STATUS
 
-    // Receptionists cannot change appointment status
-    if (!isAdmin) {
-        alert("You do not have permission to modify appointments.");
-        return;
+    function changeAppointmentStatus(id, newStatus) {
+
+        // Receptionists cannot change appointment status
+        if (!isAdmin) {
+            alert("You do not have permission to modify appointments.");
+            return;
+        }
+
+        const appointments = getAppointments();
+
+        const index = appointments.findIndex(
+            a => String(a.id) === String(id)
+        );
+
+        if (index === -1) {
+            alert("Appointment not found.");
+            return;
+        }
+
+        const appointment = appointments[index];
+
+        const allowedTransitions = {
+            Pending: ["Confirmed", "Cancelled"],
+            Confirmed: ["Completed", "Cancelled"],
+            Cancelled: [],
+            Completed: []
+        };
+
+        if (
+            !allowedTransitions[appointment.status] ||
+            !allowedTransitions[appointment.status].includes(newStatus)
+        ) {
+            alert("This status change is not allowed.");
+            return;
+        }
+
+        const confirmed = window.confirm(
+            "Are you sure you want to change the appointment status to " +
+            newStatus + "?"
+        );
+
+        if (!confirmed) return;
+
+        appointment.status = newStatus;
+        appointment.updatedAt = new Date().toISOString();
+
+        if (!saveAppointments(appointments)) return;
+
+        if (appointmentDetails.style.display === "block") {
+            viewAppointment(id);
+        }
+
+        displayAppointments();
+
+        alert("Appointment status updated successfully.");
     }
-
-    const appointments = getAppointments();
-
-    const index = appointments.findIndex(
-        a => String(a.id) === String(id)
-    );
-
-    if (index === -1) {
-        alert("Appointment not found.");
-        return;
-    }
-
-    const appointment = appointments[index];
-
-    const allowedTransitions = {
-        Pending: ["Confirmed", "Cancelled"],
-        Confirmed: ["Completed", "Cancelled"],
-        Cancelled: [],
-        Completed: []
-    };
-
-    if (
-        !allowedTransitions[appointment.status] ||
-        !allowedTransitions[appointment.status].includes(newStatus)
-    ) {
-        alert("This status change is not allowed.");
-        return;
-    }
-
-    const confirmed = window.confirm(
-        "Are you sure you want to change the appointment status to " +
-        newStatus + "?"
-    );
-
-    if (!confirmed) return;
-
-    appointment.status = newStatus;
-    appointment.updatedAt = new Date().toISOString();
-
-    if (!saveAppointments(appointments)) return;
-
-    if (appointmentDetails.style.display === "block") {
-        viewAppointment(id);
-    }
-
-    displayAppointments();
-
-    alert("Appointment status updated successfully.");
-}
-
 
     // 15. HANDLE TABLE ACTIONS
 
-    appointmentsTableBody.addEventListener("click", function(event) {
+    appointmentsTableBody.addEventListener("click", function (event) {
 
         const button = event.target.closest("button[data-action]");
 
@@ -626,6 +758,13 @@ function changeAppointmentStatus(id, newStatus) {
 
         if (action === "view") {
             viewAppointment(id);
+            return;
+        }
+
+        // Only Admin can modify appointment status
+        if (!isAdmin) {
+            alert("You do not have permission to modify appointments.");
+            return;
         }
 
         if (action === "confirm") {
@@ -643,43 +782,6 @@ function changeAppointmentStatus(id, newStatus) {
     });
 
 
-// 15. HANDLE TABLE ACTIONS
-
-appointmentsTableBody.addEventListener("click", function(event) {
-
-    const button = event.target.closest("button[data-action]");
-
-    if (!button) return;
-
-    const action = button.dataset.action;
-    const id = button.dataset.id;
-
-    if (action === "view") {
-        viewAppointment(id);
-        return;
-    }
-
-    // Only Admin can modify appointment status
-    if (!isAdmin) {
-        alert("You do not have permission to modify appointments.");
-        return;
-    }
-
-    if (action === "confirm") {
-        changeAppointmentStatus(id, "Confirmed");
-    }
-
-    if (action === "cancel") {
-        changeAppointmentStatus(id, "Cancelled");
-    }
-
-    if (action === "complete") {
-        changeAppointmentStatus(id, "Completed");
-    }
-
-});
-
-
 
     // 16. SEARCH AND FILTER EVENTS
 
@@ -687,12 +789,16 @@ appointmentsTableBody.addEventListener("click", function(event) {
 
     statusFilter.addEventListener("change", displayAppointments);
 
-    dateFilter.addEventListener("change", displayAppointments);
+    dateRangeFilter.addEventListener("change", displayAppointments);
+
+    startDateFilter.addEventListener("change", displayAppointments);
+
+    endDateFilter.addEventListener("change", displayAppointments);
 
 
     // 17. CLOSE APPOINTMENT DETAILS
 
-    closeDetails.addEventListener("click", function() {
+    closeDetails.addEventListener("click", function () {
 
         appointmentDetails.style.display = "none";
 
@@ -706,7 +812,7 @@ appointmentsTableBody.addEventListener("click", function(event) {
 
     if (menuToggle && sidebar) {
 
-        menuToggle.addEventListener("click", function() {
+        menuToggle.addEventListener("click", function () {
             sidebar.classList.toggle("active");
         });
 
@@ -719,7 +825,7 @@ appointmentsTableBody.addEventListener("click", function(event) {
 
     if (logoutBtn) {
 
-        logoutBtn.addEventListener("click", function() {
+        logoutBtn.addEventListener("click", function () {
             SemasaAuth.logout();
         });
 

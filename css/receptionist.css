@@ -20,7 +20,7 @@
   margin-top: 30px;
 }
 
-.quick-actions-section > h2 {
+.quick-actions-section>h2 {
   color: #1e293b;
   margin-bottom: 18px;
 }
@@ -108,5 +108,95 @@
 
   .dashboard-table-section {
     padding: 15px;
+  }
+}
+
+/* Reception Dashboard Date Filter */
+
+.reception-date-filter {
+  margin-bottom: 25px;
+}
+
+.filter-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.filter-heading h2 {
+  color: #173f4d;
+  font-size: 17px;
+  margin-bottom: 6px;
+}
+
+.filter-heading p {
+  color: #82919a;
+  font-size: 12px;
+}
+
+.filter-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.filter-controls label,
+.custom-date-range label {
+  color: #526b76;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.filter-controls select,
+.custom-date-range input {
+  padding: 10px 12px;
+  border: 1px solid #dce6e9;
+  border-radius: 7px;
+  background: #ffffff;
+  color: #294956;
+  font-size: 13px;
+  outline: none;
+}
+
+.filter-controls select:focus,
+.custom-date-range input:focus {
+  border-color: #078b8c;
+}
+
+.custom-date-range {
+  display: flex;
+  gap: 15px;
+  margin-top: 18px;
+}
+
+.custom-date-range[hidden] {
+  display: none;
+}
+
+.custom-date-range div {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+@media (max-width: 600px) {
+  .filter-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .filter-controls {
+    width: 100%;
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .filter-controls select {
+    width: 100%;
+  }
+
+  .custom-date-range {
+    flex-direction: column;
   }
 }

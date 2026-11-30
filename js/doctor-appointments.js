@@ -231,6 +231,7 @@ document.addEventListener("DOMContentLoaded", () => {
     // =====================================
 
     function createStatusBadge(status) {
+
         const badge = document.createElement("span");
 
         const safeStatus = String(status || "Pending");
@@ -239,15 +240,18 @@ document.addEventListener("DOMContentLoaded", () => {
 
         const normalized = safeStatus.toLowerCase();
 
-        if (normalized === "completed") {
-            badge.classList.add("completed");
+        const statusClasses = {
+            "pending": "pending",
+            "checked in": "checked-in",
+            "in consultation": "in-consultation",
+            "completed": "completed",
+            "cancelled": "cancelled",
+            "no show": "no-show"
+        };
 
-        } else if (normalized === "cancelled") {
-            badge.classList.add("cancelled");
-
-        } else {
-            badge.classList.add("pending");
-        }
+        badge.classList.add(
+            statusClasses[normalized] || "pending"
+        );
 
         badge.textContent = safeStatus;
 
@@ -399,7 +403,14 @@ document.addEventListener("DOMContentLoaded", () => {
 
             statusSelect.dataset.appointmentId = appointment.id;
 
-            const statuses = ["Pending", "Completed", "Cancelled"];
+            const statuses = [
+                "Pending",
+                "Checked In",
+                "In Consultation",
+                "Completed",
+                "Cancelled",
+                "No Show"
+            ];
 
             statuses.forEach((status) => {
 
@@ -445,16 +456,23 @@ document.addEventListener("DOMContentLoaded", () => {
 
         const belongsToDoctor =
             String(appointment.doctorId ?? "") ===
-                String(currentUser.id ?? "") ||
+            String(currentUser.id ?? "") ||
             String(appointment.doctorEmail || "").toLowerCase() ===
-                String(currentUser.email || "").toLowerCase();
+            String(currentUser.email || "").toLowerCase();
 
         if (!belongsToDoctor) {
             alert("You cannot update another doctor's appointment.");
             return;
         }
 
-        const validStatuses = ["Pending", "Completed", "Cancelled"];
+        const validStatuses = [
+            "Pending",
+            "Checked In",
+            "In Consultation",
+            "Completed",
+            "Cancelled",
+            "No Show"
+        ];
 
         const matchedStatus = validStatuses.find(
             (status) => status.toLowerCase() === newStatus.toLowerCase()

@@ -10,6 +10,7 @@
     <link rel="stylesheet" href="../../css/style.css">
     <link rel="stylesheet" href="../../css/admin.css">
     <link rel="stylesheet" href="../../css/dashboard.css">
+    <link rel="stylesheet" href="../../css/receptionist.css">
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 </head>
@@ -71,7 +72,7 @@
                 <a href="../reception-appointments.html" class="menu-item"><i class="fas fa-calendar-plus"></i><span>New
                         Appointment</span></a>
 
-                <a href="appointments.html" class="menu-item"><i class="fas fa-globe"></i><span>Online Booking
+                <a href="../appointments.html" class="menu-item"><i class="fas fa-globe"></i><span>Online Booking
                         Page</span></a>
 
             </nav>
@@ -139,6 +140,42 @@
                     <div class="current-date" id="currentDate"></div>
 
                 </div>
+
+
+                <!-- Dashboard Date Filter -->
+                <div class="section-card reception-date-filter">
+                    <div class="filter-heading">
+                        <div>
+                            <h2>Dashboard Overview</h2>
+                            <p id="filterDescription">Showing today's activity</p>
+                        </div>
+
+                        <div class="filter-controls">
+                            <label for="dashboardDateFilter">View Period</label>
+                            <select id="dashboardDateFilter">
+                                <option value="today" selected>Today</option>
+                                <option value="yesterday">Yesterday</option>
+                                <option value="last7">Last 7 Days</option>
+                                <option value="thisMonth">This Month</option>
+                                <option value="custom">Custom Date Range</option>
+                                <option value="all">All Time</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div id="customDateRange" class="custom-date-range" hidden>
+                        <div>
+                            <label for="filterStartDate">From</label>
+                            <input type="date" id="filterStartDate">
+                        </div>
+
+                        <div>
+                            <label for="filterEndDate">To</label>
+                            <input type="date" id="filterEndDate">
+                        </div>
+                    </div>
+                </div>
+
 
                 <!-- Statistics Cards -->
                 <div class="stats-grid">
@@ -237,7 +274,7 @@
                 <div class="section-card">
 
                     <div class="section-heading">
-                        <h2>Recent Appointments</h2>
+                        <h2 id="appointmentsHeading">Today's Appointments</h2>
 
                         <a href="../manage-appointments.html" class="view-all">
                             View All
