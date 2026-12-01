@@ -437,7 +437,7 @@
 
 /* Search */
 
-.appointment-toolbar>input[type="search"] {
+.appointment-toolbar > input[type="search"] {
   width: 100%;
   height: 46px;
   min-width: 0;
@@ -453,7 +453,7 @@
 
 /* Status dropdown */
 
-.appointment-toolbar>select {
+.appointment-toolbar > select {
   width: 100%;
   height: 46px;
   padding: 0 13px;
@@ -503,7 +503,7 @@
 .appointment-toolbar input:focus,
 .appointment-toolbar select:focus {
   border-color: #087f78;
-  box-shadow: 0 0 0 3px rgba(8, 127, 120, 0.10);
+  box-shadow: 0 0 0 3px rgba(8, 127, 120, 0.1);
 }
 
 /* Custom date range */
@@ -543,7 +543,7 @@
     grid-template-columns: minmax(200px, 1fr) 160px;
   }
 
-  .appointment-toolbar>input[type="search"] {
+  .appointment-toolbar > input[type="search"] {
     grid-column: 1 / -1;
   }
 
@@ -559,8 +559,8 @@
     gap: 12px;
   }
 
-  .appointment-toolbar>input[type="search"],
-  .appointment-toolbar>select,
+  .appointment-toolbar > input[type="search"],
+  .appointment-toolbar > select,
   .appointment-toolbar .date-filter-group {
     grid-column: 1;
     width: 100%;
@@ -576,4 +576,23 @@
   .custom-date-range .filter-group {
     width: 100%;
   }
+}
+.status-checked-in {
+  background: #e0f2fe;
+  color: #0369a1;
+}
+
+.status-in-consultation {
+  background: #ede9fe;
+  color: #6d28d9;
+}
+
+.status-no-show {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.status-completed {
+  background: #dcfce7;
+  color: #15803d;
 }

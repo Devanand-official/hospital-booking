@@ -1,317 +1,293 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <title>Manage Appointments | SemasaCare</title>
 
-    <link rel="stylesheet" href="../css/style.css">
-    <link rel="stylesheet" href="../css/dashboard.css">
-    <link rel="stylesheet" href="../css/manage-appointments.css">
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="../css/dashboard.css" />
+    <link rel="stylesheet" href="../css/manage-appointments.css" />
 
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
 
-    <link rel="icon" type="image/png" href="../assets/icons/Logo-1.png">
-    <meta name="theme-color" content="#ffffff">
-</head>
+    <link rel="icon" type="image/png" href="../assets/icons/Logo-1.png" />
+    <meta name="theme-color" content="#ffffff" />
+  </head>
 
-<body>
-
+  <body>
     <div class="dashboard-container">
+      <!-- SIDEBAR -->
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-brand">
+          <i class="fas fa-heartbeat"></i>
+          <span>SemasaCare</span>
+        </div>
 
-        <!-- SIDEBAR -->
-        <aside class="sidebar" id="sidebar">
+        <div class="sidebar-profile">
+          <div class="profile-icon">
+            <i class="fas fa-user-tie"></i>
+          </div>
 
-            <div class="sidebar-brand">
-                <i class="fas fa-heartbeat"></i>
-                <span>SemasaCare</span>
-            </div>
+          <div>
+            <h3 id="staffName">Receptionist</h3>
+            <p id="staffRole">Receptionist</p>
+          </div>
+        </div>
 
-            <div class="sidebar-profile">
-                <div class="profile-icon">
-                    <i class="fas fa-user-tie"></i>
-                </div>
+        <nav class="sidebar-menu">
+          <p class="menu-heading">MAIN MENU</p>
 
-                <div>
-                    <h3 id="staffName">Receptionist</h3>
-                    <p id="staffRole">Receptionist</p>
-                </div>
-            </div>
+          <a href="dashboards/receptionist-dashboard.html" class="menu-item">
+            <i class="fas fa-chart-pie"></i>
+            <span>Dashboard</span>
+          </a>
 
-            <nav class="sidebar-menu">
+          <a href="manage-appointments.html" class="menu-item active">
+            <i class="fas fa-calendar-check"></i>
+            <span>Manage Appointments</span>
+          </a>
 
-                <p class="menu-heading">MAIN MENU</p>
+          <a href="patient-registration.html" class="menu-item">
+            <i class="fas fa-user-plus"></i>
+            <span>Register Patient</span>
+          </a>
 
-                <a href="dashboards/receptionist-dashboard.html" class="menu-item">
-                    <i class="fas fa-chart-pie"></i>
-                    <span>Dashboard</span>
-                </a>
+          <a href="patient-list.html" class="menu-item">
+            <i class="fas fa-user-injured"></i>
+            <span>Patient Records</span>
+          </a>
 
-                <a href="manage-appointments.html" class="menu-item active">
-                    <i class="fas fa-calendar-check"></i>
-                    <span>Manage Appointments</span>
-                </a>
+          <a href="./receptionist/doctors.html" class="menu-item">
+            <i class="fas fa-user-doctor"></i>
+            <span>Doctors</span>
+          </a>
 
-                <a href="patient-registration.html" class="menu-item">
-                    <i class="fas fa-user-plus"></i>
-                    <span>Register Patient</span>
-                </a>
+          <p class="menu-heading">RECEPTION SERVICES</p>
 
-                <a href="patient-list.html" class="menu-item">
-                    <i class="fas fa-user-injured"></i>
-                    <span>Patient Records</span>
-                </a>
+          <a href="reception-appointments.html" class="menu-item"
+            ><i class="fas fa-calendar-plus"></i><span>New Appointment</span></a
+          >
 
-                <a href="./receptionist/doctors.html" class="menu-item">
-                    <i class="fas fa-user-doctor"></i>
-                    <span>Doctors</span>
-                </a>
+          <a href="appointments.html" class="menu-item"
+            ><i class="fas fa-globe"></i><span>Online Booking Page</span></a
+          >
+        </nav>
 
-                <p class="menu-heading">RECEPTION SERVICES</p>
+        <button class="logout-btn" id="logoutBtn">
+          <i class="fas fa-sign-out-alt"></i>
+          <span>Logout</span>
+        </button>
+      </aside>
 
-                <a href="reception-appointments.html" class="menu-item"><i class="fas fa-calendar-plus"></i><span>New
-                        Appointment</span></a>
-
-                <a href="appointments.html" class="menu-item"><i class="fas fa-globe"></i><span>Online Booking
-                        Page</span></a>
-
-            </nav>
-
-            <button class="logout-btn" id="logoutBtn">
-                <i class="fas fa-sign-out-alt"></i>
-                <span>Logout</span>
+      <!-- MAIN CONTENT -->
+      <main class="main-content">
+        <!-- TOP HEADER -->
+        <header class="top-header">
+          <div class="header-left">
+            <button
+              class="menu-toggle"
+              id="menuToggle"
+              aria-label="Toggle sidebar"
+            >
+              <i class="fas fa-bars"></i>
             </button>
 
-        </aside>
+            <h2>Manage Appointments</h2>
+          </div>
 
+          <div class="header-right">
+            <div class="header-user">
+              <div class="header-avatar">
+                <i class="fas fa-user-tie"></i>
+              </div>
 
-        <!-- MAIN CONTENT -->
-        <main class="main-content">
+              <div>
+                <h4 id="headerName">Receptionist</h4>
+                <p id="headerRole">Receptionist</p>
+              </div>
+            </div>
+          </div>
+        </header>
 
-            <!-- TOP HEADER -->
-            <header class="top-header">
+        <!-- DASHBOARD CONTENT -->
+        <section class="dashboard-content">
+          <div class="page-heading">
+            <div>
+              <h1>Manage Appointments</h1>
+              <p>View, search and manage patient appointments.</p>
+            </div>
 
-                <div class="header-left">
-                    <button class="menu-toggle" id="menuToggle" aria-label="Toggle sidebar">
-                        <i class="fas fa-bars"></i>
-                    </button>
+            <a href="reception-appointments.html" class="new-appointment-btn">
+              <i class="fas fa-plus"></i>
+              New Appointment
+            </a>
+          </div>
 
-                    <h2>Manage Appointments</h2>
+          <!-- APPOINTMENT SUMMARY -->
+          <div class="appointment-summary">
+            <div class="appointment-summary-card">
+              <div class="summary-icon total-icon">
+                <i class="fas fa-calendar-check"></i>
+              </div>
+
+              <div>
+                <p>Total Appointments</p>
+                <h3 id="totalAppointments">0</h3>
+              </div>
+            </div>
+
+            <div class="appointment-summary-card">
+              <div class="summary-icon pending-icon">
+                <i class="fas fa-clock"></i>
+              </div>
+
+              <div>
+                <p>Pending</p>
+                <h3 id="pendingAppointments">0</h3>
+              </div>
+            </div>
+
+            <div class="appointment-summary-card">
+              <div class="summary-icon confirmed-icon">
+                <i class="fas fa-user-doctor"></i>
+              </div>
+
+              <div>
+                <p>In Consultation</p>
+                <h3 id="inConsultationAppointments">0</h3>
+              </div>
+            </div>
+
+            <div class="appointment-summary-card">
+              <div class="summary-icon completed-icon">
+                <i class="fas fa-check-double"></i>
+              </div>
+
+              <div>
+                <p>Completed</p>
+                <h3 id="completedAppointments">0</h3>
+              </div>
+            </div>
+          </div>
+
+          <!-- APPOINTMENT TABLE -->
+          <div class="section-card appointment-management-card">
+            <div class="section-heading">
+              <div>
+                <h2>Appointment List</h2>
+                <p>All patient appointment bookings</p>
+              </div>
+            </div>
+
+            <!-- SEARCH AND FILTER -->
+            <div class="appointment-toolbar">
+              <input
+                type="search"
+                id="searchAppointment"
+                placeholder="Search patient, doctor or appointment ID..."
+                aria-label="Search appointments"
+              />
+
+              <select id="statusFilter" class="status-filter">
+                <option value="all">All Status</option>
+                <option value="Pending">Pending</option>
+                <option value="Checked In">Checked In</option>
+                <option value="In Consultation">In Consultation</option>
+                <option value="Completed">Completed</option>
+                <option value="Cancelled">Cancelled</option>
+                <option value="No Show">No Show</option>
+              </select>
+
+              <div class="filter-group date-filter-group">
+                <label for="dateRangeFilter">Date Range</label>
+
+                <select id="dateRangeFilter">
+                  <option value="today" selected>Today</option>
+                  <option value="yesterday">Yesterday</option>
+                  <option value="last7days">Last 7 Days</option>
+                  <option value="thisMonth">This Month</option>
+                  <option value="custom">Custom Date Range</option>
+                  <option value="all">All Time</option>
+                </select>
+              </div>
+
+              <div
+                id="customDateRange"
+                class="custom-date-range"
+                style="display: none"
+              >
+                <div class="filter-group">
+                  <label for="startDateFilter">From Date</label>
+                  <input type="date" id="startDateFilter" />
                 </div>
 
-                <div class="header-right">
-
-                    <div class="header-user">
-
-                        <div class="header-avatar">
-                            <i class="fas fa-user-tie"></i>
-                        </div>
-
-                        <div>
-                            <h4 id="headerName">Receptionist</h4>
-                            <p id="headerRole">Receptionist</p>
-                        </div>
-
-                    </div>
-
+                <div class="filter-group">
+                  <label for="endDateFilter">To Date</label>
+                  <input type="date" id="endDateFilter" />
                 </div>
+              </div>
+            </div>
 
-            </header>
+            <p class="appointment-count" id="appointmentCount">
+              Total appointments: 0
+            </p>
 
+            <!-- TABLE -->
+            <div class="table-container">
+              <table class="dashboard-table">
+                <thead>
+                  <tr>
+                    <th>Appointment ID</th>
+                    <th>Patient ID</th>
+                    <th>Patient Name</th>
+                    <th>Doctor</th>
+                    <th>Specialty</th>
+                    <th>Date</th>
+                    <th>Time</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
 
-            <!-- DASHBOARD CONTENT -->
-            <section class="dashboard-content">
+                <tbody id="appointmentsTableBody">
+                  <tr>
+                    <td colspan="9" class="empty-message">
+                      Loading appointments...
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
 
-                <div class="page-heading">
-                    <div>
-                        <h1>Manage Appointments</h1>
-                        <p>
-                            View, search and manage patient appointments.
-                        </p>
-                    </div>
+            <!-- APPOINTMENT DETAILS -->
+            <div class="appointment-details" id="appointmentDetails">
+              <div class="details-heading">
+                <h3>Appointment Details</h3>
 
-                    <a href="reception-appointments.html" class="new-appointment-btn">
-                        <i class="fas fa-plus"></i>
-                        New Appointment
-                    </a>
-                </div>
+                <button
+                  type="button"
+                  id="closeDetails"
+                  class="close-details-btn"
+                  aria-label="Close appointment details"
+                >
+                  <i class="fas fa-times"></i>
+                </button>
+              </div>
 
-
-                <!-- APPOINTMENT SUMMARY -->
-                <div class="appointment-summary">
-
-                    <div class="appointment-summary-card">
-                        <div class="summary-icon total-icon">
-                            <i class="fas fa-calendar-check"></i>
-                        </div>
-
-                        <div>
-                            <p>Total Appointments</p>
-                            <h3 id="totalAppointments">0</h3>
-                        </div>
-                    </div>
-
-                    <div class="appointment-summary-card">
-                        <div class="summary-icon pending-icon">
-                            <i class="fas fa-clock"></i>
-                        </div>
-
-                        <div>
-                            <p>Pending</p>
-                            <h3 id="pendingAppointments">0</h3>
-                        </div>
-                    </div>
-
-                    <div class="appointment-summary-card">
-                        <div class="summary-icon confirmed-icon">
-                            <i class="fas fa-circle-check"></i>
-                        </div>
-
-                        <div>
-                            <p>Confirmed</p>
-                            <h3 id="confirmedAppointments">0</h3>
-                        </div>
-                    </div>
-
-                    <div class="appointment-summary-card">
-                        <div class="summary-icon completed-icon">
-                            <i class="fas fa-check-double"></i>
-                        </div>
-
-                        <div>
-                            <p>Completed</p>
-                            <h3 id="completedAppointments">0</h3>
-                        </div>
-                    </div>
-
-                </div>
-
-
-                <!-- APPOINTMENT TABLE -->
-                <div class="section-card appointment-management-card">
-
-                    <div class="section-heading">
-                        <div>
-                            <h2>Appointment List</h2>
-                            <p>All patient appointment bookings</p>
-                        </div>
-                    </div>
-
-
-                    <!-- SEARCH AND FILTER -->
-                    <div class="appointment-toolbar">
-
-                        <input type="search" id="searchAppointment"
-                            placeholder="Search patient, doctor or appointment ID..." aria-label="Search appointments">
-
-                        <select id="statusFilter" class="status-filter" aria-label="Filter by appointment status">
-
-                            <option value="all">All Status</option>
-                            <option value="Pending">Pending</option>
-                            <option value="Confirmed">Confirmed</option>
-                            <option value="Cancelled">Cancelled</option>
-                            <option value="Completed">Completed</option>
-
-                        </select>
-
-                        <div class="filter-group date-filter-group">
-                            <label for="dateRangeFilter">Date Range</label>
-
-                            <select id="dateRangeFilter">
-                                <option value="today" selected>Today</option>
-                                <option value="yesterday">Yesterday</option>
-                                <option value="last7days">Last 7 Days</option>
-                                <option value="thisMonth">This Month</option>
-                                <option value="custom">Custom Date Range</option>
-                                <option value="all">All Time</option>
-                            </select>
-                        </div>
-
-                        <div id="customDateRange" class="custom-date-range" style="display: none;">
-                            <div class="filter-group">
-                                <label for="startDateFilter">From Date</label>
-                                <input type="date" id="startDateFilter">
-                            </div>
-
-                            <div class="filter-group">
-                                <label for="endDateFilter">To Date</label>
-                                <input type="date" id="endDateFilter">
-                            </div>
-                        </div>
-
-                    </div>
-
-
-                    <p class="appointment-count" id="appointmentCount">
-                        Total appointments: 0
-                    </p>
-
-
-                    <!-- TABLE -->
-                    <div class="table-container">
-
-                        <table class="dashboard-table">
-
-                            <thead>
-                                <tr>
-                                    <th>Appointment ID</th>
-                                    <th>Patient ID</th>
-                                    <th>Patient Name</th>
-                                    <th>Doctor</th>
-                                    <th>Specialty</th>
-                                    <th>Date</th>
-                                    <th>Time</th>
-                                    <th>Status</th>
-                                    <th>Action</th>
-                                </tr>
-                            </thead>
-
-                            <tbody id="appointmentsTableBody">
-
-                                <tr>
-                                    <td colspan="9" class="empty-message">
-                                        Loading appointments...
-                                    </td>
-                                </tr>
-
-                            </tbody>
-
-                        </table>
-
-                    </div>
-
-
-                    <!-- APPOINTMENT DETAILS -->
-                    <div class="appointment-details" id="appointmentDetails">
-
-                        <div class="details-heading">
-                            <h3>Appointment Details</h3>
-
-                            <button type="button" id="closeDetails" class="close-details-btn"
-                                aria-label="Close appointment details">
-                                <i class="fas fa-times"></i>
-                            </button>
-                        </div>
-
-                        <div id="appointmentDetailsContent"></div>
-
-                    </div>
-
-                </div>
-
-            </section>
-
-        </main>
-
+              <div id="appointmentDetailsContent"></div>
+            </div>
+          </div>
+        </section>
+      </main>
     </div>
-
 
     <!-- SCRIPTS -->
     <script src="../js/auth.js"></script>
     <script src="../js/manage-appointments.js"></script>
-
-</body>
-
+  </body>
 </html>
