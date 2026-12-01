@@ -61,7 +61,7 @@
                     <span>Patient Records</span>
                 </a>
 
-                <a href="doctors.html" class="menu-item">
+                <a href="./receptionist/doctors.html" class="menu-item">
                     <i class="fas fa-user-doctor"></i>
                     <span>Doctors</span>
                 </a>
@@ -204,6 +204,97 @@
                                 <input type="tel" id="emergencyContact" name="emergencyContact" maxlength="10"
                                     placeholder="Enter emergency contact number">
                             </div>
+
+
+                            <!-- Communication Preferences -->
+                            <div class="communication-section full-width">
+
+                                <div class="communication-heading">
+                                    <div>
+                                        <h3>
+                                            <i class="fas fa-bell"></i>
+                                            Communication Preferences
+                                        </h3>
+                                        <p>Choose how the patient wants to receive hospital notifications.</p>
+                                    </div>
+                                </div>
+
+                                <div class="communication-options">
+
+                                    <!-- WhatsApp -->
+                                    <label class="communication-option whatsapp-option">
+                                        <input type="checkbox" id="whatsappConsent" name="whatsappConsent" value="true">
+
+                                        <span class="communication-icon">
+                                            <i class="fab fa-whatsapp"></i>
+                                        </span>
+
+                                        <span class="communication-text">
+                                            <strong>WhatsApp Notifications</strong>
+                                            <small>
+                                                Receive appointment updates, lab reports,
+                                                radiology reports and billing notifications.
+                                            </small>
+                                            <small class="consent-note">
+                                                Patient consent is required.
+                                            </small>
+                                        </span>
+
+                                        <span class="preferred-label">Preferred</span>
+                                    </label>
+
+                                    <!-- SMS -->
+                                    <div class="communication-option sms-option">
+                                        <span class="communication-icon">
+                                            <i class="fas fa-comment-sms"></i>
+                                        </span>
+
+                                        <span class="communication-text">
+                                            <strong>SMS Notifications</strong>
+                                            <small>
+                                                Used when WhatsApp is not selected or when
+                                                an eligible fallback is required.
+                                            </small>
+                                        </span>
+
+                                        <span class="automatic-label">Automatic</span>
+                                    </div>
+
+                                    <!-- Email -->
+                                    <label class="communication-option email-option">
+                                        <input type="checkbox" id="emailConsent" name="emailConsent" value="true">
+
+                                        <span class="communication-icon">
+                                            <i class="fas fa-envelope"></i>
+                                        </span>
+
+                                        <span class="communication-text">
+                                            <strong>Email Notifications</strong>
+                                            <small>
+                                                Receive hospital updates, bills and available
+                                                PDF reports at the registered email address.
+                                            </small>
+                                            <small class="consent-note">
+                                                Requires a valid email address and patient consent.
+                                            </small>
+                                        </span>
+                                    </label>
+
+                                </div>
+
+                                <p class="communication-info">
+                                    <i class="fas fa-info-circle"></i>
+                                    These preferences are saved with the patient record.
+                                    Messaging is simulated in this demonstration.
+                                </p>
+
+                            </div>
+
+                            <!-- Registration notification preview -->
+                            <div id="notificationPreview" class="notification-preview full-width" style="display:none;"
+                                aria-live="polite">
+                            </div>
+
 
                         </div>
 

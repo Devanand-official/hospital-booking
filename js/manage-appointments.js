@@ -467,7 +467,7 @@ document.addEventListener("DOMContentLoaded", function () {
             const row = document.createElement("tr");
             const cell = document.createElement("td");
 
-            cell.colSpan = 8;
+            cell.colSpan = 9;
             cell.className = "empty-message";
             cell.textContent = "Please select a valid From Date and To Date.";
 
@@ -511,6 +511,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
             const matchesSearch = [
                 a.id,
+                a.patientId,
                 a.patientName,
                 a.doctorName,
                 a.specialty
@@ -542,7 +543,7 @@ document.addEventListener("DOMContentLoaded", function () {
             const row = document.createElement("tr");
             const cell = document.createElement("td");
 
-            cell.colSpan = 8;
+            cell.colSpan = 9;
             cell.className = "empty-message";
 
             cell.textContent = dateAppointments.length === 0
@@ -560,6 +561,7 @@ document.addEventListener("DOMContentLoaded", function () {
             const row = document.createElement("tr");
 
             row.appendChild(createCell(appointment.id));
+            row.appendChild(createCell(appointment.patientId));
             row.appendChild(createCell(appointment.patientName));
             row.appendChild(createCell(appointment.doctorName));
             row.appendChild(createCell(appointment.specialty));
@@ -643,6 +645,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
         const details = [
             ["Appointment ID", appointment.id],
+            ["Patient ID", appointment.patientId],
             ["Patient Name", appointment.patientName],
             ["Age", appointment.age],
             ["Email", appointment.email],

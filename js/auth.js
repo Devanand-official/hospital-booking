@@ -238,6 +238,7 @@ window.SemasaAuth = (() => {
       "/doctor/",
       "/laboratory/",
       "/pharmacist/",
+      "/receptionist/",
       "/radiology/",
     ];
 

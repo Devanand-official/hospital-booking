@@ -12,83 +12,97 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
 
   <style>
-    .records-card {
-      background: #fff;
-      padding: 24px;
-      border-radius: 12px;
-      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+    /* PATIENT COMMUNICATION PREFERENCES */
+
+    .patient-communication {
+      margin-top: 24px;
+      padding: 20px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
     }
 
-    .records-toolbar {
+    .patient-communication h3 {
+      margin: 0 0 16px;
+      color: #1e293b;
+    }
+
+    .communication-channel {
       display: flex;
       justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-bottom: 20px;
+      align-items: center;
+      gap: 15px;
+      padding: 13px 0;
+      border-bottom: 1px solid #edf1f5;
     }
 
-    .records-toolbar input {
-      flex: 1;
-      min-width: 220px;
-      padding: 11px 14px;
-      border: 1px solid #d5e0e5;
-      border-radius: 7px;
+    .communication-channel:last-of-type {
+      border-bottom: none;
     }
 
-    .records-count {
-      color: #64748b;
-      margin-bottom: 15px;
+    .communication-channel strong,
+    .communication-channel span {
+      display: block;
     }
 
-    .table-container {
-      overflow-x: auto;
+    .communication-channel span {
+      margin-top: 5px;
+      font-size: 13px;
     }
 
-    .dashboard-table {
-      width: 100%;
-      border-collapse: collapse;
-      min-width: 750px;
-    }
-
-    .dashboard-table th,
-    .dashboard-table td {
-      padding: 13px 12px;
-      text-align: left;
-      border-bottom: 1px solid #e8eef1;
-    }
-
-    .dashboard-table th {
-      background: #f3f8fa;
-      color: #334155;
-    }
-
-    .view-btn {
-      background: #e0f2f1;
+    .channel-enabled {
       color: #087f78;
+    }
+
+    .channel-disabled {
+      color: #dc6b35;
+    }
+
+    .notification-demo-btn {
+      padding: 9px 13px;
       border: none;
-      padding: 7px 12px;
-      border-radius: 5px;
+      border-radius: 6px;
+      background: #087f78;
+      color: #ffffff;
       cursor: pointer;
+      font-size: 13px;
     }
 
-    .empty-message {
-      text-align: center;
-      padding: 25px;
+    .notification-demo-btn:hover:not(:disabled) {
+      background: #06665f;
+    }
+
+    .notification-demo-btn:disabled {
+      background: #cbd5e1;
       color: #64748b;
+      cursor: not-allowed;
     }
 
-    .record-details {
-      margin-top: 20px;
-      padding: 18px;
-      background: #f4f9fa;
-      border-radius: 8px;
-      display: none;
+    .notification-demo-status {
+      margin-top: 14px;
+      font-size: 13px;
     }
 
-    .record-details p {
-      margin: 9px 0;
+    .notification-demo-status.success {
+      color: #087f78;
+    }
+
+    .notification-demo-status.error {
+      color: #dc2626;
+    }
+
+    @media (max-width: 600px) {
+      .communication-channel {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .notification-demo-btn {
+        width: 100%;
+      }
     }
   </style>
+
 </head>
 
 <body>
@@ -134,7 +148,7 @@
           <span>Patient Records</span>
         </a>
 
-        <a href="doctors.html" class="menu-item">
+        <a href="./receptionist/doctors.html" class="menu-item">
           <i class="fas fa-user-doctor"></i>
           <span>Doctors</span>
         </a>
@@ -189,7 +203,29 @@
 
         <div class="records-card">
           <div class="records-toolbar">
-            <input type="search" id="searchPatient" placeholder="Search by patient name, email or phone..." />
+            <input type="search" id="searchPatient"
+              placeholder="Search by ID, name, email, phone, gender or blood group..." />
+
+            <select id="dateRangeFilter">
+              <option value="today">Today</option>
+              <option value="yesterday">Yesterday</option>
+              <option value="last7">Last 7 Days</option>
+              <option value="month">This Month</option>
+              <option value="custom">Custom Date Range</option>
+              <option value="all" selected>All Time</option>
+            </select>
+
+            <select id="sortPatients">
+              <option value="newest">Newest Registered</option>
+              <option value="oldest">Oldest Registered</option>
+              <option value="nameAsc">Name: A to Z</option>
+              <option value="nameDesc">Name: Z to A</option>
+            </select>
+
+            <div class="custom-date-range" id="customDateRange" style="display:none;">
+              <input type="date" id="startDateFilter" aria-label="Start date">
+              <input type="date" id="endDateFilter" aria-label="End date">
+            </div>
           </div>
 
           <p class="records-count" id="recordsCount">Total patients: 0</p>

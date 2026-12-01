@@ -1,4 +1,3 @@
-
 /* =========================================
    SemasaCare - Patient Registration
 ========================================= */
@@ -190,5 +189,579 @@
     .form-group select,
     .form-group textarea {
         font-size: 12px;
+    }
+}
+
+.records-card {
+    background: #fff;
+    padding: 24px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+}
+
+.records-toolbar {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.records-toolbar input {
+    flex: 1;
+    min-width: 220px;
+    padding: 11px 14px;
+    border: 1px solid #d5e0e5;
+    border-radius: 7px;
+}
+
+.records-count {
+    color: #64748b;
+    margin-bottom: 15px;
+}
+
+.table-container {
+    overflow-x: auto;
+}
+
+.dashboard-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 750px;
+}
+
+.dashboard-table th,
+.dashboard-table td {
+    padding: 13px 12px;
+    text-align: left;
+    border-bottom: 1px solid #e8eef1;
+}
+
+.dashboard-table th {
+    background: #f3f8fa;
+    color: #334155;
+}
+
+.view-btn {
+    background: #e0f2f1;
+    color: #087f78;
+    border: none;
+    padding: 7px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.empty-message {
+    text-align: center;
+    padding: 25px;
+    color: #64748b;
+}
+
+.record-details {
+    margin-top: 20px;
+    padding: 18px;
+    background: #f4f9fa;
+    border-radius: 8px;
+    display: none;
+}
+
+.record-details p {
+    margin: 9px 0;
+}
+
+/* =========================================
+   SemasaCare - Patient Records
+========================================= */
+
+/* Main records card */
+.records-card {
+    background: #ffffff;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 24px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+}
+
+/* Records toolbar */
+.records-toolbar {
+    display: grid;
+    grid-template-columns: minmax(250px, 1fr) 210px;
+    gap: 14px;
+    align-items: end;
+    margin-bottom: 20px;
+}
+
+.records-toolbar input,
+.records-toolbar select {
+    width: 100%;
+    min-height: 44px;
+    padding: 11px 14px;
+    border: 1px solid #d5e0e5;
+    border-radius: 7px;
+    background: #ffffff;
+    color: #263238;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.records-toolbar input:focus,
+.records-toolbar select:focus {
+    border-color: #078b8c;
+    box-shadow: 0 0 0 3px rgba(7, 139, 140, 0.10);
+}
+
+.records-toolbar input::placeholder {
+    color: #a0adb3;
+}
+
+/* Custom date range */
+.custom-date-range {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.custom-date-range input {
+    max-width: 210px;
+}
+
+/* Patient count */
+.records-count {
+    color: #64748b;
+    font-size: 13px;
+    margin-bottom: 15px;
+}
+
+/* Patient table */
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.dashboard-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 750px;
+}
+
+.dashboard-table th,
+.dashboard-table td {
+    padding: 13px 12px;
+    text-align: left;
+    border-bottom: 1px solid #e8eef1;
+    font-size: 13px;
+}
+
+.dashboard-table th {
+    background: #f3f8fa;
+    color: #334155;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.dashboard-table td {
+    color: #475569;
+}
+
+.dashboard-table tbody tr:hover {
+    background: #f8fbfc;
+}
+
+/* View button */
+.view-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    background: #e0f2f1;
+    color: #087f78;
+    border: none;
+    padding: 8px 13px;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.view-btn:hover {
+    background: #c8e9e6;
+}
+
+/* Empty state */
+.empty-message {
+    text-align: center !important;
+    padding: 30px !important;
+    color: #64748b !important;
+}
+
+/* Patient details panel */
+.record-details {
+    display: none;
+    margin-top: 22px;
+    padding: 22px;
+    background: #f4f9fa;
+    border: 1px solid #e1eeee;
+    border-radius: 9px;
+}
+
+.record-details h3 {
+    color: #294956;
+    font-size: 17px;
+    margin-bottom: 16px;
+}
+
+.record-details p {
+    color: #475569;
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 9px 0;
+}
+
+.record-details strong {
+    color: #294956;
+}
+
+/* Filter validation message */
+.filter-error {
+    grid-column: 1 / -1;
+    color: #c43e3a;
+    font-size: 12px;
+    margin-top: -5px;
+}
+
+/* Responsive design */
+@media (max-width: 900px) {
+    .records-toolbar {
+        grid-template-columns: 1fr 200px;
+    }
+}
+
+@media (max-width: 650px) {
+    .records-card {
+        padding: 18px 14px;
+    }
+
+    .records-toolbar {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .custom-date-range {
+        grid-column: auto;
+        flex-direction: column;
+    }
+
+    .custom-date-range input {
+        max-width: 100%;
+    }
+
+    .record-details {
+        padding: 16px;
+    }
+}
+
+@media (max-width: 380px) {
+    .records-card {
+        padding: 14px 10px;
+    }
+
+    .records-toolbar input,
+    .records-toolbar select {
+        font-size: 12px;
+    }
+}
+
+/* Toolbar layout */
+.records-toolbar {
+    grid-template-columns: minmax(220px, 1fr) 180px 190px;
+}
+
+.records-toolbar input,
+.records-toolbar select {
+    min-width: 0;
+}
+
+/* Details panel */
+.record-details {
+    position: relative;
+    padding: 24px;
+}
+
+.record-details h3 {
+    padding-bottom: 14px;
+    border-bottom: 1px solid #e1eeee;
+    margin-right: 40px;
+}
+
+.close-details-btn {
+    position: absolute;
+    top: 18px;
+    right: 18px;
+    width: 34px;
+    height: 34px;
+    border: none;
+    border-radius: 6px;
+    background: #e5edef;
+    color: #52656d;
+    cursor: pointer;
+}
+
+.close-details-btn:hover {
+    background: #d4e3e6;
+}
+
+/* Better empty state */
+.empty-message {
+    padding: 45px 20px !important;
+    text-align: center !important;
+    color: #64748b !important;
+    background: #f8fbfc;
+    font-size: 14px;
+}
+
+/* Table interaction */
+.dashboard-table tbody tr {
+    transition: background 0.2s;
+}
+
+.dashboard-table tbody tr:hover {
+    background: #f2fafa;
+}
+
+/* Responsive toolbar */
+@media (max-width: 950px) {
+    .records-toolbar {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .records-toolbar {
+        grid-template-columns: 1fr;
+    }
+
+    .records-card {
+        padding: 16px 12px;
+    }
+
+    .table-container {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .dashboard-table {
+        min-width: 750px;
+    }
+
+    .record-details {
+        padding: 18px 14px;
+    }
+}
+
+/* =========================================
+   Communication Preferences
+========================================= */
+
+.communication-section {
+    margin-top: 28px;
+    padding: 22px;
+    background: #f8fbfc;
+    border: 1px solid #e1eaed;
+    border-radius: 10px;
+}
+
+.communication-heading {
+    margin-bottom: 18px;
+}
+
+.communication-heading h3 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #294956;
+    font-size: 16px;
+    margin-bottom: 7px;
+}
+
+.communication-heading h3 i {
+    color: #078b8c;
+}
+
+.communication-heading p {
+    color: #718096;
+    font-size: 12px;
+}
+
+.communication-options {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+}
+
+.communication-option {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    position: relative;
+    padding: 16px;
+    background: #ffffff;
+    border: 1px solid #e0e9ec;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+}
+
+.communication-option:hover {
+    border-color: #078b8c;
+}
+
+.communication-option:has(input:checked) {
+    border-color: #078b8c;
+    background: #f0fafa;
+}
+
+.communication-option input[type="checkbox"] {
+    width: 17px;
+    height: 17px;
+    min-height: auto;
+    flex-shrink: 0;
+    accent-color: #078b8c;
+    cursor: pointer;
+}
+
+.communication-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    border-radius: 9px;
+    background: #edf5f5;
+    color: #078b8c;
+    font-size: 21px;
+}
+
+.whatsapp-option .communication-icon {
+    background: #e7f8ee;
+    color: #20a45b;
+}
+
+.email-option .communication-icon {
+    background: #edf2fa;
+    color: #5072a3;
+}
+
+.communication-text {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    flex: 1;
+    min-width: 0;
+}
+
+.communication-text strong {
+    color: #294956;
+    font-size: 13px;
+}
+
+.communication-text small {
+    color: #718096;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.communication-text .consent-note {
+    color: #078b8c;
+    font-weight: 600;
+}
+
+.preferred-label,
+.automatic-label {
+    padding: 5px 9px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.preferred-label {
+    color: #16864c;
+    background: #e5f7ed;
+}
+
+.automatic-label {
+    color: #087f78;
+    background: #e0f2f1;
+}
+
+.communication-info {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin-top: 16px;
+    color: #718096;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.communication-info i {
+    color: #078b8c;
+    margin-top: 2px;
+}
+
+/* Notification preview */
+.notification-preview {
+    margin-top: 18px;
+    padding: 16px;
+    border-radius: 8px;
+    background: #eef8f5;
+    border: 1px solid #c9e9d9;
+    color: #276749;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.notification-preview.error {
+    background: #fdebea;
+    border-color: #f4c5c2;
+    color: #c43e3a;
+}
+
+.notification-preview h4 {
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+.notification-preview p {
+    margin: 5px 0;
+}
+
+@media (max-width: 600px) {
+    .communication-section {
+        padding: 16px 12px;
+    }
+
+    .communication-option {
+        gap: 9px;
+        padding: 12px 9px;
+    }
+
+    .communication-icon {
+        width: 34px;
+        height: 34px;
+        font-size: 17px;
+    }
+
+    .preferred-label,
+    .automatic-label {
+        font-size: 9px;
+        padding: 4px 6px;
     }
 }

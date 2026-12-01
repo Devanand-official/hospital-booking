@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Doctors | SemasaCare</title>
+
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/dashboard.css">
+    <link rel="stylesheet" href="../../css/receptionist/doctors.css">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <link rel="icon" type="image/png" href="../../assets/icons/Logo-1.png">
+    <meta name="theme-color" content="#ffffff">
+</head>
+
+<body>
+
+    <div class="dashboard-container">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar" id="sidebar">
+
+            <div class="sidebar-brand">
+                <i class="fas fa-heartbeat"></i>
+                <span>SemasaCare</span>
+            </div>
+
+            <div class="sidebar-profile">
+                <div class="profile-icon">
+                    <i class="fas fa-user-tie"></i>
+                </div>
+
+                <div>
+                    <h3 id="staffName">Receptionist</h3>
+                    <p id="staffRole">Receptionist</p>
+                </div>
+            </div>
+
+            <nav class="sidebar-menu">
+
+                <p class="menu-heading">MAIN MENU</p>
+
+                <a href="../dashboards/receptionist-dashboard.html" class="menu-item">
+                    <i class="fas fa-chart-pie"></i>
+                    <span>Dashboard</span>
+                </a>
+
+                <a href="../manage-appointments.html" class="menu-item">
+                    <i class="fas fa-calendar-check"></i>
+                    <span>Manage Appointments</span>
+                </a>
+
+                <a href="../patient-registration.html" class="menu-item">
+                    <i class="fas fa-user-plus"></i>
+                    <span>Register Patient</span>
+                </a>
+
+                <a href="../patient-list.html" class="menu-item">
+                    <i class="fas fa-user-injured"></i>
+                    <span>Patient Records</span>
+                </a>
+
+                <a href="doctors.html" class="menu-item active">
+                    <i class="fas fa-user-doctor"></i>
+                    <span>Doctors</span>
+                </a>
+
+                <p class="menu-heading">RECEPTION SERVICES</p>
+
+                <a href="../reception-appointments.html" class="menu-item">
+                    <i class="fas fa-calendar-plus"></i>
+                    <span>New Appointment</span>
+                </a>
+
+                <a href="../appointments.html" class="menu-item">
+                    <i class="fas fa-globe"></i>
+                    <span>Online Booking Page</span>
+                </a>
+
+            </nav>
+
+            <button class="logout-btn" id="logoutBtn">
+                <i class="fas fa-sign-out-alt"></i>
+                <span>Logout</span>
+            </button>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+            <!-- TOP HEADER -->
+            <header class="top-header">
+
+                <div class="header-left">
+
+                    <button class="menu-toggle" id="menuToggle" aria-label="Toggle sidebar">
+                        <i class="fas fa-bars"></i>
+                    </button>
+
+                    <h2>Doctors</h2>
+
+                </div>
+
+                <div class="header-right">
+
+                    <div class="header-user">
+
+                        <div class="header-avatar">
+                            <i class="fas fa-user-tie"></i>
+                        </div>
+
+                        <div>
+                            <h4 id="headerName">Receptionist</h4>
+                            <p id="headerRole">Receptionist</p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </header>
+
+
+            <!-- DASHBOARD CONTENT -->
+            <section class="dashboard-content">
+
+                <!-- PAGE HEADING -->
+                <div class="page-heading">
+                    <div>
+                        <h1>Doctors</h1>
+                        <p>
+                            View doctor profiles, specializations and
+                            availability information.
+                        </p>
+                    </div>
+                </div>
+
+
+                <!-- DOCTOR SUMMARY -->
+
+                <div class="doctor-summary">
+
+                    <div class="doctor-summary-card">
+                        <div class="summary-icon total-icon">
+                            <i class="fas fa-user-doctor"></i>
+                        </div>
+                        <div>
+                            <p>Total Doctors</p>
+                            <h3 id="totalDoctors">0</h3>
+                        </div>
+                    </div>
+
+                    <div class="doctor-summary-card">
+                        <div class="summary-icon available-icon">
+                            <i class="fas fa-user-check"></i>
+                        </div>
+                        <div>
+                            <p>Present</p>
+                            <h3 id="presentDoctors">0</h3>
+                        </div>
+                    </div>
+
+                    <div class="doctor-summary-card">
+                        <div class="summary-icon unavailable-icon">
+                            <i class="fas fa-user-xmark"></i>
+                        </div>
+                        <div>
+                            <p>Absent</p>
+                            <h3 id="absentDoctors">0</h3>
+                        </div>
+                    </div>
+
+                    <div class="doctor-summary-card">
+                        <div class="summary-icon pending-icon">
+                            <i class="fas fa-calendar-minus"></i>
+                        </div>
+                        <div>
+                            <p>On Leave</p>
+                            <h3 id="leaveDoctors">0</h3>
+                        </div>
+                    </div>
+
+                </div>
+
+
+
+                <!-- DOCTOR MANAGEMENT -->
+
+                <div class="section-card doctor-management-card">
+
+                    <div class="section-heading">
+                        <div>
+                            <h2>Doctor Directory</h2>
+                            <p>View registered doctors and their availability.</p>
+                        </div>
+                    </div>
+
+                    <div class="doctor-toolbar">
+
+                        <div class="doctor-search">
+                            <i class="fas fa-search"></i>
+                            <input type="search" id="searchDoctor" placeholder="Search doctor name, ID or email...">
+                        </div>
+
+                        <select id="specializationFilter">
+                            <option value="all">All Specializations</option>
+                        </select>
+
+                        <select id="statusFilter">
+                            <option value="all">All Attendance</option>
+                            <option value="Present">Present</option>
+                            <option value="Absent">Absent</option>
+                            <option value="On Leave">On Leave</option>
+                            <option value="Not Set">Not Set</option>
+                        </select>
+
+                    </div>
+
+                    <p class="doctor-count" id="doctorCount">
+                        Total doctors: 0
+                    </p>
+
+                    <div class="table-container">
+
+                        <table class="dashboard-table">
+
+                            <thead>
+                                <tr>
+                                    <th>Doctor ID</th>
+                                    <th>Doctor Name</th>
+                                    <th>Specialization</th>
+                                    <th>Department</th>
+                                    <th>Email</th>
+                                    <th>Attendance</th>
+                                    <th>Account Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="doctorsTableBody">
+                                <tr>
+                                    <td colspan="8" class="empty-message">
+                                        Loading doctors...
+                                    </td>
+                                </tr>
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                    <!-- DOCTOR DETAILS -->
+                    <div class="doctor-details" id="doctorDetails">
+
+                        <div class="details-heading">
+                            <div>
+                                <h3>Doctor Profile</h3>
+                                <p>Professional and availability information</p>
+                            </div>
+
+                            <button type="button" id="closeDoctorDetails" class="close-details-btn">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+
+                        <div id="doctorDetailsContent"></div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- SEARCH AND FILTER -->
+                <!-- <div class="doctor-toolbar">
+
+                    <div class="doctor-search">
+
+                        <i class="fas fa-search"></i>
+
+                        <input type="search" id="searchDoctor" placeholder="Search doctor name, ID or email..."
+                            aria-label="Search doctors">
+
+                    </div>
+
+
+                    <select id="specializationFilter" aria-label="Filter by specialization">
+
+                        <option value="all">
+                            All Specializations
+                        </option>
+
+                    </select>
+
+
+                    <select id="statusFilter" aria-label="Filter by availability">
+
+                        <option value="all">All Status</option>
+                        <option value="Available">Available</option>
+                        <option value="Unavailable">Unavailable</option>
+                        <option value="Not Updated">Not Updated</option>
+
+                    </select>
+
+                </div>
+
+
+                <p class="doctor-count" id="doctorCount">
+                    Total doctors: 0
+                </p> -->
+
+
+                <!-- DOCTOR TABLE -->
+                <!-- <div class="table-container">
+
+                    <table class="dashboard-table">
+
+                        <thead>
+                            <tr>
+                                <th>Doctor ID</th>
+                                <th>Doctor Name</th>
+                                <th>Specialization</th>
+                                <th>Qualification</th>
+                                <th>Consultation Timing</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="doctorsTableBody">
+
+                            <tr>
+                                <td colspan="7" class="empty-message">
+                                    Loading doctors...
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div> -->
+
+
+                <!-- DOCTOR DETAILS -->
+                <div class="doctor-details" id="doctorDetails">
+
+                    <div class="details-heading">
+
+                        <div>
+                            <h3>Doctor Profile</h3>
+                            <p>Professional and contact information</p>
+                        </div>
+
+                        <button type="button" id="closeDoctorDetails" class="close-details-btn"
+                            aria-label="Close doctor details">
+
+                            <i class="fas fa-times"></i>
+
+                        </button>
+
+                    </div>
+
+                    <div id="doctorDetailsContent"></div>
+
+                </div>
+
+    </div>
+
+    </section>
+
+    </main>
+
+    </div>
+
+
+    <!-- SCRIPTS -->
+    <script src="../../js/auth.js"></script>
+    <script src="../../js/receptionist/doctors.js"></script>
+
+</body>
+
+</html>

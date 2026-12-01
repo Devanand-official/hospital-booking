@@ -1,0 +1,457 @@
+/* ==========================================
+   SEMASACARE - RECEPTION DOCTORS PAGE
+========================================== */
+
+
+/* DOCTOR SUMMARY */
+
+.doctor-summary {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 28px;
+}
+
+.doctor-summary-card {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 22px 18px;
+    background: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+    min-width: 0;
+}
+
+.summary-icon {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9px;
+    font-size: 20px;
+}
+
+.total-icon {
+    background: #e3f3ff;
+    color: #2694d6;
+}
+
+.available-icon {
+    background: #e5f7ef;
+    color: #27a46d;
+}
+
+.unavailable-icon {
+    background: #fde8e7;
+    color: #d34d49;
+}
+
+.pending-icon {
+    background: #fff2df;
+    color: #e69b30;
+}
+
+.doctor-summary-card p {
+    font-size: 12px;
+    color: #82919a;
+    margin-bottom: 8px;
+}
+
+.doctor-summary-card h3 {
+    font-size: 25px;
+    color: #173f4d;
+}
+
+
+/* DOCTOR MANAGEMENT CARD */
+
+.doctor-management-card {
+    background: #ffffff;
+    padding: 22px;
+    border-radius: 10px;
+    margin-bottom: 25px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+}
+
+.doctor-management-card .section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 22px;
+}
+
+.doctor-management-card .section-heading h2 {
+    color: #173f4d;
+    font-size: 17px;
+    margin-bottom: 5px;
+}
+
+.doctor-management-card .section-heading p {
+    color: #82919a;
+    font-size: 12px;
+}
+
+
+/* TOOLBAR */
+
+.doctor-toolbar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.doctor-search {
+    position: relative;
+    flex: 1;
+    min-width: 220px;
+}
+
+.doctor-search i {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #82919a;
+    font-size: 13px;
+}
+
+.doctor-search input {
+    width: 100%;
+    height: 42px;
+    padding: 10px 14px 10px 38px;
+    border: 1px solid #dce6e9;
+    border-radius: 7px;
+    outline: none;
+    font-size: 12px;
+    color: #52656d;
+    background: #ffffff;
+}
+
+.doctor-search input:focus,
+.doctor-toolbar select:focus {
+    border-color: #078b8c;
+    box-shadow: 0 0 0 2px rgba(7, 139, 140, 0.08);
+}
+
+.doctor-toolbar select {
+    height: 42px;
+    min-width: 170px;
+    padding: 0 12px;
+    border: 1px solid #dce6e9;
+    border-radius: 7px;
+    outline: none;
+    background: #ffffff;
+    color: #52656d;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+
+/* DOCTOR COUNT */
+
+.doctor-count {
+    color: #82919a;
+    font-size: 12px;
+    margin-bottom: 15px;
+}
+
+
+/* DOCTOR TABLE */
+
+.doctor-management-card .dashboard-table {
+    min-width: 950px;
+}
+
+.doctor-management-card .dashboard-table th {
+    white-space: nowrap;
+}
+
+.doctor-management-card .dashboard-table td {
+    vertical-align: middle;
+}
+
+.doctor-name-cell {
+    color: #294956 !important;
+    font-weight: 600;
+}
+
+.doctor-id {
+    color: #078b8c !important;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.specialization-label {
+    display: inline-block;
+    padding: 5px 10px;
+    background: #e5f5f4;
+    color: #078b8c;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+
+/* DOCTOR STATUS */
+
+.doctor-status {
+    display: inline-block;
+    padding: 5px 11px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.doctor-status.available {
+    background: #e2f6eb;
+    color: #218c55;
+}
+
+.doctor-status.unavailable {
+    background: #fde8e7;
+    color: #d34d49;
+}
+
+.doctor-status.not-updated {
+    background: #fff3dc;
+    color: #c78a21;
+}
+
+
+/* VIEW BUTTON */
+
+.view-doctor-btn {
+    padding: 7px 13px;
+    border: 1px solid #078b8c;
+    border-radius: 6px;
+    background: #ffffff;
+    color: #078b8c;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+    white-space: nowrap;
+}
+
+.view-doctor-btn:hover {
+    background: #078b8c;
+    color: #ffffff;
+}
+
+
+/* DOCTOR DETAILS */
+
+.doctor-details {
+    display: none;
+    margin-top: 25px;
+    padding: 22px;
+    border: 1px solid #e5eeee;
+    border-radius: 10px;
+    background: #ffffff;
+}
+
+.details-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding-bottom: 17px;
+    margin-bottom: 18px;
+    border-bottom: 1px solid #edf1f2;
+}
+
+.details-heading h3 {
+    color: #173f4d;
+    font-size: 17px;
+    margin-bottom: 5px;
+}
+
+.details-heading p {
+    color: #82919a;
+    font-size: 12px;
+}
+
+.close-details-btn {
+    width: 32px;
+    height: 32px;
+    border: none;
+    border-radius: 6px;
+    background: #f3f7f8;
+    color: #52656d;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.close-details-btn:hover {
+    background: #fde8e7;
+    color: #d34d49;
+}
+
+.doctor-profile-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.doctor-profile-item {
+    padding: 13px 15px;
+    background: #f7fafb;
+    border-radius: 7px;
+    min-width: 0;
+}
+
+.doctor-profile-item label {
+    display: block;
+    margin-bottom: 6px;
+    color: #82919a;
+    font-size: 11px;
+}
+
+.doctor-profile-item p {
+    color: #294956;
+    font-size: 13px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 1100px) {
+
+    .doctor-summary {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 850px) {
+
+    .doctor-management-card {
+        padding: 18px;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .doctor-summary {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .doctor-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .doctor-search {
+        min-width: 100%;
+    }
+
+    .doctor-toolbar select {
+        width: 100%;
+    }
+
+    .doctor-management-card {
+        padding: 15px;
+    }
+
+    .doctor-profile-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .doctor-details {
+        padding: 15px;
+    }
+
+}
+
+@media (max-width: 380px) {
+
+    .doctor-summary-card {
+        padding: 17px 13px;
+    }
+
+}
+
+/* ==========================================
+   RECEPTION DOCTORS - ADMIN DATA INTEGRATION
+========================================== */
+
+.doctor-id {
+    color: #078b8c;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.doctor-name-cell {
+    color: #294956;
+    font-weight: 600;
+}
+
+.specialization-label {
+    display: inline-block;
+    padding: 5px 10px;
+    background: #e5f5f4;
+    color: #078b8c;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.doctor-status.present {
+    background: #e5f7ef;
+    color: #218c55;
+}
+
+.doctor-status.absent {
+    background: #fdebea;
+    color: #d34d49;
+}
+
+.doctor-status.leave {
+    background: #fff2df;
+    color: #bd7b1c;
+}
+
+.doctor-status.not-updated {
+    background: #f0f2f4;
+    color: #71838c;
+}
+
+.doctor-account-status {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.doctor-account-status.active {
+    background: #e5f7ef;
+    color: #218c55;
+}
+
+.doctor-account-status.inactive {
+    background: #fdebea;
+    color: #d34d49;
+}
+
+.doctor-profile-item {
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 600px) {
+    .doctor-management-card .dashboard-table {
+        min-width: 950px;
+    }
+}
