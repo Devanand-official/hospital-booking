@@ -159,9 +159,51 @@
 
                         <div class="patient-search">
                             <i class="fas fa-search"></i>
-
                             <input type="text" id="searchPatient" placeholder="Search by name, ID, email or phone...">
                         </div>
+
+                        <div class="patient-filter-group">
+                            <label for="dateRangeFilter">Date Range</label>
+                            <select id="dateRangeFilter">
+                                <option value="allTime" selected>All Time</option>
+                                <option value="today">Today</option>
+                                <option value="yesterday">Yesterday</option>
+                                <option value="last7days">Last 7 Days</option>
+                                <option value="last30days">Last 30 Days</option>
+                                <option value="thisMonth">This Month</option>
+                                <option value="lastMonth">Last Month</option>
+                                <option value="custom">Custom Range</option>
+                            </select>
+                        </div>
+
+                        <div class="patient-custom-date" id="customDateFilters" hidden>
+                            <div class="patient-filter-group">
+                                <label for="startDateFilter">From</label>
+                                <input type="date" id="startDateFilter">
+                            </div>
+
+                            <div class="patient-filter-group">
+                                <label for="endDateFilter">To</label>
+                                <input type="date" id="endDateFilter">
+                            </div>
+                        </div>
+
+                        <div class="patient-filter-group">
+                            <label for="sortPatients">Sort By</label>
+                            <select id="sortPatients">
+                                <option value="newest" selected>Newest First</option>
+                                <option value="oldest">Oldest First</option>
+                                <option value="nameAsc">Name (A-Z)</option>
+                                <option value="nameDesc">Name (Z-A)</option>
+                                <option value="mostAppointments">Most Appointments</option>
+                                <option value="leastAppointments">Least Appointments</option>
+                            </select>
+                        </div>
+
+                        <button type="button" id="resetPatientFilters" class="patient-reset-btn">
+                            <i class="fas fa-undo"></i>
+                            Reset
+                        </button>
 
                     </div>
 
@@ -176,19 +218,18 @@
                                     <th>Phone</th>
                                     <th>Email</th>
                                     <th>Gender</th>
+                                    <th>Latest Appointment</th>
                                     <th>Appointments</th>
                                     <th>Action</th>
                                 </tr>
                             </thead>
 
                             <tbody id="patientsTableBody">
-
                                 <tr>
-                                    <td colspan="7" class="empty-message">
+                                    <td colspan="8" class="empty-message">
                                         Loading patients...
                                     </td>
                                 </tr>
-
                             </tbody>
 
                         </table>

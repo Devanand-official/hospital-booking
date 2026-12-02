@@ -468,3 +468,335 @@
         padding: 18px;
     }
 }
+
+/* ==========================================
+   PATIENT DIRECTORY FILTER TOOLBAR
+========================================== */
+
+.patient-toolbar {
+    display: flex;
+    align-items: end;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin: 20px 0;
+}
+
+.patient-search {
+    flex: 1;
+    min-width: 230px;
+    max-width: none;
+}
+
+.patient-filter-group {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 145px;
+}
+
+.patient-filter-group label {
+    color: #526777;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.patient-filter-group input,
+.patient-filter-group select {
+    width: 100%;
+    height: 41px;
+    box-sizing: border-box;
+    padding: 10px 12px;
+    border: 1px solid #dce6eb;
+    border-radius: 8px;
+    background: #fff;
+    color: #173f4d;
+    font-size: 13px;
+    outline: none;
+}
+
+.patient-filter-group input:focus,
+.patient-filter-group select:focus {
+    border-color: #078b8c;
+    box-shadow: 0 0 0 3px rgba(7, 139, 140, 0.1);
+}
+
+/* CUSTOM DATE RANGE */
+
+.patient-custom-date {
+    display: flex;
+    align-items: end;
+    gap: 10px;
+}
+
+.patient-custom-date[hidden] {
+    display: none !important;
+}
+
+/* RESET */
+
+.patient-reset-btn {
+    height: 41px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 0 16px;
+    border: 1px solid #dce6eb;
+    border-radius: 8px;
+    background: #f5f9fa;
+    color: #173f4d;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: 0.2s ease;
+}
+
+.patient-reset-btn:hover {
+    background: #e0f2f1;
+    border-color: #078b8c;
+    color: #087f78;
+}
+
+/* LATEST APPOINTMENT */
+
+.dashboard-table th:nth-child(6),
+.dashboard-table td:nth-child(6) {
+    white-space: nowrap;
+}
+
+/* VIEW BUTTON */
+
+.patient-view-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    white-space: nowrap;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1100px) {
+    .patient-toolbar {
+        align-items: stretch;
+    }
+
+    .patient-search {
+        flex-basis: 100%;
+    }
+
+    .patient-filter-group {
+        flex: 1;
+    }
+}
+
+@media (max-width: 650px) {
+    .patient-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .patient-search,
+    .patient-filter-group,
+    .patient-custom-date,
+    .patient-reset-btn {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .patient-custom-date {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .patient-reset-btn {
+        justify-content: center;
+    }
+
+    .dashboard-table {
+        min-width: 950px;
+    }
+}
+
+/* ==========================================
+   PATIENT DIRECTORY - TABLE FIX
+========================================== */
+
+/* Remove horizontal scrolling on desktop */
+.table-responsive {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+    box-sizing: border-box;
+}
+
+/* Fit all 8 columns */
+.table-responsive .dashboard-table {
+    width: 100%;
+    min-width: 0 !important;
+    max-width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+}
+
+/* Reset previous column widths */
+.table-responsive .dashboard-table th,
+.table-responsive .dashboard-table td {
+    box-sizing: border-box;
+    padding: 15px 10px;
+    font-size: 13px;
+    vertical-align: middle;
+    overflow-wrap: anywhere;
+}
+
+/* Column widths */
+.table-responsive .dashboard-table th:nth-child(1),
+.table-responsive .dashboard-table td:nth-child(1) {
+    width: 12%;
+}
+
+.table-responsive .dashboard-table th:nth-child(2),
+.table-responsive .dashboard-table td:nth-child(2) {
+    width: 14%;
+}
+
+.table-responsive .dashboard-table th:nth-child(3),
+.table-responsive .dashboard-table td:nth-child(3) {
+    width: 13%;
+}
+
+.table-responsive .dashboard-table th:nth-child(4),
+.table-responsive .dashboard-table td:nth-child(4) {
+    width: 18%;
+}
+
+.table-responsive .dashboard-table th:nth-child(5),
+.table-responsive .dashboard-table td:nth-child(5) {
+    width: 9%;
+}
+
+.table-responsive .dashboard-table th:nth-child(6),
+.table-responsive .dashboard-table td:nth-child(6) {
+    width: 16%;
+    white-space: nowrap;
+}
+
+.table-responsive .dashboard-table th:nth-child(7),
+.table-responsive .dashboard-table td:nth-child(7) {
+    width: 9%;
+    text-align: center;
+}
+
+.table-responsive .dashboard-table th:nth-child(8),
+.table-responsive .dashboard-table td:nth-child(8) {
+    width: 9%;
+    text-align: center;
+}
+
+/* ==========================================
+   ACTION COLUMN BACKGROUND
+========================================== */
+
+.table-responsive .dashboard-table th:nth-child(8),
+.table-responsive .dashboard-table td:nth-child(8) {
+    background: #f2f7f9;
+}
+
+.table-responsive .dashboard-table th:nth-child(8) {
+    color: #087f78;
+    font-weight: 600;
+}
+
+.table-responsive .dashboard-table tbody tr:hover td:nth-child(8) {
+    background: #f2f7f9;
+}
+
+/* ==========================================
+   VIEW BUTTON
+========================================== */
+
+.patient-view-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-width: 70px;
+    padding: 8px 11px;
+    border: 1px solid #c5e9e3;
+    border-radius: 7px;
+    background: #d9f1ed;
+    color: #087f78;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.patient-view-btn:hover {
+    background: #078b8c;
+    border-color: #078b8c;
+    color: #ffffff;
+}
+
+/* ==========================================
+   TABLET
+========================================== */
+
+@media (max-width: 1000px) {
+    .table-responsive {
+        overflow-x: auto;
+    }
+
+    .table-responsive .dashboard-table {
+        min-width: 850px !important;
+    }
+}
+
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media (max-width: 650px) {
+    .table-responsive .dashboard-table {
+        min-width: 850px !important;
+    }
+}
+
+/* ==========================================
+   ACTION COLUMN - DEFAULT TABLE BACKGROUND
+========================================== */
+
+.table-responsive .dashboard-table th:nth-child(8),
+.table-responsive .dashboard-table td:nth-child(8) {
+    background: transparent;
+}
+
+.table-responsive .dashboard-table th:nth-child(8) {
+    color: #173f4d;
+}
+
+.table-responsive .dashboard-table tbody tr:hover td:nth-child(8) {
+    background: #f2f7f9;
+}
+
+/* ==========================================
+   ACTION COLUMN - MATCH OTHER TABLE COLUMNS
+========================================== */
+
+/* Header background */
+.table-responsive .dashboard-table th:nth-child(8) {
+    background: #f2f7f9;
+    color: #173f4d;
+}
+
+/* Body cells */
+.table-responsive .dashboard-table td:nth-child(8) {
+    background: #ffffff;
+}
+
+/* Row hover */
+.table-responsive .dashboard-table tbody tr:hover td:nth-child(8) {
+    background: #f8fbfc;
+}

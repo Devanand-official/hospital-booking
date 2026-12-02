@@ -10,8 +10,8 @@
   <link rel="stylesheet" href="../../css/style.css" />
   <link rel="stylesheet" href="../../css/admin.css" />
   <link rel="stylesheet" href="../../css/dashboard.css" />
-  <link rel="stylesheet" href="../../css/doctor-appointments.css" />
   <link rel="stylesheet" href="../../css/doctor-dashboard.css" />
+  <link rel="stylesheet" href="../../css/doctor-appointments.css" />
 
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
 </head>
@@ -177,21 +177,47 @@
             </div>
 
             <div class="filter-group">
-              <label for="dateFilter">Date</label>
+              <!-- <label for="dateFilter">Date</label> -->
 
-              <input type="date" id="dateFilter" />
+              <div class="filter-group">
+                <label for="dateRangeFilter">Date Range</label>
+                <select id="dateRangeFilter">
+                  <option value="today">Today</option>
+                  <option value="yesterday">Yesterday</option>
+                  <option value="last7days">Last 7 Days</option>
+                  <option value="last30days">Last 30 Days</option>
+                  <option value="thisMonth">This Month</option>
+                  <option value="lastMonth">Last Month</option>
+                  <option value="custom">Custom Range</option>
+                </select>
+              </div>
+
+              <div class="filter-group custom-date-filter" id="customDateFilters" hidden>
+                <label for="startDateFilter">From</label>
+                <input type="date" id="startDateFilter">
+
+                <label for="endDateFilter">To</label>
+                <input type="date" id="endDateFilter">
+              </div>
             </div>
 
             <div class="filter-group">
               <label for="statusFilter">Status</label>
 
+
               <select id="statusFilter">
                 <option value="all">All Statuses</option>
                 <option value="Pending">Pending</option>
-                <!-- <option value="Confirmed">Confirmed</option> -->
+                <option value="Checked In">Checked In</option>
+                <option value="In Consultation">In Consultation</option>
+                <option value="Awaiting Results">Awaiting Results</option>
+                <option value="Result Review">Result Review</option>
+                <option value="Awaiting Pharmacy">Awaiting Pharmacy</option>
                 <option value="Completed">Completed</option>
                 <option value="Cancelled">Cancelled</option>
+                <option value="No Show">No Show</option>
               </select>
+
             </div>
 
             <button type="button" id="resetFilters" class="reset-filter-btn">

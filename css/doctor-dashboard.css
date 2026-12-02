@@ -357,3 +357,28 @@
     grid-template-columns: 1fr;
   }
 }
+
+.doctor-view-patient-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 8px 13px;
+  background: #078b8c;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.2s ease;
+}
+
+.doctor-view-patient-btn:hover {
+  background: #066f70;
+}
+
+.doctor-view-patient-btn i {
+  font-size: 12px;
+}

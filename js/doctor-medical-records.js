@@ -492,11 +492,12 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
 
-    function openForm() {
+
+    function openForm(selectedPatientKey = "") {
 
         resetForm();
 
-        populatePatientSelect();
+        populatePatientSelect(selectedPatientKey);
 
         formSection.style.display = "block";
 
@@ -505,6 +506,7 @@ document.addEventListener("DOMContentLoaded", () => {
             block: "start"
         });
     }
+
 
 
     function closeForm() {
@@ -1727,6 +1729,75 @@ document.addEventListener("DOMContentLoaded", () => {
     // 18. INITIALIZE
     // =====================================
 
+
+    // =====================================
+    // 18. INITIALIZE
+    // =====================================
+
     refreshPage();
+
+    // Check whether a patient was selected
+    // from the Doctor Dashboard
+
+    const selectedPatientData = sessionStorage.getItem(
+        "semasacareSelectedConsultationPatient"
+    );
+
+    if (selectedPatientData) {
+
+        try {
+
+            const selected = JSON.parse(selectedPatientData);
+
+            const selectedPatient = assignedPatients.find(patient => {
+
+                return (
+                    (
+                        selected.patientId &&
+                        String(patient.id) === String(selected.patientId)
+                    ) ||
+                    (
+                        selected.patientKey &&
+                        String(patient._key) === String(selected.patientKey)
+                    ) ||
+                    (
+                        selected.patientEmail &&
+                        String(patient.email || "").toLowerCase() ===
+                        String(selected.patientEmail).toLowerCase()
+                    ) ||
+                    (
+                        selected.patientPhone &&
+                        String(patient.phone || "") ===
+                        String(selected.patientPhone)
+                    )
+                );
+            });
+
+            if (selectedPatient) {
+
+                openForm(selectedPatient._key);
+
+            } else {
+
+                alert(
+                    "Selected patient could not be found in your assigned patients."
+                );
+            }
+
+        } catch (error) {
+
+            console.error(
+                "Unable to load selected patient:",
+                error
+            );
+
+        } finally {
+
+            sessionStorage.removeItem(
+                "semasacareSelectedConsultationPatient"
+            );
+        }
+    }
+
 
 });

@@ -2,20 +2,21 @@
    SemasaCare - Doctor Appointments
 ===================================== */
 
-/* PAGE FILTERS */
+/* APPOINTMENT FILTERS */
 
 .appointment-filters {
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(220px, 1fr) 150px 150px auto;
   align-items: end;
-  flex-wrap: wrap;
-  gap: 15px;
+  gap: 14px;
   margin: 22px 0;
 }
 
+/* SEARCH */
+
 .filter-search {
   position: relative;
-  flex: 1;
-  min-width: 220px;
+  min-width: 0;
 }
 
 .filter-search i {
@@ -28,7 +29,9 @@
 
 .filter-search input {
   width: 100%;
-  padding: 12px 14px 12px 40px;
+  height: 41px;
+  box-sizing: border-box;
+  padding: 11px 14px 11px 40px;
   border: 1px solid #dce6eb;
   border-radius: 8px;
   outline: none;
@@ -37,11 +40,13 @@
   font-size: 13px;
 }
 
+/* FILTER GROUPS */
+
 .filter-group {
   display: flex;
   flex-direction: column;
   gap: 7px;
-  min-width: 150px;
+  min-width: 0;
 }
 
 .filter-group label {
@@ -52,7 +57,10 @@
 
 .filter-group input,
 .filter-group select {
-  padding: 11px 12px;
+  width: 100%;
+  height: 41px;
+  box-sizing: border-box;
+  padding: 10px 12px;
   border: 1px solid #dce6eb;
   border-radius: 8px;
   background: #fff;
@@ -68,14 +76,29 @@
   box-shadow: 0 0 0 3px rgba(7, 139, 140, 0.1);
 }
 
+/* CUSTOM DATE RANGE */
+
+.custom-date-filter {
+  grid-column: 2 / 4;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  min-width: 0;
+}
+
+.custom-date-filter[hidden] {
+  display: none !important;
+}
+
 /* RESET BUTTON */
 
 .reset-filter-btn {
+  height: 41px;
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  padding: 11px 16px;
+  padding: 0 16px;
   border: 1px solid #dce6eb;
   border-radius: 8px;
   background: #f5f9fa;
@@ -83,6 +106,7 @@
   cursor: pointer;
   font-size: 13px;
   font-weight: 600;
+  white-space: nowrap;
   transition: 0.2s ease;
 }
 
@@ -141,6 +165,36 @@
   color: #dc2626;
 }
 
+.doctor-appointment-status.checked-in {
+  background: #e1f3ff;
+  color: #0875ad;
+}
+
+.doctor-appointment-status.in-consultation {
+  background: #eee8ff;
+  color: #7040bd;
+}
+
+.doctor-appointment-status.awaiting-results {
+  background: #fff0dc;
+  color: #b66b12;
+}
+
+.doctor-appointment-status.result-review {
+  background: #e8e9ff;
+  color: #5554b8;
+}
+
+.doctor-appointment-status.awaiting-pharmacy {
+  background: #e0f5f2;
+  color: #087f78;
+}
+
+.doctor-appointment-status.no-show {
+  background: #ffe8e8;
+  color: #c03939;
+}
+
 /* ACTION BUTTON */
 
 .appointment-action-btn {
@@ -160,6 +214,14 @@
   color: #fff;
 }
 
+/* WORKFLOW LABEL */
+
+.appointment-workflow-label {
+  color: #64748b;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
 /* APPOINTMENT COUNT */
 
 .appointment-count {
@@ -172,33 +234,56 @@
   color: #173f4d;
 }
 
-/* RESPONSIVE */
+/* TABLE RESPONSIVENESS */
 
-@media (max-width: 900px) {
+.table-container {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.dashboard-table {
+  width: 100%;
+}
+
+/* TABLET */
+
+@media (max-width: 1100px) {
   .appointment-filters {
-    align-items: stretch;
+    grid-template-columns: minmax(200px, 1fr) 1fr 1fr;
   }
 
   .filter-search {
-    flex-basis: 100%;
+    grid-column: 1 / -1;
   }
 
-  .filter-group {
-    flex: 1;
-  }
-}
-
-@media (max-width: 550px) {
-  .appointment-filters {
-    flex-direction: column;
-  }
-
-  .filter-search,
-  .filter-group {
-    width: 100%;
+  .custom-date-filter {
+    grid-column: 2 / 4;
   }
 
   .reset-filter-btn {
+    grid-column: 3;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 650px) {
+  .appointment-filters {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .filter-search {
+    grid-column: 1 / -1;
+  }
+
+  .custom-date-filter {
+    grid-column: 1 / -1;
+    grid-template-columns: 1fr;
+  }
+
+  .reset-filter-btn {
+    grid-column: 1 / -1;
     width: 100%;
   }
 
@@ -226,26 +311,36 @@
   outline: none;
 }
 
-.appointment-status-select:focus {
-  border-color: #078b8c;
-  box-shadow: 0 0 0 3px rgba(7, 139, 140, 0.1);
-}
-
+.appointment-status-select:focus,
 .appointment-status-select:hover {
   border-color: #078b8c;
 }
 
-.doctor-appointment-status.checked-in {
-  background: #e1f3ff;
-  color: #0875ad;
+/* VIEW PATIENT BUTTON */
+
+.appointment-action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 8px 13px;
+  border: 1px solid #078b8c;
+  border-radius: 7px;
+  background: #e0f2f1;
+  color: #087f78;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: all 0.2s ease;
 }
 
-.doctor-appointment-status.in-consultation {
-  background: #eee8ff;
-  color: #7040bd;
+.appointment-action-btn:hover {
+  background: #078b8c;
+  color: #ffffff;
+  box-shadow: 0 3px 8px rgba(7, 139, 140, 0.15);
 }
 
-.doctor-appointment-status.no-show {
-  background: #ffe8e8;
-  color: #c03939;
+.appointment-action-btn i {
+  font-size: 12px;
 }
