@@ -372,7 +372,14 @@ document.addEventListener("DOMContentLoaded", () => {
 
       statusSelect.dataset.appointmentId = appointment.id;
 
-      const statuses = [appointment.status || "Pending"];
+      const statuses = [
+        "Pending",
+        "Checked In",
+        "In Consultation",
+        "Completed",
+        "Cancelled",
+        "No Show",
+      ];
 
       statuses.forEach((status) => {
         const option = document.createElement("option");
