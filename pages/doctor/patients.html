@@ -1,267 +1,254 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <title>My Patients | SemasaCare</title>
 
-    <link rel="stylesheet" href="../../css/style.css">
-    <link rel="stylesheet" href="../../css/dashboard.css">
-    <link rel="stylesheet" href="../../css/doctor-patients.css">
+    <link rel="stylesheet" href="../../css/style.css" />
+    <link rel="stylesheet" href="../../css/dashboard.css" />
+    <link rel="stylesheet" href="../../css/doctor-patients.css" />
 
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
 
     <script src="../../js/auth.js" defer></script>
     <script src="../../js/doctor-patients.js" defer></script>
-</head>
+  </head>
 
-<body>
-
+  <body>
     <div class="dashboard-container">
+      <!-- SIDEBAR -->
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-brand">
+          <i class="fas fa-heartbeat"></i>
+          <span>SemasaCare</span>
+        </div>
 
-        <!-- SIDEBAR -->
-        <aside class="sidebar" id="sidebar">
+        <div class="sidebar-profile">
+          <div class="profile-icon">
+            <i class="fas fa-user-doctor"></i>
+          </div>
 
-            <div class="sidebar-brand">
-                <i class="fas fa-heartbeat"></i>
-                <span>SemasaCare</span>
-            </div>
+          <div>
+            <h3 id="doctorName">Doctor</h3>
+            <p>Doctor</p>
+          </div>
+        </div>
 
-            <div class="sidebar-profile">
-                <div class="profile-icon">
-                    <i class="fas fa-user-doctor"></i>
-                </div>
+        <nav class="sidebar-menu">
+          <p class="menu-heading">MAIN MENU</p>
 
-                <div>
-                    <h3 id="doctorName">Doctor</h3>
-                    <p>Doctor</p>
-                </div>
-            </div>
+          <a href="../dashboards/doctor-dashboard.html" class="menu-item">
+            <i class="fas fa-chart-pie"></i>
+            <span>Dashboard</span>
+          </a>
 
-            <nav class="sidebar-menu">
+          <a href="appointments.html" class="menu-item">
+            <i class="fas fa-calendar-check"></i>
+            <span>My Appointments</span>
+          </a>
 
-                <p class="menu-heading">MAIN MENU</p>
+          <a href="patients.html" class="menu-item active">
+            <i class="fas fa-user-injured"></i>
+            <span>My Patients</span>
+          </a>
 
-                <a href="../dashboards/doctor-dashboard.html" class="menu-item">
-                    <i class="fas fa-chart-pie"></i>
-                    <span>Dashboard</span>
-                </a>
+          <p class="menu-heading">PATIENT CARE</p>
 
-                <a href="appointments.html" class="menu-item">
-                    <i class="fas fa-calendar-check"></i>
-                    <span>My Appointments</span>
-                </a>
+          <a href="medical-records.html" class="menu-item">
+            <i class="fas fa-stethoscope"></i>
+            <span>Consultation</span>
+          </a>
 
-                <a href="patients.html" class="menu-item active">
-                    <i class="fas fa-user-injured"></i>
-                    <span>My Patients</span>
-                </a>
+          <a href="prescriptions.html" class="menu-item">
+            <i class="fas fa-prescription"></i>
+            <span>Prescriptions</span>
+          </a>
+          <p class="menu-heading">MY ACCOUNT</p>
 
-                <p class="menu-heading">PATIENT CARE</p>
+          <a href="../doctor/my-profile-leave.html" class="menu-item">
+            <i class="fas fa-user-cog"></i>
+            <span>My Profile &amp; Leave</span>
+          </a>
+        </nav>
 
-                <a href="medical-records.html" class="menu-item">
-                    <i class="fas fa-file-medical"></i>
-                    <span>Medical Records</span>
-                </a>
+        <button class="logout-btn" id="logoutBtn" type="button">
+          <i class="fas fa-sign-out-alt"></i>
+          <span>Logout</span>
+        </button>
+      </aside>
 
-                <a href="prescriptions.html" class="menu-item">
-                    <i class="fas fa-prescription"></i>
-                    <span>Prescriptions</span>
-                </a>
-
-            </nav>
-
-            <button class="logout-btn" id="logoutBtn" type="button">
-                <i class="fas fa-sign-out-alt"></i>
-                <span>Logout</span>
+      <!-- MAIN CONTENT -->
+      <main class="main-content">
+        <header class="top-header">
+          <div class="header-left">
+            <button id="menuToggle" class="menu-toggle">
+              <i class="fas fa-bars"></i>
             </button>
 
-        </aside>
+            <div>
+              <h2>My Patients</h2>
+              <p>Manage your assigned patients</p>
+            </div>
+          </div>
 
-        <!-- MAIN CONTENT -->
-        <main class="main-content">
+          <div class="header-profile">
+            <div class="profile-avatar">
+              <i class="fas fa-user-doctor"></i>
+            </div>
 
-            <header class="top-header">
+            <div class="profile-info">
+              <strong id="headerName">Doctor</strong>
+              <span>Doctor</span>
+            </div>
+          </div>
+        </header>
 
-                <div class="header-left">
-                    <button id="menuToggle" class="menu-toggle">
-                        <i class="fas fa-bars"></i>
-                    </button>
+        <section class="dashboard-content">
+          <div class="page-heading">
+            <div>
+              <h1>My Patients</h1>
+              <p>View patients assigned to your appointments.</p>
+            </div>
+          </div>
 
-                    <div>
-                        <h2>My Patients</h2>
-                        <p>Manage your assigned patients</p>
-                    </div>
+          <!-- STATISTICS -->
+          <div class="patient-stats">
+            <div class="patient-stat-card">
+              <div class="patient-stat-icon">
+                <i class="fas fa-users"></i>
+              </div>
+              <div>
+                <p>Total Patients</p>
+                <h2 id="totalPatients">0</h2>
+              </div>
+            </div>
+
+            <div class="patient-stat-card">
+              <div class="patient-stat-icon">
+                <i class="fas fa-calendar-check"></i>
+              </div>
+              <div>
+                <p>Total Appointments</p>
+                <h2 id="totalAppointments">0</h2>
+              </div>
+            </div>
+          </div>
+
+          <!-- PATIENT LIST -->
+          <div class="section-card">
+            <div class="section-heading">
+              <div>
+                <h3>Patient Directory</h3>
+                <p id="recordsCount">Loading patients...</p>
+              </div>
+            </div>
+
+            <div class="patient-toolbar">
+              <div class="patient-search">
+                <i class="fas fa-search"></i>
+                <input
+                  type="text"
+                  id="searchPatient"
+                  placeholder="Search by name, ID, email or phone..."
+                />
+              </div>
+
+              <div class="patient-filter-group">
+                <label for="dateRangeFilter">Date Range</label>
+                <select id="dateRangeFilter">
+                  <option value="allTime" selected>All Time</option>
+                  <option value="today">Today</option>
+                  <option value="yesterday">Yesterday</option>
+                  <option value="last7days">Last 7 Days</option>
+                  <option value="last30days">Last 30 Days</option>
+                  <option value="thisMonth">This Month</option>
+                  <option value="lastMonth">Last Month</option>
+                  <option value="custom">Custom Range</option>
+                </select>
+              </div>
+
+              <div class="patient-custom-date" id="customDateFilters" hidden>
+                <div class="patient-filter-group">
+                  <label for="startDateFilter">From</label>
+                  <input type="date" id="startDateFilter" />
                 </div>
 
-
-                <div class="header-profile">
-                    <div class="profile-avatar">
-                        <i class="fas fa-user-doctor"></i>
-                    </div>
-
-                    <div class="profile-info">
-                        <strong id="headerName">Doctor</strong>
-                        <span>Doctor</span>
-                    </div>
+                <div class="patient-filter-group">
+                  <label for="endDateFilter">To</label>
+                  <input type="date" id="endDateFilter" />
                 </div>
+              </div>
 
+              <div class="patient-filter-group">
+                <label for="sortPatients">Sort By</label>
+                <select id="sortPatients">
+                  <option value="newest" selected>Newest First</option>
+                  <option value="oldest">Oldest First</option>
+                  <option value="nameAsc">Name (A-Z)</option>
+                  <option value="nameDesc">Name (Z-A)</option>
+                  <option value="mostAppointments">Most Appointments</option>
+                  <option value="leastAppointments">Least Appointments</option>
+                </select>
+              </div>
 
-            </header>
+              <button
+                type="button"
+                id="resetPatientFilters"
+                class="patient-reset-btn"
+              >
+                <i class="fas fa-undo"></i>
+                Reset
+              </button>
+            </div>
 
-            <section class="dashboard-content">
+            <div class="table-responsive">
+              <table class="dashboard-table">
+                <thead>
+                  <tr>
+                    <th>Patient ID</th>
+                    <th>Patient Name</th>
+                    <th>Phone</th>
+                    <th>Email</th>
+                    <th>Gender</th>
+                    <th>Latest Appointment</th>
+                    <th>Appointments</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
 
-                <div class="page-heading">
-                    <div>
-                        <h1>My Patients</h1>
-                        <p>View patients assigned to your appointments.</p>
-                    </div>
-                </div>
+                <tbody id="patientsTableBody">
+                  <tr>
+                    <td colspan="8" class="empty-message">
+                      Loading patients...
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
 
-                <!-- STATISTICS -->
-                <div class="patient-stats">
+          <!-- PATIENT DETAILS -->
+          <div class="section-card patient-details-card" id="patientDetails">
+            <div class="section-heading">
+              <div>
+                <h3>Patient Details</h3>
+                <p>Patient information and appointment history</p>
+              </div>
 
-                    <div class="patient-stat-card">
-                        <div class="patient-stat-icon">
-                            <i class="fas fa-users"></i>
-                        </div>
-                        <div>
-                            <p>Total Patients</p>
-                            <h2 id="totalPatients">0</h2>
-                        </div>
-                    </div>
+              <button id="closeDetails" class="close-details-btn" type="button">
+                <i class="fas fa-times"></i>
+              </button>
+            </div>
 
-                    <div class="patient-stat-card">
-                        <div class="patient-stat-icon">
-                            <i class="fas fa-calendar-check"></i>
-                        </div>
-                        <div>
-                            <p>Total Appointments</p>
-                            <h2 id="totalAppointments">0</h2>
-                        </div>
-                    </div>
-
-                </div>
-
-                <!-- PATIENT LIST -->
-                <div class="section-card">
-
-                    <div class="section-heading">
-                        <div>
-                            <h3>Patient Directory</h3>
-                            <p id="recordsCount">Loading patients...</p>
-                        </div>
-                    </div>
-
-                    <div class="patient-toolbar">
-
-                        <div class="patient-search">
-                            <i class="fas fa-search"></i>
-                            <input type="text" id="searchPatient" placeholder="Search by name, ID, email or phone...">
-                        </div>
-
-                        <div class="patient-filter-group">
-                            <label for="dateRangeFilter">Date Range</label>
-                            <select id="dateRangeFilter">
-                                <option value="allTime" selected>All Time</option>
-                                <option value="today">Today</option>
-                                <option value="yesterday">Yesterday</option>
-                                <option value="last7days">Last 7 Days</option>
-                                <option value="last30days">Last 30 Days</option>
-                                <option value="thisMonth">This Month</option>
-                                <option value="lastMonth">Last Month</option>
-                                <option value="custom">Custom Range</option>
-                            </select>
-                        </div>
-
-                        <div class="patient-custom-date" id="customDateFilters" hidden>
-                            <div class="patient-filter-group">
-                                <label for="startDateFilter">From</label>
-                                <input type="date" id="startDateFilter">
-                            </div>
-
-                            <div class="patient-filter-group">
-                                <label for="endDateFilter">To</label>
-                                <input type="date" id="endDateFilter">
-                            </div>
-                        </div>
-
-                        <div class="patient-filter-group">
-                            <label for="sortPatients">Sort By</label>
-                            <select id="sortPatients">
-                                <option value="newest" selected>Newest First</option>
-                                <option value="oldest">Oldest First</option>
-                                <option value="nameAsc">Name (A-Z)</option>
-                                <option value="nameDesc">Name (Z-A)</option>
-                                <option value="mostAppointments">Most Appointments</option>
-                                <option value="leastAppointments">Least Appointments</option>
-                            </select>
-                        </div>
-
-                        <button type="button" id="resetPatientFilters" class="patient-reset-btn">
-                            <i class="fas fa-undo"></i>
-                            Reset
-                        </button>
-
-                    </div>
-
-                    <div class="table-responsive">
-
-                        <table class="dashboard-table">
-
-                            <thead>
-                                <tr>
-                                    <th>Patient ID</th>
-                                    <th>Patient Name</th>
-                                    <th>Phone</th>
-                                    <th>Email</th>
-                                    <th>Gender</th>
-                                    <th>Latest Appointment</th>
-                                    <th>Appointments</th>
-                                    <th>Action</th>
-                                </tr>
-                            </thead>
-
-                            <tbody id="patientsTableBody">
-                                <tr>
-                                    <td colspan="8" class="empty-message">
-                                        Loading patients...
-                                    </td>
-                                </tr>
-                            </tbody>
-
-                        </table>
-
-                    </div>
-
-                </div>
-
-                <!-- PATIENT DETAILS -->
-                <div class="section-card patient-details-card" id="patientDetails">
-
-                    <div class="section-heading">
-                        <div>
-                            <h3>Patient Details</h3>
-                            <p>Patient information and appointment history</p>
-                        </div>
-
-                        <button id="closeDetails" class="close-details-btn" type="button">
-                            <i class="fas fa-times"></i>
-                        </button>
-                    </div>
-
-                    <div id="patientDetailsContent"></div>
-
-                </div>
-
-            </section>
-
-        </main>
-
+            <div id="patientDetailsContent"></div>
+          </div>
+        </section>
+      </main>
     </div>
-
-</body>
-
+  </body>
 </html>

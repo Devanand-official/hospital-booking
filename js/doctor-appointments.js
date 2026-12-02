@@ -1,5 +1,5 @@
 /* ==========================================
-   SemasaCare - Doctor Appointment Management
+   SEMASACARE - DOCTOR APPOINTMENTS
 ========================================== */
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -40,9 +40,13 @@ document.addEventListener("DOMContentLoaded", () => {
   const tableBody = document.getElementById("appointmentsTableBody");
 
   const searchPatient = document.getElementById("searchPatient");
-  const dateFilter = document.getElementById("dateFilter");
+  const dateRangeFilter = document.getElementById("dateRangeFilter");
   const statusFilter = document.getElementById("statusFilter");
   const resetFilters = document.getElementById("resetFilters");
+
+  const customDateFilters = document.getElementById("customDateFilters");
+  const startDateFilter = document.getElementById("startDateFilter");
+  const endDateFilter = document.getElementById("endDateFilter");
 
   const totalAppointments = document.getElementById("totalAppointments");
   const pendingAppointments = document.getElementById("pendingAppointments");
@@ -52,6 +56,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const cancelledAppointments = document.getElementById(
     "cancelledAppointments",
   );
+
   const showingCount = document.getElementById("showingCount");
 
   // =====================================
@@ -63,7 +68,9 @@ document.addEventListener("DOMContentLoaded", () => {
   if (doctorName) doctorName.textContent = name;
   if (headerName) headerName.textContent = name;
 
-  if (currentDate) {
+  function updateCurrentDate() {
+    if (!currentDate) return;
+
     currentDate.textContent = new Date().toLocaleDateString("en-IN", {
       weekday: "long",
       day: "numeric",
@@ -71,6 +78,8 @@ document.addEventListener("DOMContentLoaded", () => {
       year: "numeric",
     });
   }
+
+  updateCurrentDate();
 
   // =====================================
   // 4. LOAD APPOINTMENTS
@@ -86,21 +95,6 @@ document.addEventListener("DOMContentLoaded", () => {
     } catch (error) {
       console.error("Unable to load appointments:", error);
       return [];
-    }
-  }
-
-  function saveAppointments(appointments) {
-    try {
-      localStorage.setItem(
-        "semasacareAppointments",
-        JSON.stringify(appointments),
-      );
-
-      return true;
-    } catch (error) {
-      console.error("Unable to save appointments:", error);
-      alert("Unable to update appointment.");
-      return false;
     }
   }
 
@@ -163,6 +157,14 @@ document.addEventListener("DOMContentLoaded", () => {
     return "";
   }
 
+  function getLocalDateString(date) {
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, "0");
+    const day = String(date.getDate()).padStart(2, "0");
+
+    return `${year}-${month}-${day}`;
+  }
+
   function formatDate(value) {
     const normalized = normalizeDate(value);
 
@@ -178,7 +180,90 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // =====================================
-  // 7. APPOINTMENT DATE AND TIME SORTING
+  // 7. DATE RANGE FILTER
+  // =====================================
+
+  function getSelectedDateRange() {
+    const selectedRange = dateRangeFilter?.value || "today";
+
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+
+    let startDate = new Date(today);
+    let endDate = new Date(today);
+
+    switch (selectedRange) {
+      case "yesterday":
+        startDate.setDate(startDate.getDate() - 1);
+        endDate = new Date(startDate);
+
+        break;
+
+      case "last7days":
+        startDate.setDate(startDate.getDate() - 6);
+
+        break;
+
+      case "last30days":
+        startDate.setDate(startDate.getDate() - 29);
+
+        break;
+
+      case "thisMonth":
+        startDate = new Date(today.getFullYear(), today.getMonth(), 1);
+
+        break;
+
+      case "lastMonth":
+        startDate = new Date(today.getFullYear(), today.getMonth() - 1, 1);
+
+        endDate = new Date(today.getFullYear(), today.getMonth(), 0);
+
+        break;
+
+      case "custom": {
+        const from = startDateFilter?.value || "";
+        const to = endDateFilter?.value || "";
+
+        if (!from || !to || from > to) {
+          return null;
+        }
+
+        return {
+          start: from,
+          end: to,
+        };
+      }
+
+      case "today":
+      default:
+        break;
+    }
+
+    return {
+      start: getLocalDateString(startDate),
+      end: getLocalDateString(endDate),
+    };
+  }
+
+  function getAppointmentsInSelectedRange(appointments) {
+    const range = getSelectedDateRange();
+
+    if (!range) return [];
+
+    return appointments.filter((appointment) => {
+      const appointmentDate = normalizeDate(appointment.date);
+
+      return (
+        appointmentDate &&
+        appointmentDate >= range.start &&
+        appointmentDate <= range.end
+      );
+    });
+  }
+
+  // =====================================
+  // 8. APPOINTMENT DATE AND TIME SORTING
   // =====================================
 
   function getAppointmentTimestamp(appointment) {
@@ -214,13 +299,13 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // =====================================
-  // 8. STATUS BADGE
+  // 9. STATUS BADGES
   // =====================================
 
   function createStatusBadge(status) {
     const badge = document.createElement("span");
 
-    const safeStatus = String(status || "Pending");
+    const safeStatus = String(status || "Pending").trim();
 
     badge.className = "doctor-appointment-status";
 
@@ -230,9 +315,13 @@ document.addEventListener("DOMContentLoaded", () => {
       pending: "pending",
       "checked in": "checked-in",
       "in consultation": "in-consultation",
+      "awaiting results": "awaiting-results",
+      "result review": "result-review",
+      "awaiting pharmacy": "awaiting-pharmacy",
       completed: "completed",
       cancelled: "cancelled",
       "no show": "no-show",
+      "no-show": "no-show",
     };
 
     badge.classList.add(statusClasses[normalized] || "pending");
@@ -243,65 +332,212 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // =====================================
-  // 9. UPDATE STATISTICS
+  // 10. UPDATE STATISTICS
   // =====================================
 
   function updateStatistics(appointments) {
+    const rangeAppointments = getAppointmentsInSelectedRange(appointments);
+
     if (totalAppointments) {
-      totalAppointments.textContent = appointments.length;
+      totalAppointments.textContent = rangeAppointments.length;
     }
 
     if (pendingAppointments) {
-      pendingAppointments.textContent = appointments.filter(
-        (item) => String(item.status || "Pending").toLowerCase() === "pending",
+      pendingAppointments.textContent = rangeAppointments.filter(
+        (item) =>
+          String(item.status || "Pending")
+            .trim()
+            .toLowerCase() === "pending",
       ).length;
     }
 
     if (completedAppointments) {
-      completedAppointments.textContent = appointments.filter(
-        (item) => String(item.status || "").toLowerCase() === "completed",
+      completedAppointments.textContent = rangeAppointments.filter(
+        (item) =>
+          String(item.status || "")
+            .trim()
+            .toLowerCase() === "completed",
       ).length;
     }
 
     if (cancelledAppointments) {
-      cancelledAppointments.textContent = appointments.filter(
-        (item) => String(item.status || "").toLowerCase() === "cancelled",
+      cancelledAppointments.textContent = rangeAppointments.filter(
+        (item) =>
+          String(item.status || "")
+            .trim()
+            .toLowerCase() === "cancelled",
       ).length;
     }
   }
 
   // =====================================
-  // 10. RENDER APPOINTMENT TABLE
+  // 11. FIND PATIENT FOR APPOINTMENT
   // =====================================
 
-  function renderAppointments() {
-    if (
-      !tableBody ||
-      !searchPatient ||
-      !dateFilter ||
-      !statusFilter ||
-      !showingCount
-    ) {
-      console.error("Appointment table elements are missing.");
+  function getPatientForAppointment(appointment) {
+    try {
+      const patients = JSON.parse(
+        localStorage.getItem("semasacarePatients") || "[]",
+      );
+
+      if (!Array.isArray(patients)) return null;
+
+      const appointmentPatientId = String(appointment.patientId || "")
+        .trim()
+        .toLowerCase();
+
+      const appointmentEmail = String(
+        appointment.patientEmail || appointment.email || "",
+      )
+        .trim()
+        .toLowerCase();
+
+      const appointmentPhone = String(
+        appointment.patientPhone || appointment.phone || "",
+      ).trim();
+
+      const appointmentName = String(appointment.patientName || "")
+        .trim()
+        .toLowerCase();
+
+      // Match by permanent patient ID first
+      let patient = appointmentPatientId
+        ? patients.find(
+            (item) =>
+              String(item.id || item.patientId || "")
+                .trim()
+                .toLowerCase() === appointmentPatientId,
+          )
+        : null;
+
+      // Match by email
+      if (!patient && appointmentEmail) {
+        patient = patients.find(
+          (item) =>
+            String(item.email || "")
+              .trim()
+              .toLowerCase() === appointmentEmail,
+        );
+      }
+
+      // Match by phone
+      if (!patient && appointmentPhone) {
+        patient = patients.find(
+          (item) =>
+            String(item.phone || item.mobile || "").trim() === appointmentPhone,
+        );
+      }
+
+      // Last fallback: name
+      if (!patient && appointmentName) {
+        patient = patients.find(
+          (item) =>
+            String(item.name || item.fullName || "")
+              .trim()
+              .toLowerCase() === appointmentName,
+        );
+      }
+
+      if (!patient) return null;
+
+      const patientKey = String(
+        patient.id ||
+          patient.patientId ||
+          patient.email ||
+          patient.phone ||
+          patient.name ||
+          "",
+      ).trim();
+
+      return {
+        patient,
+        patientKey,
+      };
+    } catch (error) {
+      console.error("Unable to find patient:", error);
+      return null;
+    }
+  }
+
+  // =====================================
+  // 12. VIEW PATIENT
+  // =====================================
+
+  function viewPatient(appointment) {
+    const patientData = getPatientForAppointment(appointment);
+
+    if (!patientData) {
+      alert("Patient record not found. Please check patient registration.");
+
       return;
     }
 
+    const patient = patientData.patient;
+
+    const selectedPatient = {
+      patientId: patient.patientId || patient.id || "",
+      patientKey: patientData.patientKey,
+      patientEmail: patient.email || "",
+      patientPhone: patient.phone || patient.mobile || "",
+      patientName: patient.name || patient.fullName || "",
+    };
+
+    sessionStorage.setItem(
+      "semasacareSelectedConsultationPatient",
+      JSON.stringify(selectedPatient),
+    );
+
+    window.location.href = "medical-records.html";
+  }
+
+  // =====================================
+  // 13. RENDER APPOINTMENT TABLE
+  // =====================================
+
+  function renderAppointments() {
+    if (!tableBody) return;
+
     const appointments = getDoctorAppointments();
 
-    const searchText = searchPatient.value.trim().toLowerCase();
-    const selectedDate = dateFilter.value;
-    const selectedStatus = statusFilter.value;
+    const range = getSelectedDateRange();
+
+    const searchText = String(searchPatient?.value || "")
+      .trim()
+      .toLowerCase();
+
+    const selectedStatus = statusFilter?.value || "all";
+
+    tableBody.replaceChildren();
+
+    if (!range) {
+      const row = document.createElement("tr");
+      const cell = document.createElement("td");
+
+      cell.colSpan = 7;
+      cell.className = "empty-message";
+      cell.textContent = "Please select valid From and To dates.";
+
+      row.appendChild(cell);
+      tableBody.appendChild(row);
+
+      if (showingCount) showingCount.textContent = "0";
+
+      return;
+    }
 
     const filteredAppointments = appointments.filter((appointment) => {
       const patientName = String(appointment.patientName || "").toLowerCase();
 
       const appointmentDate = normalizeDate(appointment.date);
 
-      const appointmentStatus = String(appointment.status || "Pending");
+      const appointmentStatus = String(appointment.status || "Pending").trim();
 
       const matchesSearch = patientName.includes(searchText);
 
-      const matchesDate = !selectedDate || appointmentDate === selectedDate;
+      const matchesDate =
+        appointmentDate &&
+        appointmentDate >= range.start &&
+        appointmentDate <= range.end;
 
       const matchesStatus =
         selectedStatus === "all" ||
@@ -310,14 +546,14 @@ document.addEventListener("DOMContentLoaded", () => {
       return matchesSearch && matchesDate && matchesStatus;
     });
 
-    // SORT BY DATE AND TIME - EARLIEST FIRST
+    // Earliest appointment first
     filteredAppointments.sort((a, b) => {
       return getAppointmentTimestamp(a) - getAppointmentTimestamp(b);
     });
 
-    tableBody.replaceChildren();
-
-    showingCount.textContent = filteredAppointments.length;
+    if (showingCount) {
+      showingCount.textContent = filteredAppointments.length;
+    }
 
     if (filteredAppointments.length === 0) {
       const row = document.createElement("tr");
@@ -329,7 +565,7 @@ document.addEventListener("DOMContentLoaded", () => {
       cell.textContent =
         appointments.length === 0
           ? "No appointments assigned to you yet."
-          : "No appointments match your filters.";
+          : "No appointments match your selected filters.";
 
       row.appendChild(cell);
       tableBody.appendChild(row);
@@ -343,14 +579,13 @@ document.addEventListener("DOMContentLoaded", () => {
       const values = [
         appointment.id || "N/A",
         appointment.patientName || "N/A",
-        appointment.phone || "N/A",
+        appointment.patientPhone || appointment.phone || "N/A",
         formatDate(appointment.date),
         appointment.time || "N/A",
       ];
 
       values.forEach((value) => {
         const cell = document.createElement("td");
-
         cell.textContent = value;
 
         row.appendChild(cell);
@@ -363,42 +598,24 @@ document.addEventListener("DOMContentLoaded", () => {
 
       row.appendChild(statusCell);
 
-      // ACTION - STATUS DROPDOWN
+      // ACTION - VIEW PATIENT
       const actionCell = document.createElement("td");
 
-      const statusSelect = document.createElement("select");
+      const viewButton = document.createElement("button");
 
-      statusSelect.className = "appointment-status-select";
+      viewButton.type = "button";
+      viewButton.className = "appointment-action-btn";
 
-      statusSelect.dataset.appointmentId = appointment.id;
+      viewButton.innerHTML = `
+                <i class="fas fa-eye"></i>
+                View Patient
+            `;
 
-      const statuses = [
-        "Pending",
-        "Checked In",
-        "In Consultation",
-        "Completed",
-        "Cancelled",
-        "No Show",
-      ];
-
-      statuses.forEach((status) => {
-        const option = document.createElement("option");
-
-        option.value = status;
-        option.textContent = status;
-
-        if (
-          status.toLowerCase() ===
-          String(appointment.status || "Pending").toLowerCase()
-        ) {
-          option.selected = true;
-        }
-
-        statusSelect.appendChild(option);
+      viewButton.addEventListener("click", () => {
+        viewPatient(appointment);
       });
 
-      actionCell.appendChild(statusSelect);
-
+      actionCell.appendChild(viewButton);
       row.appendChild(actionCell);
 
       tableBody.appendChild(row);
@@ -406,90 +623,75 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // =====================================
-  // 11. UPDATE APPOINTMENT STATUS
+  // 14. REFRESH PAGE DATA
   // =====================================
 
-  function updateAppointmentStatus(appointmentId, newStatus) {
-    const appointments = getAppointments();
+  function refreshDashboard() {
+    const appointments = getDoctorAppointments();
 
-    const appointment = appointments.find(
-      (item) => String(item.id) === String(appointmentId),
-    );
-
-    if (!appointment) {
-      alert("Appointment not found.");
-      return;
-    }
-
-    const belongsToDoctor =
-      String(appointment.doctorId ?? "") === String(currentUser.id ?? "") ||
-      String(appointment.doctorEmail || "").toLowerCase() ===
-        String(currentUser.email || "").toLowerCase();
-
-    if (!belongsToDoctor) {
-      alert("You cannot update another doctor's appointment.");
-      return;
-    }
-
-    const validStatuses = [
-      "Pending",
-      "Checked In",
-      "In Consultation",
-      "Completed",
-      "Cancelled",
-      "No Show",
-    ];
-
-    const matchedStatus = validStatuses.find(
-      (status) => status.toLowerCase() === newStatus.toLowerCase(),
-    );
-
-    if (!matchedStatus) {
-      alert("Invalid appointment status.");
-      return;
-    }
-
-    appointment.status = matchedStatus;
-
-    if (saveAppointments(appointments)) {
-      refreshDashboard();
-    }
+    updateStatistics(appointments);
+    renderAppointments();
+    updateCurrentDate();
   }
 
   // =====================================
-  // 12. TABLE ACTION EVENTS
+  // 15. SEARCH AND FILTER EVENTS
   // =====================================
 
-  if (tableBody) {
-    tableBody.addEventListener("change", (event) => {
-      const select = event.target.closest(".appointment-status-select");
+  searchPatient?.addEventListener("input", () => {
+    renderAppointments();
+  });
 
-      if (!select) return;
+  dateRangeFilter?.addEventListener("change", () => {
+    const isCustom = dateRangeFilter.value === "custom";
 
-      updateAppointmentStatus(select.dataset.appointmentId, select.value);
-    });
-  }
+    if (customDateFilters) {
+      customDateFilters.hidden = !isCustom;
+    }
 
-  // =====================================
-  // 13. SEARCH AND FILTER EVENTS
-  // =====================================
+    if (isCustom) {
+      const today = getLocalDateString(new Date());
 
-  searchPatient?.addEventListener("input", renderAppointments);
+      if (startDateFilter && !startDateFilter.value) {
+        startDateFilter.value = today;
+      }
 
-  dateFilter?.addEventListener("change", renderAppointments);
+      if (endDateFilter && !endDateFilter.value) {
+        endDateFilter.value = today;
+      }
+    }
+
+    refreshDashboard();
+  });
+
+  startDateFilter?.addEventListener("change", refreshDashboard);
+  endDateFilter?.addEventListener("change", refreshDashboard);
 
   statusFilter?.addEventListener("change", renderAppointments);
 
   resetFilters?.addEventListener("click", () => {
     if (searchPatient) searchPatient.value = "";
-    if (dateFilter) dateFilter.value = "";
-    if (statusFilter) statusFilter.value = "all";
 
-    renderAppointments();
+    if (dateRangeFilter) {
+      dateRangeFilter.value = "today";
+    }
+
+    if (startDateFilter) startDateFilter.value = "";
+    if (endDateFilter) endDateFilter.value = "";
+
+    if (customDateFilters) {
+      customDateFilters.hidden = true;
+    }
+
+    if (statusFilter) {
+      statusFilter.value = "all";
+    }
+
+    refreshDashboard();
   });
 
   // =====================================
-  // 14. SIDEBAR
+  // 16. SIDEBAR
   // =====================================
 
   document.getElementById("menuToggle")?.addEventListener("click", () => {
@@ -497,7 +699,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   // =====================================
-  // 15. LOGOUT
+  // 17. LOGOUT
   // =====================================
 
   document.getElementById("logoutBtn")?.addEventListener("click", () => {
@@ -507,59 +709,43 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   // =====================================
-  // 16. REFRESH DASHBOARD
+  // 18. AUTOMATIC DATA REFRESH
   // =====================================
 
-  function refreshDashboard() {
-    const appointments = getDoctorAppointments();
-
-    updateStatistics(appointments);
-
-    renderAppointments();
-  }
-
-  // Refresh when appointments change in another browser tab
   window.addEventListener("storage", (event) => {
-    if (event.key === "semasacareAppointments") {
+    if (
+      event.key === "semasacareAppointments" ||
+      event.key === "semasacarePatients" ||
+      event.key === null
+    ) {
       refreshDashboard();
     }
   });
 
-  window.SemasaAppointmentWorkflow = {
-    completeConsultation: function (appointmentId) {
-      const appointments = JSON.parse(
-        localStorage.getItem("semasacareAppointments") || "[]",
-      );
+  window.addEventListener("pageshow", refreshDashboard);
+  window.addEventListener("focus", refreshDashboard);
 
-      const appointment = appointments.find(
-        (a) => String(a.id) === String(appointmentId),
-      );
-
-      if (!appointment) return false;
-
-      if (appointment.status !== "In Consultation") {
-        return false;
-      }
-
-      const now = new Date().toISOString();
-
-      appointment.status = "Completed";
-      appointment.consultationCompletedAt = now;
-      appointment.completedAt = now;
-      appointment.updatedAt = now;
-
-      localStorage.setItem(
-        "semasacareAppointments",
-        JSON.stringify(appointments),
-      );
-
-      return true;
-    },
-  };
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) {
+      refreshDashboard();
+    }
+  });
 
   // =====================================
-  // 17. INITIALIZE
+  // 19. INITIALIZE
   // =====================================
+
+  if (dateRangeFilter) {
+    dateRangeFilter.value = "today";
+  }
+
+  if (statusFilter) {
+    statusFilter.value = "all";
+  }
+
+  if (customDateFilters) {
+    customDateFilters.hidden = true;
+  }
 
   refreshDashboard();
 });

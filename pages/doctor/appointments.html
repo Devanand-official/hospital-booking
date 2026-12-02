@@ -7,15 +7,16 @@
     <title>My Appointments | SemasaCare</title>
 
     <link rel="stylesheet" href="../../css/style.css" />
-    <link rel="stylesheet" href="../../css/admin.css" />
     <link rel="stylesheet" href="../../css/dashboard.css" />
     <link rel="stylesheet" href="../../css/doctor-appointments.css" />
-    <link rel="stylesheet" href="../../css/doctor-dashboard.css" />
 
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
     />
+
+    <script src="../../js/auth.js" defer></script>
+    <script src="../../js/doctor-appointments.js" defer></script>
   </head>
 
   <body>
@@ -59,13 +60,19 @@
           <p class="menu-heading">PATIENT CARE</p>
 
           <a href="medical-records.html" class="menu-item">
-            <i class="fas fa-file-medical"></i>
-            <span>Medical Records</span>
+            <i class="fas fa-stethoscope"></i>
+            <span>Consultation</span>
           </a>
 
           <a href="prescriptions.html" class="menu-item">
             <i class="fas fa-prescription"></i>
             <span>Prescriptions</span>
+          </a>
+          <p class="menu-heading">MY ACCOUNT</p>
+
+          <a href="../doctor/my-profile-leave.html" class="menu-item">
+            <i class="fas fa-user-cog"></i>
+            <span>My Profile &amp; Leave</span>
           </a>
         </nav>
 
@@ -77,89 +84,77 @@
 
       <!-- MAIN CONTENT -->
       <main class="main-content">
-        <!-- HEADER -->
         <header class="top-header">
           <div class="header-left">
-            <button
-              id="menuToggle"
-              class="menu-toggle"
-              aria-label="Toggle sidebar"
-            >
+            <button id="menuToggle" class="menu-toggle" type="button">
               <i class="fas fa-bars"></i>
             </button>
 
             <div>
               <h2>My Appointments</h2>
-              <p>Manage your patient appointments.</p>
+              <p>View and manage your assigned appointments</p>
             </div>
           </div>
 
-          <div class="header-right">
-            <div class="header-user">
-              <div class="header-avatar">
-                <i class="fas fa-user-doctor"></i>
-              </div>
+          <div class="header-profile">
+            <div class="profile-avatar">
+              <i class="fas fa-user-doctor"></i>
+            </div>
 
-              <div>
-                <h4 id="headerName">Doctor</h4>
-                <p>Doctor</p>
-              </div>
+            <div class="profile-info">
+              <strong id="headerName">Doctor</strong>
+              <span>Doctor</span>
             </div>
           </div>
         </header>
 
-        <!-- PAGE CONTENT -->
         <section class="dashboard-content">
           <!-- PAGE HEADING -->
           <div class="page-heading">
             <div>
-              <h1>Appointment Management</h1>
-              <p>View and manage all appointments assigned to you.</p>
+              <h1>My Appointments</h1>
+              <p>View your patient appointments and their current status.</p>
             </div>
 
-            <div class="current-date" id="currentDate"></div>
+            <div class="appointment-current-date" id="currentDate"></div>
           </div>
 
-          <!-- SUMMARY CARDS -->
-          <div class="stats-grid">
-            <div class="stat-card doctor-stat-today">
-              <div class="stat-icon">
+          <!-- STATISTICS -->
+          <div class="appointment-stats">
+            <div class="appointment-stat-card">
+              <div class="appointment-stat-icon">
                 <i class="fas fa-calendar-check"></i>
               </div>
-
               <div>
                 <p>Total Appointments</p>
                 <h2 id="totalAppointments">0</h2>
               </div>
             </div>
 
-            <div class="stat-card doctor-stat-pending">
-              <div class="stat-icon">
+            <div class="appointment-stat-card">
+              <div class="appointment-stat-icon pending-icon">
                 <i class="fas fa-clock"></i>
               </div>
-
               <div>
                 <p>Pending</p>
                 <h2 id="pendingAppointments">0</h2>
               </div>
             </div>
 
-            <div class="stat-card doctor-stat-completed">
-              <div class="stat-icon">
-                <i class="fas fa-circle-check"></i>
+            <div class="appointment-stat-card">
+              <div class="appointment-stat-icon completed-icon">
+                <i class="fas fa-check-circle"></i>
               </div>
-
               <div>
                 <p>Completed</p>
                 <h2 id="completedAppointments">0</h2>
               </div>
             </div>
 
-            <div class="stat-card doctor-stat-upcoming">
-              <div class="stat-icon">
-                <i class="fas fa-calendar-days"></i>
+            <div class="appointment-stat-card">
+              <div class="appointment-stat-icon cancelled-icon">
+                <i class="fas fa-times-circle"></i>
               </div>
-
               <div>
                 <p>Cancelled</p>
                 <h2 id="cancelledAppointments">0</h2>
@@ -167,10 +162,13 @@
             </div>
           </div>
 
-          <!-- APPOINTMENT TABLE -->
+          <!-- APPOINTMENT DIRECTORY -->
           <div class="section-card">
             <div class="section-heading">
-              <h2>All Appointments</h2>
+              <div>
+                <h3>All Appointments</h3>
+                <p>Appointments for the selected date range</p>
+              </div>
             </div>
 
             <!-- FILTERS -->
@@ -179,16 +177,40 @@
                 <i class="fas fa-search"></i>
 
                 <input
-                  type="search"
+                  type="text"
                   id="searchPatient"
                   placeholder="Search patient name..."
                 />
               </div>
 
               <div class="filter-group">
-                <label for="dateFilter">Date</label>
+                <label for="dateRangeFilter">Date Range</label>
 
-                <input type="date" id="dateFilter" />
+                <select id="dateRangeFilter">
+                  <option value="today">Today</option>
+                  <option value="yesterday">Yesterday</option>
+                  <option value="last7days">Last 7 Days</option>
+                  <option value="last30days">Last 30 Days</option>
+                  <option value="thisMonth">This Month</option>
+                  <option value="lastMonth">Last Month</option>
+                  <option value="custom">Custom Range</option>
+                </select>
+              </div>
+
+              <div
+                class="filter-group custom-date-filter"
+                id="customDateFilters"
+                hidden
+              >
+                <div class="custom-date-field">
+                  <label for="startDateFilter">From</label>
+                  <input type="date" id="startDateFilter" />
+                </div>
+
+                <div class="custom-date-field">
+                  <label for="endDateFilter">To</label>
+                  <input type="date" id="endDateFilter" />
+                </div>
               </div>
 
               <div class="filter-group">
@@ -197,14 +219,19 @@
                 <select id="statusFilter">
                   <option value="all">All Statuses</option>
                   <option value="Pending">Pending</option>
-                  <!-- <option value="Confirmed">Confirmed</option> -->
+                  <option value="Checked In">Checked In</option>
+                  <option value="In Consultation">In Consultation</option>
+                  <option value="Awaiting Results">Awaiting Results</option>
+                  <option value="Result Review">Result Review</option>
+                  <option value="Awaiting Pharmacy">Awaiting Pharmacy</option>
                   <option value="Completed">Completed</option>
                   <option value="Cancelled">Cancelled</option>
+                  <option value="No Show">No Show</option>
                 </select>
               </div>
 
               <button type="button" id="resetFilters" class="reset-filter-btn">
-                <i class="fas fa-rotate-left"></i>
+                <i class="fas fa-undo"></i>
                 Reset
               </button>
             </div>
@@ -238,31 +265,8 @@
               Showing <strong id="showingCount">0</strong> appointments
             </div>
           </div>
-
-          <!-- FOOTER -->
-          <div class="section-card system-card">
-            <div class="system-info">
-              <div>
-                <i class="fas fa-hospital"></i>
-                <span>SemasaCare Hospital</span>
-              </div>
-
-              <div>
-                <i class="fas fa-user-doctor"></i>
-                <span>Doctor Access</span>
-              </div>
-
-              <div>
-                <i class="fas fa-heart"></i>
-                <span>Your Health, Our Priority</span>
-              </div>
-            </div>
-          </div>
         </section>
       </main>
     </div>
-
-    <script src="../../js/auth.js"></script>
-    <script src="../../js/doctor-appointments.js"></script>
   </body>
 </html>

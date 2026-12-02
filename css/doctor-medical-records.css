@@ -6,138 +6,135 @@
    1. NAVBAR ALIGNMENT
 ========================================== */
 
-.main-content>.top-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 20px;
-    min-height: 90px;
-    width: 100%;
-    box-sizing: border-box;
+.main-content > .top-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  min-height: 90px;
+  width: 100%;
+  box-sizing: border-box;
 }
 
 .main-content .top-header .header-left {
-    display: flex;
-    align-items: center;
-    gap: 15px;
-    min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  min-width: 0;
 }
 
 .main-content .top-header .header-profile {
-    display: flex !important;
-    flex-direction: row !important;
-    align-items: center !important;
-    justify-content: flex-end;
-    gap: 12px;
-    margin-left: auto;
-    flex-shrink: 0;
-    text-align: left;
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-left: auto;
+  flex-shrink: 0;
+  text-align: left;
 }
 
 .main-content .top-header .header-avatar {
-    width: 42px;
-    height: 42px;
-    min-width: 42px;
-    border-radius: 50%;
-    background: #dff5f3;
-    color: #078b8c;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 17px;
+  width: 42px;
+  height: 42px;
+  min-width: 42px;
+  border-radius: 50%;
+  background: #dff5f3;
+  color: #078b8c;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 17px;
 }
 
-.main-content .top-header .header-profile>div:last-child {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    justify-content: center;
-    gap: 3px;
+.main-content .top-header .header-profile > div:last-child {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 3px;
 }
 
 .main-content .top-header .header-profile h4 {
-    color: #173f4d;
-    font-size: 14px;
-    font-weight: 600;
-    margin: 0;
+  color: #173f4d;
+  font-size: 14px;
+  font-weight: 600;
+  margin: 0;
 }
 
 .main-content .top-header .header-profile span {
-    color: #64748b;
-    font-size: 13px;
+  color: #64748b;
+  font-size: 13px;
 }
-
 
 /* ==========================================
    2. PAGE HEADING
 ========================================== */
 
-.dashboard-content>.page-heading {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 20px;
-    flex-wrap: wrap;
-    margin-bottom: 25px;
+.dashboard-content > .page-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 25px;
 }
 
 .page-heading h1 {
-    color: #173f4d;
+  color: #173f4d;
 }
 
 .page-heading p {
-    color: #64748b;
+  color: #64748b;
 }
-
 
 /* ==========================================
    3. MEDICAL STATISTICS
 ========================================== */
 
 .medical-stats {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 20px;
-    margin-bottom: 25px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin-bottom: 25px;
 }
 
 .medical-stat-card {
-    display: flex;
-    align-items: center;
-    gap: 18px;
-    min-width: 0;
-    background: #ffffff;
-    padding: 22px;
-    border-radius: 12px;
-    border: 1px solid #e8eef1;
-    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
-    box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  min-width: 0;
+  background: #ffffff;
+  padding: 22px;
+  border-radius: 12px;
+  border: 1px solid #e8eef1;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+  box-sizing: border-box;
 }
 
 .medical-stat-icon {
-    width: 52px;
-    height: 52px;
-    min-width: 52px;
-    display: grid;
-    place-items: center;
-    border-radius: 12px;
-    background: #e0f7f5;
-    color: #078b8c;
-    font-size: 21px;
+  width: 52px;
+  height: 52px;
+  min-width: 52px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: #e0f7f5;
+  color: #078b8c;
+  font-size: 21px;
 }
 
 .medical-stat-card p {
-    margin: 0 0 6px;
-    color: #64748b;
-    font-size: 14px;
+  margin: 0 0 6px;
+  color: #64748b;
+  font-size: 14px;
 }
 
 .medical-stat-card h2 {
-    margin: 0;
-    color: #173f4d;
-    font-size: 26px;
+  margin: 0;
+  color: #173f4d;
+  font-size: 26px;
 }
-
 
 /* ==========================================
    4. BUTTONS
@@ -145,462 +142,456 @@
 
 .medical-add-btn,
 .medical-save-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    border: none;
-    background: #078b8c;
-    color: white;
-    padding: 11px 17px;
-    border-radius: 7px;
-    cursor: pointer;
-    font-weight: 600;
-    transition: background 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: none;
+  background: #078b8c;
+  color: white;
+  padding: 11px 17px;
+  border-radius: 7px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background 0.2s ease;
 }
 
 .medical-add-btn:hover,
 .medical-save-btn:hover {
-    background: #066f70;
+  background: #066f70;
 }
 
 .medical-cancel-btn {
-    border: 1px solid #cbd5e1;
-    background: white;
-    color: #475569;
-    padding: 11px 17px;
-    border-radius: 7px;
-    cursor: pointer;
+  border: 1px solid #cbd5e1;
+  background: white;
+  color: #475569;
+  padding: 11px 17px;
+  border-radius: 7px;
+  cursor: pointer;
 }
 
 .medical-cancel-btn:hover {
-    background: #f8fafc;
+  background: #f8fafc;
 }
-
 
 /* ==========================================
    5. MEDICAL RECORD FORM
 ========================================== */
 
 .medical-form-card {
-    display: none;
-    width: 100%;
-    margin-bottom: 25px;
-    box-sizing: border-box;
+  display: none;
+  width: 100%;
+  margin-bottom: 25px;
+  box-sizing: border-box;
 }
 
 .medical-form-card .section-heading {
-    margin-bottom: 22px;
+  margin-bottom: 22px;
 }
 
 .medical-form-card .section-heading h3 {
-    color: #173f4d;
+  color: #173f4d;
 }
 
 .medical-form-card .section-heading p {
-    color: #64748b;
+  color: #64748b;
 }
 
 .medical-form-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 20px;
-    width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  width: 100%;
 }
 
 .medical-form-card .form-group {
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 8px;
-    min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+  min-width: 0;
 }
 
 .medical-form-card .form-group label {
-    color: #334155;
-    font-size: 14px;
-    font-weight: 600;
+  color: #334155;
+  font-size: 14px;
+  font-weight: 600;
 }
 
 .medical-form-card .form-group input,
 .medical-form-card .form-group select,
 .medical-form-card .form-group textarea {
-    width: 100%;
-    min-width: 0;
-    padding: 11px 12px;
-    border: 1px solid #dce5e9;
-    border-radius: 7px;
-    font: inherit;
-    font-size: 14px;
-    color: #334155;
-    background: #ffffff;
-    outline: none;
-    box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  padding: 11px 12px;
+  border: 1px solid #dce5e9;
+  border-radius: 7px;
+  font: inherit;
+  font-size: 14px;
+  color: #334155;
+  background: #ffffff;
+  outline: none;
+  box-sizing: border-box;
 }
 
 .medical-form-card .form-group input:focus,
 .medical-form-card .form-group select:focus,
 .medical-form-card .form-group textarea:focus {
-    border-color: #078b8c;
-    box-shadow: 0 0 0 2px rgba(7, 139, 140, 0.08);
+  border-color: #078b8c;
+  box-shadow: 0 0 0 2px rgba(7, 139, 140, 0.08);
 }
 
 .medical-form-card .form-group textarea {
-    resize: vertical;
-    min-height: 90px;
+  resize: vertical;
+  min-height: 90px;
 }
 
 .medical-form-grid .full-width {
-    grid-column: 1 / -1;
+  grid-column: 1 / -1;
 }
 
 .medical-form-actions {
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-    gap: 12px;
-    margin-top: 22px;
-    flex-wrap: wrap;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 22px;
+  flex-wrap: wrap;
 }
 
 .form-message {
-    font-size: 14px;
-    margin-top: 12px;
+  font-size: 14px;
+  margin-top: 12px;
 }
-
 
 /* ==========================================
    6. MEDICAL RECORD SEARCH
 ========================================== */
 
 .medical-search {
-    position: relative;
-    width: 100%;
-    max-width: 420px;
-    margin: 20px 0;
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  margin: 20px 0;
 }
 
 .medical-search i {
-    position: absolute;
-    left: 14px;
-    top: 50%;
-    transform: translateY(-50%);
-    color: #94a3b8;
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #94a3b8;
 }
 
 .medical-search input {
-    width: 100%;
-    box-sizing: border-box;
-    padding: 12px 14px 12px 40px;
-    border: 1px solid #dce5e9;
-    border-radius: 8px;
-    outline: none;
-    font-size: 14px;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px 14px 12px 40px;
+  border: 1px solid #dce5e9;
+  border-radius: 8px;
+  outline: none;
+  font-size: 14px;
 }
 
 .medical-search input:focus {
-    border-color: #078b8c;
+  border-color: #078b8c;
 }
-
 
 /* ==========================================
    7. MEDICAL RECORDS TABLE
 ========================================== */
 
 .table-responsive {
-    width: 100%;
-    overflow-x: auto;
+  width: 100%;
+  overflow-x: auto;
 }
 
 .dashboard-table {
-    width: 100%;
-    min-width: 750px;
-    border-collapse: collapse;
-    table-layout: fixed;
-    margin: 0;
+  width: 100%;
+  min-width: 750px;
+  border-collapse: collapse;
+  table-layout: fixed;
+  margin: 0;
 }
 
 .dashboard-table th,
 .dashboard-table td {
-    padding: 15px 12px;
-    text-align: left;
-    vertical-align: middle;
-    border-bottom: 1px solid #e3ebef;
-    font-size: 14px;
-    box-sizing: border-box;
+  padding: 15px 12px;
+  text-align: left;
+  vertical-align: middle;
+  border-bottom: 1px solid #e3ebef;
+  font-size: 14px;
+  box-sizing: border-box;
 }
 
 .dashboard-table th {
-    background: #f2f7f9;
-    color: #173f4d;
-    font-weight: 600;
-    white-space: nowrap;
+  background: #f2f7f9;
+  color: #173f4d;
+  font-weight: 600;
+  white-space: nowrap;
 }
 
 .dashboard-table td {
-    color: #294b5b;
-    overflow-wrap: anywhere;
+  color: #294b5b;
+  overflow-wrap: anywhere;
 }
 
 .dashboard-table tbody tr {
-    height: 52px;
+  height: 52px;
 }
 
 .dashboard-table tbody tr:hover {
-    background: #f8fbfc;
+  background: #f8fbfc;
 }
 
 /* Medical table column widths */
 
-.table-responsive>.dashboard-table th:nth-child(1),
-.table-responsive>.dashboard-table td:nth-child(1) {
-    width: 15%;
+.table-responsive > .dashboard-table th:nth-child(1),
+.table-responsive > .dashboard-table td:nth-child(1) {
+  width: 15%;
 }
 
-.table-responsive>.dashboard-table th:nth-child(2),
-.table-responsive>.dashboard-table td:nth-child(2) {
-    width: 18%;
+.table-responsive > .dashboard-table th:nth-child(2),
+.table-responsive > .dashboard-table td:nth-child(2) {
+  width: 18%;
 }
 
-.table-responsive>.dashboard-table th:nth-child(3),
-.table-responsive>.dashboard-table td:nth-child(3) {
-    width: 19%;
+.table-responsive > .dashboard-table th:nth-child(3),
+.table-responsive > .dashboard-table td:nth-child(3) {
+  width: 19%;
 }
 
-.table-responsive>.dashboard-table th:nth-child(4),
-.table-responsive>.dashboard-table td:nth-child(4) {
-    width: 20%;
+.table-responsive > .dashboard-table th:nth-child(4),
+.table-responsive > .dashboard-table td:nth-child(4) {
+  width: 20%;
 }
 
-.table-responsive>.dashboard-table th:nth-child(5),
-.table-responsive>.dashboard-table td:nth-child(5) {
-    width: 13%;
+.table-responsive > .dashboard-table th:nth-child(5),
+.table-responsive > .dashboard-table td:nth-child(5) {
+  width: 13%;
 }
 
-.table-responsive>.dashboard-table th:nth-child(6),
-.table-responsive>.dashboard-table td:nth-child(6) {
-    width: 15%;
-    text-align: center;
+.table-responsive > .dashboard-table th:nth-child(6),
+.table-responsive > .dashboard-table td:nth-child(6) {
+  width: 15%;
+  text-align: center;
 }
 
 .medical-view-btn {
-    background: #e0f2f1;
-    color: #087f78;
-    border: none;
-    padding: 8px 13px;
-    border-radius: 6px;
-    cursor: pointer;
+  background: #e0f2f1;
+  color: #087f78;
+  border: none;
+  padding: 8px 13px;
+  border-radius: 6px;
+  cursor: pointer;
 }
 
 .medical-view-btn:hover {
-    background: #bce9e4;
+  background: #bce9e4;
 }
 
 .medical-edit-btn {
-    background: #eff6ff;
-    color: #2563eb;
-    border: none;
-    padding: 8px 13px;
-    border-radius: 6px;
-    cursor: pointer;
-    margin-left: 5px;
+  background: #eff6ff;
+  color: #2563eb;
+  border: none;
+  padding: 8px 13px;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-left: 5px;
 }
 
 .medical-edit-btn:hover {
-    background: #dbeafe;
+  background: #dbeafe;
 }
 
 .empty-message {
-    text-align: center !important;
-    padding: 25px !important;
-    color: #64748b;
+  text-align: center !important;
+  padding: 25px !important;
+  color: #64748b;
 }
-
 
 /* ==========================================
    8. MEDICAL RECORD DETAILS
 ========================================== */
 
 .record-details-card {
-    display: none;
-    width: 100%;
-    margin-top: 25px;
-    box-sizing: border-box;
+  display: none;
+  width: 100%;
+  margin-top: 25px;
+  box-sizing: border-box;
 }
 
 #recordDetails .section-heading {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 15px;
-    width: 100%;
-    margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  width: 100%;
+  margin-bottom: 20px;
 }
 
-#recordDetails .section-heading>div {
-    min-width: 0;
+#recordDetails .section-heading > div {
+  min-width: 0;
 }
 
 #recordDetails .section-heading h3 {
-    color: #173f4d;
-    margin: 0 0 6px;
-    text-align: left;
+  color: #173f4d;
+  margin: 0 0 6px;
+  text-align: left;
 }
 
 #recordDetails .section-heading p {
-    color: #64748b;
-    margin: 0;
-    text-align: left;
+  color: #64748b;
+  margin: 0;
+  text-align: left;
 }
 
 .medical-close-btn {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    border: none;
-    background: #f1f5f9;
-    color: #475569;
-    width: 36px;
-    height: 36px;
-    border-radius: 7px;
-    cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border: none;
+  background: #f1f5f9;
+  color: #475569;
+  width: 36px;
+  height: 36px;
+  border-radius: 7px;
+  cursor: pointer;
 }
 
 .medical-close-btn:hover {
-    background: #e2e8f0;
+  background: #e2e8f0;
 }
-
 
 /* ==========================================
    9. RECORD DETAIL GRID
 ========================================== */
 
 #recordDetailsContent {
-    width: 100%;
+  width: 100%;
 }
 
 .record-detail-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 16px;
-    width: 100%;
-    margin-top: 20px;
-    align-items: stretch;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  width: 100%;
+  margin-top: 20px;
+  align-items: stretch;
 }
 
 .record-detail-item {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    justify-content: center;
-    gap: 9px;
-    min-width: 0;
-    min-height: 85px;
-    padding: 16px;
-    background: #f2f7f9;
-    border-radius: 9px;
-    overflow-wrap: anywhere;
-    box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 9px;
+  min-width: 0;
+  min-height: 85px;
+  padding: 16px;
+  background: #f2f7f9;
+  border-radius: 9px;
+  overflow-wrap: anywhere;
+  box-sizing: border-box;
 }
 
 .record-detail-item span {
-    display: block;
-    color: #648096;
-    font-size: 13px;
-    margin: 0;
+  display: block;
+  color: #648096;
+  font-size: 13px;
+  margin: 0;
 }
 
 .record-detail-item strong {
-    display: block;
-    color: #173f4d;
-    font-size: 14px;
-    font-weight: 600;
-    white-space: pre-wrap;
-    overflow-wrap: anywhere;
-    margin: 0;
+  display: block;
+  color: #173f4d;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin: 0;
 }
-
 
 /* ==========================================
    10. RESPONSIVE DESIGN
 ========================================== */
 
 @media (max-width: 992px) {
-    .record-detail-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
+  .record-detail-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 @media (max-width: 768px) {
-    .medical-stats {
-        grid-template-columns: 1fr;
-    }
+  .medical-stats {
+    grid-template-columns: 1fr;
+  }
 
-    .medical-form-grid {
-        grid-template-columns: 1fr;
-    }
+  .medical-form-grid {
+    grid-template-columns: 1fr;
+  }
 
-    .medical-form-grid .full-width {
-        grid-column: auto;
-    }
+  .medical-form-grid .full-width {
+    grid-column: auto;
+  }
 
-    .record-detail-grid {
-        grid-template-columns: 1fr;
-    }
+  .record-detail-grid {
+    grid-template-columns: 1fr;
+  }
 
-    .dashboard-content>.page-heading {
-        align-items: flex-start;
-    }
+  .dashboard-content > .page-heading {
+    align-items: flex-start;
+  }
 
-    .main-content>.top-header {
-        gap: 10px;
-    }
+  .main-content > .top-header {
+    gap: 10px;
+  }
 
-    .main-content .top-header .header-left {
-        gap: 10px;
-    }
+  .main-content .top-header .header-left {
+    gap: 10px;
+  }
 
-    .table-responsive {
-        overflow-x: auto;
-    }
+  .table-responsive {
+    overflow-x: auto;
+  }
 
-    .dashboard-table {
-        min-width: 750px;
-    }
+  .dashboard-table {
+    min-width: 750px;
+  }
 }
 
 @media (max-width: 480px) {
-    .main-content .top-header .header-avatar {
-        width: 36px;
-        height: 36px;
-        min-width: 36px;
-    }
+  .main-content .top-header .header-avatar {
+    width: 36px;
+    height: 36px;
+    min-width: 36px;
+  }
 
-    .main-content .top-header .header-profile h4 {
-        font-size: 12px;
-    }
+  .main-content .top-header .header-profile h4 {
+    font-size: 12px;
+  }
 
-    .main-content .top-header .header-profile span {
-        font-size: 11px;
-    }
+  .main-content .top-header .header-profile span {
+    font-size: 11px;
+  }
 
-    .medical-stat-card {
-        padding: 18px;
-    }
+  .medical-stat-card {
+    padding: 18px;
+  }
 
-    .medical-form-actions {
-        flex-direction: column-reverse;
-        align-items: stretch;
-    }
+  .medical-form-actions {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
 
-    .medical-form-actions button {
-        width: 100%;
-    }
+  .medical-form-actions button {
+    width: 100%;
+  }
 
-    .medical-add-btn {
-        width: 100%;
-    }
+  .medical-add-btn {
+    width: 100%;
+  }
 }
 
 /* ==========================================
@@ -608,138 +599,138 @@
 ========================================== */
 
 .lab-order-section {
-    margin-top: 12px;
-    padding: 22px;
-    background: #f7fbfb;
-    border: 1px solid #dceaea;
-    border-radius: 12px;
+  margin-top: 12px;
+  padding: 22px;
+  background: #f7fbfb;
+  border: 1px solid #dceaea;
+  border-radius: 12px;
 }
 
 .lab-order-heading {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 12px;
-    margin-bottom: 20px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
 }
 
 .lab-order-heading h3 {
-    color: #173f4d;
-    font-size: 17px;
-    margin: 0 0 6px;
+  color: #173f4d;
+  font-size: 17px;
+  margin: 0 0 6px;
 }
 
 .lab-order-heading h3 i {
-    color: #078b8c;
-    margin-right: 7px;
+  color: #078b8c;
+  margin-right: 7px;
 }
 
 .lab-order-heading p {
-    color: #82919a;
-    font-size: 13px;
-    margin: 0;
+  color: #82919a;
+  font-size: 13px;
+  margin: 0;
 }
 
 .lab-order-tag {
-    background: #e7f5f4;
-    color: #078b8c;
-    font-size: 11px;
-    font-weight: 600;
-    padding: 5px 10px;
-    border-radius: 20px;
+  background: #e7f5f4;
+  color: #078b8c;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: 20px;
 }
 
 .lab-test-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
-    margin-bottom: 20px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 20px;
 }
 
 .lab-test-option {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 12px;
-    background: #fff;
-    border: 1px solid #dce5e8;
-    border-radius: 8px;
-    cursor: pointer;
-    font-size: 13px;
-    color: #334155;
-    transition: 0.2s ease;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  background: #fff;
+  border: 1px solid #dce5e8;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 13px;
+  color: #334155;
+  transition: 0.2s ease;
 }
 
 .lab-test-option:hover {
-    border-color: #078b8c;
-    background: #f0fafa;
+  border-color: #078b8c;
+  background: #f0fafa;
 }
 
 .lab-test-option input {
-    width: 16px;
-    height: 16px;
-    accent-color: #078b8c;
-    flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  accent-color: #078b8c;
+  flex-shrink: 0;
 }
 
 .lab-order-fields {
-    display: grid;
-    grid-template-columns: 1fr 2fr;
-    gap: 18px;
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 18px;
 }
 
 .lab-order-fields .form-group {
-    min-width: 0;
+  min-width: 0;
 }
 
 .lab-order-actions {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 8px;
-    margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 12px;
 }
 
 .lab-send-request-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 11px 18px;
-    border: none;
-    border-radius: 7px;
-    background: #078b8c;
-    color: #fff;
-    font-weight: 600;
-    cursor: pointer;
-    transition: 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 18px;
+  border: none;
+  border-radius: 7px;
+  background: #078b8c;
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
 }
 
 .lab-send-request-btn:hover {
-    background: #066f70;
+  background: #066f70;
 }
 
 .lab-send-request-btn:disabled {
-    opacity: 0.6;
-    cursor: not-allowed;
+  opacity: 0.6;
+  cursor: not-allowed;
 }
 
 #labRequestMessage {
-    margin: 0;
-    font-size: 13px;
+  margin: 0;
+  font-size: 13px;
 }
 
 @media (max-width: 650px) {
-    .lab-test-grid {
-        grid-template-columns: 1fr;
-    }
+  .lab-test-grid {
+    grid-template-columns: 1fr;
+  }
 
-    .lab-order-fields {
-        grid-template-columns: 1fr;
-    }
+  .lab-order-fields {
+    grid-template-columns: 1fr;
+  }
 
-    .lab-order-heading {
-        flex-direction: column;
-    }
+  .lab-order-heading {
+    flex-direction: column;
+  }
 }
 
 /* =========================================
@@ -747,111 +738,111 @@
 ========================================= */
 
 .lab-order-section {
-    width: 100%;
-    box-sizing: border-box;
-    overflow: hidden;
+  width: 100%;
+  box-sizing: border-box;
+  overflow: hidden;
 }
 
 .lab-test-grid {
-    display: grid !important;
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    gap: 12px !important;
-    width: 100%;
-    box-sizing: border-box;
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 12px !important;
+  width: 100%;
+  box-sizing: border-box;
 }
 
 .lab-test-option {
-    display: flex !important;
-    flex-direction: row !important;
-    align-items: center !important;
-    justify-content: flex-start !important;
-    gap: 12px !important;
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 12px !important;
 
-    width: 100%;
-    min-width: 0;
-    min-height: 65px;
-    box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: 65px;
+  box-sizing: border-box;
 
-    padding: 16px 18px !important;
-    border: 1px solid #d8e2e8;
-    border-radius: 9px;
-    background: #ffffff;
+  padding: 16px 18px !important;
+  border: 1px solid #d8e2e8;
+  border-radius: 9px;
+  background: #ffffff;
 
-    text-align: left !important;
-    cursor: pointer;
+  text-align: left !important;
+  cursor: pointer;
 }
 
 /* Checkbox positioning */
 .lab-test-option input[type="checkbox"] {
-    position: static !important;
-    display: inline-block !important;
+  position: static !important;
+  display: inline-block !important;
 
-    flex: 0 0 18px !important;
-    width: 18px !important;
-    height: 18px !important;
-    min-width: 18px;
+  flex: 0 0 18px !important;
+  width: 18px !important;
+  height: 18px !important;
+  min-width: 18px;
 
-    margin: 0 !important;
-    padding: 0 !important;
-    cursor: pointer;
+  margin: 0 !important;
+  padding: 0 !important;
+  cursor: pointer;
 }
 
 /* Test name */
 .lab-test-option span {
-    display: block;
-    flex: 1;
-    min-width: 0;
+  display: block;
+  flex: 1;
+  min-width: 0;
 
-    color: #173f4d;
-    font-size: 14px;
-    font-weight: 600;
-    line-height: 1.5;
+  color: #173f4d;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
 
-    text-align: left !important;
-    overflow-wrap: break-word;
+  text-align: left !important;
+  overflow-wrap: break-word;
 }
 
 /* Hover effect */
 .lab-test-option:hover {
-    border-color: #078b8c;
-    background: #f0fafa;
+  border-color: #078b8c;
+  background: #f0fafa;
 }
 
 /* Selected test */
 .lab-test-option:has(input:checked) {
-    border-color: #078b8c;
-    background: #eaf7f6;
+  border-color: #078b8c;
+  background: #eaf7f6;
 }
 
 /* Priority and clinical notes */
 .lab-order-fields {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-    gap: 18px;
-    width: 100%;
-    box-sizing: border-box;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: 18px;
+  width: 100%;
+  box-sizing: border-box;
 }
 
 /* Tablet and mobile */
 @media (max-width: 768px) {
-    .lab-test-grid {
-        grid-template-columns: 1fr !important;
-    }
+  .lab-test-grid {
+    grid-template-columns: 1fr !important;
+  }
 
-    .lab-order-fields {
-        grid-template-columns: 1fr;
-    }
+  .lab-order-fields {
+    grid-template-columns: 1fr;
+  }
 }
 
 @media (max-width: 480px) {
-    .lab-test-option {
-        min-height: 58px;
-        padding: 12px !important;
-    }
+  .lab-test-option {
+    min-height: 58px;
+    padding: 12px !important;
+  }
 
-    .lab-test-option span {
-        font-size: 13px;
-    }
+  .lab-test-option span {
+    font-size: 13px;
+  }
 }
 
 /* =========================================
@@ -859,146 +850,619 @@
 ========================================= */
 
 .doctor-lab-history {
-    margin-top: 25px;
-    padding: 24px;
-    width: 100%;
-    box-sizing: border-box;
+  margin-top: 25px;
+  padding: 24px;
+  width: 100%;
+  box-sizing: border-box;
 }
 
 .lab-history-heading {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 15px;
-    margin-bottom: 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 22px;
 }
 
 .lab-history-heading h3 {
-    color: #173f4d;
-    font-size: 19px;
-    margin: 0 0 7px;
+  color: #173f4d;
+  font-size: 19px;
+  margin: 0 0 7px;
 }
 
 .lab-history-heading h3 i {
-    color: #078b8c;
-    margin-right: 8px;
+  color: #078b8c;
+  margin-right: 8px;
 }
 
 .lab-history-heading p {
-    color: #82919a;
-    font-size: 13px;
-    margin: 0;
+  color: #82919a;
+  font-size: 13px;
+  margin: 0;
 }
 
 .lab-history-count {
-    background: #e8f6f5;
-    color: #078b8c;
-    padding: 8px 13px;
-    border-radius: 20px;
-    font-size: 12px;
-    font-weight: 600;
-    white-space: nowrap;
+  background: #e8f6f5;
+  color: #078b8c;
+  padding: 8px 13px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
 }
 
 .lab-history-toolbar {
-    display: flex;
-    gap: 12px;
-    margin-bottom: 18px;
+  display: flex;
+  gap: 12px;
+  margin-bottom: 18px;
 }
 
 .lab-history-toolbar input,
 .lab-history-toolbar select {
-    min-height: 42px;
-    padding: 10px 13px;
-    border: 1px solid #d8e2e8;
-    border-radius: 7px;
-    outline: none;
-    background: #fff;
-    color: #173f4d;
-    font-size: 13px;
+  min-height: 42px;
+  padding: 10px 13px;
+  border: 1px solid #d8e2e8;
+  border-radius: 7px;
+  outline: none;
+  background: #fff;
+  color: #173f4d;
+  font-size: 13px;
 }
 
 .lab-history-toolbar input {
-    flex: 1;
-    min-width: 0;
+  flex: 1;
+  min-width: 0;
 }
 
 .lab-history-toolbar select {
-    min-width: 170px;
+  min-width: 170px;
 }
 
 .lab-history-toolbar input:focus,
 .lab-history-toolbar select:focus {
-    border-color: #078b8c;
+  border-color: #078b8c;
 }
 
 .doctor-lab-history-table {
-    width: 100%;
-    min-width: 750px;
+  width: 100%;
+  min-width: 750px;
 }
 
 .doctor-lab-history-table th {
-    white-space: nowrap;
+  white-space: nowrap;
 }
 
 .doctor-lab-history-table td {
-    vertical-align: middle;
+  vertical-align: middle;
 }
 
 .doctor-lab-status {
-    display: inline-block;
-    padding: 6px 10px;
-    border-radius: 20px;
-    font-size: 11px;
-    font-weight: 600;
-    white-space: nowrap;
+  display: inline-block;
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
 }
 
 .doctor-lab-status.awaiting {
-    background: #fff3dc;
-    color: #b7791f;
+  background: #fff3dc;
+  color: #b7791f;
 }
 
 .doctor-lab-status.collected {
-    background: #e3f2fd;
-    color: #1976d2;
+  background: #e3f2fd;
+  color: #1976d2;
 }
 
 .doctor-lab-status.processing {
-    background: #f0e8ff;
-    color: #7542b8;
+  background: #f0e8ff;
+  color: #7542b8;
 }
 
 .doctor-lab-status.completed {
-    background: #e2f5e9;
-    color: #21834a;
+  background: #e2f5e9;
+  color: #21834a;
 }
 
 .doctor-lab-status.cancelled {
-    background: #fde8e8;
-    color: #c0392b;
+  background: #fde8e8;
+  color: #c0392b;
 }
 
 .doctor-lab-status.neutral {
-    background: #edf0f2;
-    color: #65737b;
+  background: #edf0f2;
+  color: #65737b;
 }
 
 @media (max-width: 650px) {
-    .lab-history-heading {
-        align-items: flex-start;
-        flex-direction: column;
-    }
+  .lab-history-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
 
-    .lab-history-toolbar {
-        flex-direction: column;
-    }
+  .lab-history-toolbar {
+    flex-direction: column;
+  }
 
-    .lab-history-toolbar select {
-        width: 100%;
-    }
+  .lab-history-toolbar select {
+    width: 100%;
+  }
 
-    .doctor-lab-history {
-        padding: 16px;
-    }
+  .doctor-lab-history {
+    padding: 16px;
+  }
+}
+/* ==========================================
+   CONSULTATION PAGE FILTERS
+========================================== */
+
+.consultation-toolbar {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 15px;
+  width: 100%;
+  margin: 20px 0;
+}
+
+.consultation-toolbar .medical-search {
+  flex: 1;
+  min-width: 250px;
+  max-width: none;
+  margin: 0;
+}
+
+.consultation-filter-group {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.consultation-filter-group .form-group,
+.consultation-custom-range .form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.consultation-filter-group label,
+.consultation-custom-range label {
+  color: #475569;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.consultation-filter-group select,
+.consultation-custom-range input {
+  min-width: 155px;
+  height: 43px;
+  padding: 10px 12px;
+  border: 1px solid #dce5e9;
+  border-radius: 7px;
+  background: #fff;
+  color: #173f4d;
+  font-size: 13px;
+  outline: none;
+}
+
+.consultation-filter-group select:focus,
+.consultation-custom-range input:focus {
+  border-color: #078b8c;
+  box-shadow: 0 0 0 2px rgba(7, 139, 140, 0.08);
+}
+
+.consultation-custom-range {
+  display: none;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 12px;
+  width: 100%;
+  padding-top: 5px;
+}
+
+.consultation-custom-range.active {
+  display: flex;
+}
+
+.medical-filter-btn,
+.medical-clear-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 43px;
+  padding: 10px 16px;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.medical-filter-btn {
+  border: none;
+  background: #078b8c;
+  color: #fff;
+}
+
+.medical-filter-btn:hover {
+  background: #066f70;
+}
+
+.medical-clear-btn {
+  border: 1px solid #dce5e9;
+  background: #fff;
+  color: #475569;
+}
+
+.medical-clear-btn:hover {
+  background: #f1f5f9;
+}
+
+@media (max-width: 768px) {
+  .consultation-toolbar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .consultation-filter-group {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+
+  .consultation-filter-group .form-group {
+    flex: 1;
+  }
+
+  .consultation-filter-group select {
+    width: 100%;
+  }
+
+  .consultation-custom-range {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .consultation-custom-range .form-group,
+  .consultation-custom-range input,
+  .consultation-custom-range button {
+    width: 100%;
+  }
+}
+
+/* ==========================================
+   COMPACT HISTORY SEARCH + DATE FILTER ROW
+   Lab / Radiology / Patient Medical History
+========================================== */
+
+/* Lab and radiology: search | date range | status */
+.doctor-history-toolbar {
+  display: grid !important;
+  grid-template-columns: minmax(260px, 1fr) 175px 170px;
+  align-items: end;
+  gap: 12px;
+  width: 100%;
+}
+
+.doctor-history-toolbar > input[type="search"] {
+  grid-column: 1;
+  width: 100%;
+  min-width: 0;
+  max-width: none;
+}
+
+.doctor-history-toolbar > select {
+  grid-column: 3;
+  width: 100%;
+  min-width: 0;
+}
+
+.doctor-history-toolbar > .doctor-history-date-range {
+  grid-column: 2;
+  grid-row: 1;
+  display: flex;
+  align-items: end;
+  min-width: 0;
+}
+
+.doctor-history-date-range > .form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+}
+
+.doctor-history-date-range label {
+  color: #475569;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.doctor-history-date-range select,
+.doctor-history-date-range input {
+  width: 100%;
+  min-width: 0;
+  height: 42px;
+  box-sizing: border-box;
+}
+
+/* Custom date inputs appear on a separate row when selected */
+.doctor-history-toolbar .doctor-history-custom-range {
+  grid-column: 1 / -1;
+  display: none;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: 12px;
+  min-width: 0;
+}
+
+.doctor-history-toolbar .doctor-history-custom-range.active {
+  display: flex;
+}
+
+.doctor-history-custom-range .form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 150px;
+}
+
+.doctor-history-custom-range button {
+  min-height: 42px;
+}
+
+/* Patient Medical History: search | date range + reset */
+.consultation-toolbar {
+  display: grid !important;
+  grid-template-columns: minmax(260px, 1fr) auto;
+  align-items: end;
+  gap: 12px;
+}
+
+.consultation-toolbar > .medical-search {
+  grid-column: 1;
+  width: 100%;
+  min-width: 0;
+  max-width: none;
+  margin: 0;
+}
+
+.consultation-toolbar > .consultation-filter-group {
+  grid-column: 2;
+  display: flex;
+  align-items: end;
+  justify-content: flex-end;
+  gap: 10px;
+  min-width: 0;
+}
+
+.consultation-filter-group .form-group {
+  min-width: 175px;
+  margin: 0;
+}
+
+.consultation-filter-group select {
+  width: 100%;
+  min-width: 0;
+  height: 42px;
+  box-sizing: border-box;
+}
+
+.consultation-toolbar > .consultation-custom-range {
+  grid-column: 1 / -1;
+  width: 100%;
+  padding-top: 2px;
+}
+
+/* Tablet and mobile: stack controls cleanly */
+@media (max-width: 900px) {
+  .doctor-history-toolbar {
+    grid-template-columns: minmax(0, 1fr) 170px;
+  }
+
+  .doctor-history-toolbar > input[type="search"] {
+    grid-column: 1;
+  }
+
+  .doctor-history-toolbar > .doctor-history-date-range {
+    grid-column: 2;
+  }
+
+  .doctor-history-toolbar > select {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    width: 100%;
+  }
+
+  .consultation-toolbar {
+    grid-template-columns: minmax(0, 1fr) 175px;
+  }
+
+  .consultation-toolbar > .medical-search {
+    grid-column: 1;
+  }
+
+  .consultation-toolbar > .consultation-filter-group {
+    grid-column: 2;
+  }
+}
+
+@media (max-width: 650px) {
+  .doctor-history-toolbar,
+  .consultation-toolbar {
+    display: flex !important;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .doctor-history-toolbar > input[type="search"],
+  .doctor-history-toolbar > select,
+  .doctor-history-toolbar > .doctor-history-date-range,
+  .consultation-toolbar > .medical-search,
+  .consultation-toolbar > .consultation-filter-group {
+    width: 100%;
+    max-width: none;
+  }
+
+  .doctor-history-toolbar > .doctor-history-date-range,
+  .doctor-history-toolbar > select {
+    grid-column: auto;
+  }
+
+  .consultation-toolbar > .consultation-filter-group {
+    justify-content: stretch;
+  }
+
+  .consultation-filter-group .form-group {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .consultation-toolbar > .consultation-custom-range,
+  .doctor-history-toolbar .doctor-history-custom-range {
+    width: 100%;
+  }
+
+  .consultation-custom-range .form-group,
+  .consultation-custom-range input,
+  .consultation-custom-range button,
+  .doctor-history-custom-range .form-group,
+  .doctor-history-custom-range input,
+  .doctor-history-custom-range button {
+    width: 100%;
+  }
+}
+
+/* ==========================================
+   LAB + RADIOLOGY CUSTOM DATE RANGE ROW
+   Mirrors the Patient Medical History layout
+========================================== */
+
+.doctor-history-toolbar {
+  display: grid !important;
+  grid-template-columns: minmax(260px, 1fr) 175px 170px;
+  align-items: end;
+  gap: 12px;
+}
+
+.doctor-history-toolbar > input[type="search"] {
+  grid-column: 1;
+  grid-row: 1;
+  width: 100%;
+  min-width: 0;
+}
+
+.doctor-history-toolbar > .doctor-history-date-range {
+  grid-column: 2;
+  grid-row: 1;
+  display: block;
+  min-width: 0;
+}
+
+.doctor-history-toolbar > select {
+  grid-column: 3;
+  grid-row: 1;
+  width: 100%;
+  min-width: 0;
+}
+
+.doctor-history-date-range .form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  width: 100%;
+  margin: 0;
+}
+
+.doctor-history-date-range label,
+.doctor-history-custom-range label {
+  color: #475569;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.doctor-history-date-range select,
+.doctor-history-custom-range input {
+  width: 100%;
+  min-width: 0;
+  height: 42px;
+  box-sizing: border-box;
+}
+
+/* Hidden until Custom Range is selected; then shown below toolbar */
+.doctor-history-toolbar > .doctor-history-custom-range {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  display: none;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: 12px;
+  width: 100%;
+  margin-top: 2px;
+}
+
+.doctor-history-toolbar > .doctor-history-custom-range.active {
+  display: flex;
+}
+
+.doctor-history-custom-range .form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 160px;
+  margin: 0;
+}
+
+.doctor-history-custom-range button {
+  min-height: 42px;
+  align-self: flex-end;
+}
+
+@media (max-width: 900px) {
+  .doctor-history-toolbar {
+    grid-template-columns: minmax(0, 1fr) 170px;
+  }
+
+  .doctor-history-toolbar > input[type="search"] {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .doctor-history-toolbar > .doctor-history-date-range {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .doctor-history-toolbar > select {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  .doctor-history-toolbar > .doctor-history-custom-range {
+    grid-row: 3;
+  }
+}
+
+@media (max-width: 650px) {
+  .doctor-history-toolbar {
+    display: flex !important;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .doctor-history-toolbar > input[type="search"],
+  .doctor-history-toolbar > select,
+  .doctor-history-toolbar > .doctor-history-date-range,
+  .doctor-history-toolbar > .doctor-history-custom-range {
+    width: 100%;
+  }
+
+  .doctor-history-custom-range .form-group,
+  .doctor-history-custom-range input,
+  .doctor-history-custom-range button {
+    width: 100%;
+  }
 }

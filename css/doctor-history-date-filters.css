@@ -1,63 +1,123 @@
 /* SemasaCare Doctor Medical Records - Lab/Radiology date filters */
 .doctor-history-toolbar {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
 }
 
-.doctor-history-toolbar>input[type="search"] {
-    flex: 1 1 260px;
-    min-width: 220px;
+.doctor-history-toolbar > input[type="search"] {
+  flex: 1 1 260px;
+  min-width: 220px;
 }
 
 .doctor-history-date-range {
-    display: flex;
-    flex: 1 1 100%;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 8px;
-    padding-top: 4px;
+  display: flex;
+  flex: 1 1 100%;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding-top: 4px;
 }
 
 .doctor-history-date-range label {
-    color: #526273;
-    font-size: 13px;
-    font-weight: 600;
+  color: #526273;
+  font-size: 13px;
+  font-weight: 600;
 }
 
 .doctor-history-date-range input[type="date"] {
-    min-width: 145px;
-    min-height: 40px;
-    padding: 8px 10px;
-    border: 1px solid #d5e0e9;
-    border-radius: 7px;
-    background: #fff;
-    color: #173b50;
-    font: inherit;
+  min-width: 145px;
+  min-height: 40px;
+  padding: 8px 10px;
+  border: 1px solid #d5e0e9;
+  border-radius: 7px;
+  background: #fff;
+  color: #173b50;
+  font: inherit;
 }
 
 .doctor-history-clear-btn {
-    min-height: 40px;
-    padding: 8px 13px;
-    border: 1px solid #d5e0e9;
-    border-radius: 7px;
-    background: #f5f7fa;
-    color: #34495e;
-    font-weight: 600;
-    cursor: pointer;
+  min-height: 40px;
+  padding: 8px 13px;
+  border: 1px solid #d5e0e9;
+  border-radius: 7px;
+  background: #f5f7fa;
+  color: #34495e;
+  font-weight: 600;
+  cursor: pointer;
 }
 
 .doctor-history-clear-btn:hover {
-    background: #e9eef4;
+  background: #e9eef4;
 }
 
 @media (max-width: 650px) {
-    .doctor-history-date-range {
-        align-items: stretch;
-    }
+  .doctor-history-date-range {
+    align-items: stretch;
+  }
 
-    .doctor-history-date-range input[type="date"] {
-        flex: 1 1 140px;
-    }
+  .doctor-history-date-range input[type="date"] {
+    flex: 1 1 140px;
+  }
+}
+/* ==========================================
+   LAB & RADIOLOGY DATE RANGE FILTERS
+========================================== */
+
+.doctor-history-date-range {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 12px;
+  width: 100%;
+}
+
+.doctor-history-date-range .form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.doctor-history-date-range label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #475569;
+}
+
+.doctor-history-date-range select,
+.doctor-history-date-range input {
+  height: 42px;
+  min-width: 155px;
+  padding: 9px 12px;
+  border: 1px solid #d8e2e8;
+  border-radius: 7px;
+  background: #fff;
+  color: #173f4d;
+  outline: none;
+}
+
+.doctor-history-custom-range {
+  display: none;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.doctor-history-custom-range.active {
+  display: flex;
+}
+
+@media (max-width: 768px) {
+  .doctor-history-date-range,
+  .doctor-history-custom-range {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .doctor-history-date-range select,
+  .doctor-history-date-range input,
+  .doctor-history-custom-range button {
+    width: 100%;
+  }
 }
