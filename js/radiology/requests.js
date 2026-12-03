@@ -19,8 +19,10 @@ document.addEventListener("DOMContentLoaded", () => {
         search: document.getElementById("requestSearch"),
         statusFilter: document.getElementById("statusFilter"),
         priorityFilter: document.getElementById("priorityFilter"),
+        dateRange: document.getElementById("requestDateRange"),
         dateFrom: document.getElementById("requestDateFrom"),
         dateTo: document.getElementById("requestDateTo"),
+        applyDateFilter: document.getElementById("applyRequestDateFilter"),
         clearDateFilter: document.getElementById("clearRequestDateFilter"),
         refreshButton: document.getElementById("refreshRequests"),
 
@@ -344,6 +346,61 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     /* -------------------------------------
+       DATE RANGE CONTROLS
+    ------------------------------------- */
+
+    function toLocalDateKey(date) {
+        const year = date.getFullYear();
+        const month = String(date.getMonth() + 1).padStart(2, "0");
+        const day = String(date.getDate()).padStart(2, "0");
+        return `${year}-${month}-${day}`;
+    }
+
+    function setDateRange(range) {
+        if (!elements.dateFrom || !elements.dateTo) return;
+
+        const today = new Date();
+        const end = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+        let start = new Date(end);
+
+        switch (range) {
+            case "today":
+                break;
+            case "last7":
+                start.setDate(start.getDate() - 6);
+                break;
+            case "thisMonth":
+                start = new Date(end.getFullYear(), end.getMonth(), 1);
+                break;
+            case "lastMonth":
+                start = new Date(end.getFullYear(), end.getMonth() - 1, 1);
+                end.setDate(0);
+                break;
+            case "all":
+                elements.dateFrom.value = "";
+                elements.dateTo.value = "";
+                return;
+            case "custom":
+                return;
+            default:
+                break;
+        }
+
+        elements.dateFrom.value = toLocalDateKey(start);
+        elements.dateTo.value = toLocalDateKey(end);
+    }
+
+    function applyDateRange() {
+        const from = elements.dateFrom?.value || "";
+        const to = elements.dateTo?.value || "";
+        if (from && to && from > to) {
+            window.alert("The From date cannot be later than the To date.");
+            return;
+        }
+        renderRequests();
+    }
+
+    /* -------------------------------------
        FILTER REQUESTS
     ------------------------------------- */
 
@@ -633,12 +690,16 @@ document.addEventListener("DOMContentLoaded", () => {
     elements.search?.addEventListener("input", renderRequests);
     elements.statusFilter?.addEventListener("change", renderRequests);
     elements.priorityFilter?.addEventListener("change", renderRequests);
-    elements.dateFrom?.addEventListener("change", renderRequests);
-    elements.dateTo?.addEventListener("change", renderRequests);
+    elements.dateRange?.addEventListener("change", () => {
+        setDateRange(elements.dateRange.value);
+        if (elements.dateRange.value !== "custom") renderRequests();
+    });
+
+    elements.applyDateFilter?.addEventListener("click", applyDateRange);
 
     elements.clearDateFilter?.addEventListener("click", () => {
-        if (elements.dateFrom) elements.dateFrom.value = "";
-        if (elements.dateTo) elements.dateTo.value = "";
+        if (elements.dateRange) elements.dateRange.value = "today";
+        setDateRange("today");
         renderRequests();
     });
 
@@ -710,6 +771,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
     function initializeRequestsPage() {
         displayDashboardDate();
+        if (elements.dateRange) elements.dateRange.value = "today";
+        setDateRange("today");
         loadRequests();
     }
 

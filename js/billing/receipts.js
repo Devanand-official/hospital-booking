@@ -26,6 +26,9 @@
     const paymentId = payment => String(payment.paymentId || payment.id || "—");
     const invoiceId = payment => String(payment.invoiceId || "—");
     const paymentDate = payment => payment.paymentDate || payment.createdAt || "";
+    const localDayKey = value => { if (!value) return ""; const raw = String(value); if (/^\d{4}-\d{2}-\d{2}$/.test(raw)) return raw; const d = new Date(raw); return Number.isNaN(d.getTime()) ? "" : `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
+    const todayKey = localDayKey(new Date());
+    const todaysPayments = () => payments.filter(payment => localDayKey(paymentDate(payment)) === todayKey);
     const formatDate = value => {
         if (!value) return "—";
         const date = new Date(value);
@@ -49,9 +52,10 @@
     }
 
     function renderStats() {
-        const total = payments.reduce((sum, item) => sum + (Number(item.amount) || 0), 0);
-        const latest = [...payments].sort((a, b) => new Date(paymentDate(b) || 0) - new Date(paymentDate(a) || 0))[0];
-        $("receiptCount").textContent = String(payments.length);
+        const todayPayments = todaysPayments();
+        const total = todayPayments.reduce((sum, item) => sum + (Number(item.amount) || 0), 0);
+        const latest = [...todayPayments].sort((a, b) => new Date(paymentDate(b) || 0) - new Date(paymentDate(a) || 0))[0];
+        $("receiptCount").textContent = String(todayPayments.length);
         $("receiptTotal").textContent = money(total);
         $("latestReceipt").textContent = latest ? paymentId(latest) : "—";
     }
@@ -60,7 +64,7 @@
         const search = $("receiptSearch").value.trim().toLowerCase();
         const method = $("receiptMethodFilter").value;
         const date = $("receiptDateFilter").value;
-        const filtered = payments.filter(payment => {
+        const filtered = todaysPayments().filter(payment => {
             const haystack = [paymentId(payment), invoiceId(payment), payment.patientName, payment.patientId, payment.referenceNumber].join(" ").toLowerCase();
             const paymentDay = String(paymentDate(payment)).slice(0, 10);
             return (!search || haystack.includes(search)) &&
@@ -70,7 +74,7 @@
 
         const body = $("receiptsTableBody");
         if (!filtered.length) {
-            body.innerHTML = `<tr><td colspan="7" class="empty-message">${payments.length ? "No receipts match your filters." : "No payment receipts found. Record a payment first."}</td></tr>`;
+            body.innerHTML = `<tr><td colspan="7" class="empty-message">${todaysPayments().length ? "No receipts match your filters." : "No receipts generated today. Record a payment first."}</td></tr>`;
             return;
         }
         body.innerHTML = filtered.map(payment => `<tr>
@@ -185,5 +189,6 @@
     });
 
     updateProfile();
+    $("receiptDateFilter").value = todayKey;
     loadData();
 })();

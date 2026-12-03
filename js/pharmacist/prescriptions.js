@@ -46,6 +46,12 @@ document.addEventListener("DOMContentLoaded", function () {
   const INVOICES_KEY = "semasacareInvoices";
 
   const tableBody = document.getElementById("prescriptionsTableBody");
+  const prescriptionDateRange = document.getElementById("prescriptionDateRange");
+  const customRangePanel = document.getElementById("prescriptionCustomRange");
+  const dateFromInput = document.getElementById("prescriptionDateFrom");
+  const dateToInput = document.getElementById("prescriptionDateTo");
+  const applyDateFilterBtn = document.getElementById("filterPrescriptionsBtn");
+  const resetFiltersBtn = document.getElementById("clearPrescriptionFiltersBtn");
   const detailsSection = document.getElementById("prescriptionDetails");
   const infoContainer = document.getElementById("prescriptionInfo");
   const medicineContainer = document.getElementById("dispensingMedicineList");
@@ -128,6 +134,65 @@ document.addEventListener("DOMContentLoaded", function () {
       date.getFullYear(),
       String(date.getMonth() + 1).padStart(2, "0"),
       String(date.getDate()).padStart(2, "0"),
+    ].join("-");
+  }
+
+  function shiftDateKey(dateKey, days) {
+    const [year, month, day] = dateKey.split("-").map(Number);
+    const date = new Date(year, month - 1, day);
+    date.setDate(date.getDate() + days);
+    return [
+      date.getFullYear(),
+      String(date.getMonth() + 1).padStart(2, "0"),
+      String(date.getDate()).padStart(2, "0"),
+    ].join("-");
+  }
+
+  function getPrescriptionDateRange(rangeType) {
+    const today = getLocalDate();
+    const current = new Date();
+    let from = "";
+    let to = today;
+
+    if (rangeType === "today") {
+      from = today;
+    } else if (rangeType === "last7") {
+      from = shiftDateKey(today, -6);
+    } else if (rangeType === "thisMonth") {
+      from = `${today.slice(0, 7)}-01`;
+    } else if (rangeType === "lastMonth") {
+      const firstOfThisMonth = new Date(current.getFullYear(), current.getMonth(), 1);
+      const lastOfPreviousMonth = new Date(firstOfThisMonth);
+      lastOfPreviousMonth.setDate(0);
+      from = `${lastOfPreviousMonth.getFullYear()}-${String(lastOfPreviousMonth.getMonth() + 1).padStart(2, "0")}-01`;
+      to = [
+        lastOfPreviousMonth.getFullYear(),
+        String(lastOfPreviousMonth.getMonth() + 1).padStart(2, "0"),
+        String(lastOfPreviousMonth.getDate()).padStart(2, "0"),
+      ].join("-");
+    } else if (rangeType === "custom") {
+      from = dateFromInput?.value || "";
+      to = dateToInput?.value || "";
+    } else if (rangeType === "all") {
+      from = "";
+      to = "";
+    }
+
+    return { from, to };
+  }
+
+  function normalizePrescriptionDate(value) {
+    if (!value) return "";
+    const text = String(value);
+    const isoMatch = text.match(/^(\\d{4}-\\d{2}-\\d{2})/);
+    if (isoMatch) return isoMatch[1];
+
+    const parsed = new Date(value);
+    if (Number.isNaN(parsed.getTime())) return "";
+    return [
+      parsed.getFullYear(),
+      String(parsed.getMonth() + 1).padStart(2, "0"),
+      String(parsed.getDate()).padStart(2, "0"),
     ].join("-");
   }
 
@@ -228,7 +293,7 @@ document.addEventListener("DOMContentLoaded", function () {
     return Math.max(
       0,
       getPaidQuantity(prescriptionId, line, lineIndex) -
-        getDispensedQuantity(line),
+      getDispensedQuantity(line),
     );
   }
 
@@ -327,9 +392,7 @@ document.addEventListener("DOMContentLoaded", function () {
   // 5. STATISTICS
   // =====================================
 
-  function updateStatistics() {
-    const prescriptions = getPrescriptions();
-
+  function updateStatistics(prescriptions = getPrescriptions()) {
     const pending = prescriptions.filter(
       (item) => getPrescriptionStatus(item) === "pending",
     ).length;
@@ -343,7 +406,6 @@ document.addEventListener("DOMContentLoaded", function () {
     ).length;
 
     document.getElementById("totalRx").textContent = prescriptions.length;
-
     document.getElementById("pendingRx").textContent = pending;
     document.getElementById("partialRx").textContent = partial;
     document.getElementById("dispensedRx").textContent = dispensed;
@@ -362,8 +424,22 @@ document.addEventListener("DOMContentLoaded", function () {
       .toLowerCase();
 
     const statusFilter = document.getElementById("statusFilter").value;
+    const rangeType = prescriptionDateRange?.value || "today";
+    const range = getPrescriptionDateRange(rangeType);
 
-    const filtered = prescriptions
+    const dateFiltered = prescriptions.filter((prescription) => {
+      const date = normalizePrescriptionDate(
+        prescription.prescriptionDate || prescription.createdAt,
+      );
+      if (range.from && (!date || date < range.from)) return false;
+      if (range.to && (!date || date > range.to)) return false;
+      return true;
+    });
+
+    // Summary cards follow the selected date range, not the search text.
+    updateStatistics(dateFiltered);
+
+    const filtered = dateFiltered
       .filter((prescription) => {
         const searchContent = [
           prescription.id,
@@ -376,21 +452,19 @@ document.addEventListener("DOMContentLoaded", function () {
           .toLowerCase();
 
         const matchesSearch = searchContent.includes(searchText);
-
         const status = getPrescriptionStatus(prescription);
-
         const matchesStatus = statusFilter === "all" || status === statusFilter;
 
         return matchesSearch && matchesStatus;
       })
       .sort((a, b) =>
-        String(b.prescriptionDate || "").localeCompare(
-          String(a.prescriptionDate || ""),
+        normalizePrescriptionDate(b.prescriptionDate || b.createdAt).localeCompare(
+          normalizePrescriptionDate(a.prescriptionDate || a.createdAt),
         ),
       );
 
     document.getElementById("prescriptionCount").textContent =
-      `Showing ${filtered.length} of ${prescriptions.length} prescriptions`;
+      `Showing ${filtered.length} of ${dateFiltered.length} prescriptions in selected date range`;
 
     tableBody.replaceChildren();
 
@@ -454,7 +528,6 @@ document.addEventListener("DOMContentLoaded", function () {
       });
     }
 
-    updateStatistics();
   }
 
   // =====================================
@@ -994,6 +1067,39 @@ document.addEventListener("DOMContentLoaded", function () {
     .getElementById("statusFilter")
     .addEventListener("change", displayPrescriptions);
 
+  prescriptionDateRange?.addEventListener("change", function () {
+    const isCustom = prescriptionDateRange.value === "custom";
+    if (customRangePanel) customRangePanel.hidden = !isCustom;
+    if (!isCustom) displayPrescriptions();
+  });
+
+  applyDateFilterBtn?.addEventListener("click", function () {
+    const from = dateFromInput?.value || "";
+    const to = dateToInput?.value || "";
+
+    if (!from || !to) {
+      alert("Please select both From Date and To Date.");
+      return;
+    }
+
+    if (from > to) {
+      alert("From Date cannot be later than To Date.");
+      return;
+    }
+
+    displayPrescriptions();
+  });
+
+  resetFiltersBtn?.addEventListener("click", function () {
+    if (prescriptionDateRange) prescriptionDateRange.value = "today";
+    if (dateFromInput) dateFromInput.value = "";
+    if (dateToInput) dateToInput.value = "";
+    if (customRangePanel) customRangePanel.hidden = true;
+    document.getElementById("searchPrescriptions").value = "";
+    document.getElementById("statusFilter").value = "all";
+    displayPrescriptions();
+  });
+
   // =====================================
   // 13. CLOSE DETAILS
   // =====================================
@@ -1048,6 +1154,7 @@ document.addEventListener("DOMContentLoaded", function () {
   // =====================================
 
   detailsSection.style.display = "none";
+  if (customRangePanel) customRangePanel.hidden = true;
 
   displayPrescriptions();
 });

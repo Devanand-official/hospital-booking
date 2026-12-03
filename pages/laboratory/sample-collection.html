@@ -13,7 +13,91 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
     <script src="../../js/auth.js" defer></script>
+    <script src="../../js/laboratory/lab-date-filter.js" defer></script>
     <script src="../../js/laboratory/sample-collection.js" defer></script>
+    <style>
+        .lab-date-filter {
+            display: flex;
+            align-items: end;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin: 16px 0 20px;
+            padding: 14px 16px;
+            background: #fff;
+            border: 1px solid #e5edf0;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(20, 55, 70, .04)
+        }
+
+        .lab-date-filter-main,
+        .lab-date-custom {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px
+        }
+
+        .lab-date-filter label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #425866;
+            font-size: 13px;
+            font-weight: 600
+        }
+
+        .lab-date-filter select,
+        .lab-date-filter input {
+            height: 40px;
+            min-width: 155px;
+            padding: 0 11px;
+            border: 1px solid #d5e0e5;
+            border-radius: 8px;
+            background: #fff;
+            color: #203b49;
+            font: inherit
+        }
+
+        .lab-date-filter button {
+            height: 40px;
+            padding: 0 15px;
+            border: 0;
+            border-radius: 8px;
+            background: #078b88;
+            color: #fff;
+            font-weight: 600;
+            cursor: pointer
+        }
+
+        .lab-date-filter .lab-date-reset {
+            background: #edf4f5;
+            color: #36515e
+        }
+
+        .lab-date-custom[hidden] {
+            display: none !important
+        }
+
+        @media(max-width:650px) {
+
+            .lab-date-filter,
+            .lab-date-filter-main,
+            .lab-date-custom {
+                align-items: stretch;
+                flex-direction: column
+            }
+
+            .lab-date-filter select,
+            .lab-date-filter input,
+            .lab-date-filter button {
+                width: 100%
+            }
+
+            .lab-date-filter label {
+                justify-content: space-between
+            }
+        }
+    </style>
 </head>
 
 <body>
@@ -128,6 +212,26 @@
                     </div>
                 </div>
 
+                <div class="lab-date-filter" id="labDateFilter">
+                    <div class="lab-date-filter-main">
+                        <label for="labDateRange"><i class="fas fa-calendar-days"></i> Date Range</label>
+                        <select id="labDateRange" aria-label="Filter records by date">
+                            <option value="today" selected>Today</option>
+                            <option value="last7">Last 7 Days</option>
+                            <option value="thisMonth">This Month</option>
+                            <option value="lastMonth">Last Month</option>
+                            <option value="custom">Custom Range</option>
+                            <option value="all">All Time</option>
+                        </select>
+                    </div>
+                    <div class="lab-date-custom" hidden>
+                        <label>From <input type="date" id="labDateFrom"></label>
+                        <label>To <input type="date" id="labDateTo"></label>
+                        <button type="button" id="labDateApply">Apply</button>
+                    </div>
+                    <button type="button" class="lab-date-reset" id="labDateReset">Reset</button>
+                </div>
+
                 <!-- STATISTICS -->
                 <div class="lab-sample-stats">
 
@@ -158,7 +262,7 @@
                             <i class="fas fa-calendar-day"></i>
                         </div>
                         <div>
-                            <p>Collected Today</p>
+                            <p>Samples in Selected Range</p>
                             <h2 id="todaySamplesCount">0</h2>
                             <span>Today's collections</span>
                         </div>

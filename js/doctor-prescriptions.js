@@ -740,6 +740,122 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
+
+  // =====================================
+  // CONSULTATION -> PRESCRIPTION HANDOFF
+  // =====================================
+
+  function applyConsultationHandoff() {
+    const handoffKey = "semasacarePendingPrescription";
+    let handoff = null;
+
+    try {
+      handoff = JSON.parse(sessionStorage.getItem(handoffKey) || "null");
+    } catch (error) {
+      console.error("Unable to read consultation handoff:", error);
+      sessionStorage.removeItem(handoffKey);
+      return;
+    }
+
+    if (!handoff || typeof handoff !== "object") return;
+
+    // Only accept handoffs created by the currently logged-in doctor.
+    const handoffDoctorId = String(handoff.doctorId || "");
+    const handoffDoctorEmail = String(handoff.doctorEmail || "")
+      .trim()
+      .toLowerCase();
+
+    const belongsToDoctor =
+      (!handoffDoctorId && !handoffDoctorEmail) ||
+      (handoffDoctorId && handoffDoctorId === doctorId) ||
+      (handoffDoctorEmail && handoffDoctorEmail === doctorEmail);
+
+    if (!belongsToDoctor) {
+      console.warn("Consultation handoff belongs to another doctor.");
+      sessionStorage.removeItem(handoffKey);
+      return;
+    }
+
+    const patientId = String(handoff.patientId || handoff.id || "");
+    const patientEmail = String(handoff.patientEmail || handoff.email || "")
+      .trim()
+      .toLowerCase();
+    const patientPhone = String(handoff.patientPhone || handoff.phone || "").trim();
+
+    let patient = assignedPatients.find((item) =>
+      (patientId && String(item.id) === patientId) ||
+      (patientEmail && String(item.email || "").trim().toLowerCase() === patientEmail) ||
+      (patientPhone && String(item.phone || "").trim() === patientPhone)
+    );
+
+    // If the patient is not in the appointment-derived dropdown, add the
+    // verified handoff patient so the doctor does not have to reselect them.
+    if (!patient && (patientId || patientEmail || patientPhone)) {
+      patient = {
+        id: patientId || `CONSULT-${patientEmail || patientPhone}`,
+        name: handoff.patientName || handoff.name || "Patient",
+        email: patientEmail,
+        phone: patientPhone,
+        age: handoff.age || "",
+        gender: handoff.gender || ""
+      };
+
+      assignedPatients.push(patient);
+
+      const option = document.createElement("option");
+      option.value = String(patient.id);
+      option.textContent = `${patient.name} (${patient.id})`;
+      patientSelect.appendChild(option);
+    }
+
+    if (!patient) {
+      alert("Consultation details were received, but the patient could not be identified. Please select the patient manually.");
+      return;
+    }
+
+    openForm();
+    patientSelect.value = String(patient.id);
+
+    prescriptionDate.value = handoff.visitDate || handoff.consultationDate || getLocalDate();
+    diagnosis.value = handoff.diagnosis || "";
+
+    // Keep the consultation context available to the prescriber.
+    // The doctor can edit this field before saving the prescription.
+    const contextParts = [];
+
+    if (handoff.symptoms) {
+      contextParts.push(`Symptoms / Complaints: ${handoff.symptoms}`);
+    }
+
+    if (handoff.treatment) {
+      contextParts.push(`Consultation Treatment / Advice: ${handoff.treatment}`);
+    }
+
+    if (handoff.notes) {
+      contextParts.push(`Doctor's Consultation Notes: ${handoff.notes}`);
+    }
+
+    if (handoff.generalInstructions) {
+      contextParts.push(handoff.generalInstructions);
+    }
+
+    generalInstructions.value = contextParts.join("\n\n");
+
+    const followUpInput = document.getElementById("followUpDate");
+    if (followUpInput && handoff.followUpDate) {
+      followUpInput.value = handoff.followUpDate;
+    }
+
+    document.getElementById("formTitle").textContent = "Create Prescription";
+    prescriptionMessage.textContent =
+      "Consultation details loaded. Review the patient and diagnosis, then add medicines.";
+
+    prescriptionMessage.style.color = "#15803d";
+
+    // Remove the one-time payload only after it has been successfully applied.
+    sessionStorage.removeItem(handoffKey);
+  }
+
   // =====================================
   // 17. CLOSE FORM
   // =====================================
@@ -831,9 +947,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const existingRecord = existingId
       ? prescriptions.find(
-          (item) =>
-            item.id === existingId && String(item.doctorId) === doctorId,
-        )
+        (item) =>
+          item.id === existingId && String(item.doctorId) === doctorId,
+      )
       : null;
 
     if (existingId && !existingRecord) {
@@ -943,12 +1059,12 @@ document.addEventListener("DOMContentLoaded", () => {
       .filter((prescription) => {
         const medicineText = Array.isArray(prescription.medicines)
           ? prescription.medicines
-              .map(
-                (medicine) =>
-                  `${medicine.medicineName || ""} ${medicine.dosage || ""}`,
-              )
-              .join(" ")
-              .toLowerCase()
+            .map(
+              (medicine) =>
+                `${medicine.medicineName || ""} ${medicine.dosage || ""}`,
+            )
+            .join(" ")
+            .toLowerCase()
           : "";
 
         // Search patient, prescription ID, diagnosis and medicine.
@@ -1370,6 +1486,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // =====================================
 
   populatePatients();
+  applyConsultationHandoff();
 
   prescriptionDate.value = getLocalDate();
   prescriptionDate.max = getLocalDate();

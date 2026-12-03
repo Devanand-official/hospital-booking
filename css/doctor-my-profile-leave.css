@@ -1,0 +1,298 @@
+/* Doctor My Profile & Leave */
+.main-content>.top-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    min-height: 90px;
+    width: 100%;
+    box-sizing: border-box
+}
+
+.main-content .top-header .header-left {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    min-width: 0
+}
+
+.main-content .top-header .header-profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-left: auto;
+    flex-shrink: 0
+}
+
+.header-avatar {
+    width: 42px;
+    height: 42px;
+    min-width: 42px;
+    border-radius: 50%;
+    background: #dff5f3;
+    color: #078b8c;
+    display: grid;
+    place-items: center
+}
+
+.header-profile h4 {
+    margin: 0;
+    color: #173f4d;
+    font-size: 14px
+}
+
+.header-profile span {
+    color: #64748b;
+    font-size: 13px
+}
+
+.page-heading {
+    margin-bottom: 22px
+}
+
+.page-heading h1 {
+    color: #173f4d
+}
+
+.page-heading p {
+    color: #64748b
+}
+
+.profile-layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 22px
+}
+
+.profile-card,
+.leave-card {
+    padding: 24px;
+    min-width: 0
+}
+
+.profile-card .section-heading,
+.leave-heading {
+    margin-bottom: 18px
+}
+
+.profile-card h3,
+.leave-heading h3 {
+    margin: 0 0 6px;
+    color: #173f4d
+}
+
+.profile-card .section-heading p,
+.leave-heading p {
+    margin: 0;
+    color: #64748b;
+    font-size: 13px
+}
+
+.profile-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 13px
+}
+
+.profile-grid>div {
+    min-width: 0;
+    padding: 13px;
+    background: #f6f9fa;
+    border-radius: 8px
+}
+
+.profile-grid span {
+    display: block;
+    margin-bottom: 6px;
+    color: #64748b;
+    font-size: 12px
+}
+
+.profile-grid strong {
+    display: block;
+    color: #173f4d;
+    font-size: 14px;
+    overflow-wrap: anywhere
+}
+
+.profile-note,
+.leave-footnote {
+    margin: 15px 0 0;
+    color: #64748b;
+    font-size: 12px
+}
+
+.profile-note i,
+.leave-heading h3 i {
+    color: #078b8c;
+    margin-right: 6px
+}
+
+.leave-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px
+}
+
+.leave-count {
+    white-space: nowrap;
+    padding: 7px 12px;
+    border-radius: 20px;
+    background: #e8f6f5;
+    color: #078b8c;
+    font-size: 12px;
+    font-weight: 600
+}
+
+.leave-form {
+    display: grid;
+    grid-template-columns: minmax(170px, .8fr) minmax(220px, 1.5fr) auto;
+    align-items: end;
+    gap: 14px;
+    padding: 18px;
+    margin-bottom: 8px;
+    border: 1px solid #e3ebef;
+    border-radius: 10px;
+    background: #fbfdfd
+}
+
+.leave-form .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0
+}
+
+.leave-form label {
+    color: #334155;
+    font-size: 13px;
+    font-weight: 600
+}
+
+.leave-form input {
+    width: 100%;
+    min-width: 0;
+    height: 42px;
+    padding: 9px 11px;
+    box-sizing: border-box;
+    border: 1px solid #dce5e9;
+    border-radius: 7px;
+    background: #fff;
+    color: #334155;
+    font: inherit;
+    font-size: 13px
+}
+
+.leave-form input:focus {
+    outline: none;
+    border-color: #078b8c;
+    box-shadow: 0 0 0 2px rgba(7, 139, 140, .08)
+}
+
+.primary-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 42px;
+    padding: 10px 16px;
+    border: 0;
+    border-radius: 7px;
+    background: #078b8c;
+    color: #fff;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap
+}
+
+.primary-btn:hover {
+    background: #066f70
+}
+
+.leave-message {
+    min-height: 18px;
+    margin: 8px 0 14px;
+    font-size: 13px
+}
+
+.leave-message.success {
+    color: #21834a
+}
+
+.leave-message.error {
+    color: #dc2626
+}
+
+.leave-table {
+    width: 100%;
+    min-width: 580px;
+    border-collapse: collapse
+}
+
+.leave-table th,
+.leave-table td {
+    padding: 13px 12px;
+    text-align: left;
+    border-bottom: 1px solid #e3ebef;
+    font-size: 13px
+}
+
+.leave-table th {
+    background: #f2f7f9;
+    color: #173f4d;
+    white-space: nowrap
+}
+
+.leave-table td {
+    color: #294b5b
+}
+
+.leave-remove-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 10px;
+    border: 1px solid #fecaca;
+    border-radius: 6px;
+    background: #fff1f2;
+    color: #be123c;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 600
+}
+
+.leave-remove-btn:hover {
+    background: #ffe4e6
+}
+
+@media(max-width:1050px) {
+    .profile-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr))
+    }
+}
+
+@media(max-width:700px) {
+
+    .profile-card,
+    .leave-card {
+        padding: 16px
+    }
+
+    .profile-grid {
+        grid-template-columns: 1fr
+    }
+
+    .leave-form {
+        grid-template-columns: 1fr
+    }
+
+    .leave-form .primary-btn {
+        width: 100%
+    }
+
+    .leave-heading {
+        align-items: flex-start;
+        flex-direction: column
+    }
+}

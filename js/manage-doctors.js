@@ -87,30 +87,53 @@ document.addEventListener("DOMContentLoaded", () => {
     return `${year}-${month}-${day}`;
   }
 
-  function getDoctorAttendance(userId, profile) {
-    let schedules = {};
+  // =====================================
+  // NORMALIZE DOCTOR LEAVE DATES
+  // =====================================
 
-    try {
-      schedules = JSON.parse(
-        localStorage.getItem("semasacareDoctorSchedules") || "{}"
-      );
-    } catch (error) {
-      console.error("Unable to read doctor schedules:", error);
+  function getNormalizedLeaveDates(schedule) {
+    if (!Array.isArray(schedule?.leaveDates)) {
+      return [];
     }
 
-    const schedule = schedules[String(userId)];
-    const leaveDates = Array.isArray(schedule?.leaveDates)
-      ? schedule.leaveDates
-      : [];
+    return schedule.leaveDates
+      .map(entry => {
+        if (typeof entry === "string") {
+          return {
+            date: entry,
+            reason: ""
+          };
+        }
 
+        if (entry && typeof entry === "object") {
+          return {
+            date: entry.date || entry.leaveDate || entry.startDate || "",
+            reason: entry.reason || ""
+          };
+        }
+
+        return null;
+      })
+      .filter(entry =>
+        entry &&
+        /^\d{4}-\d{2}-\d{2}$/.test(entry.date)
+      )
+      .sort((a, b) => a.date.localeCompare(b.date));
+  }
+
+  function getDoctorAttendance(userId, profile) {
+    const schedules = readSchedules();
+    const schedule = schedules[String(userId)];
+
+    const leaveDates = getNormalizedLeaveDates(schedule);
     const today = getTodayDateString();
 
-    // Doctor's leave automatically takes priority.
-    if (leaveDates.includes(today)) {
+    // Doctor's scheduled leave takes priority.
+    if (leaveDates.some(leave => leave.date === today)) {
       return "On Leave";
     }
 
-    // Do not keep an old manually selected On Leave status.
+    // Do not retain an old manually selected On Leave status.
     if (profile?.attendance === "On Leave") {
       return "Not Set";
     }
@@ -219,18 +242,19 @@ document.addEventListener("DOMContentLoaded", () => {
         ? `${schedule.breakStart} – ${schedule.breakEnd}`
         : "No scheduled break";
 
-    const leaves =
-      Array.isArray(schedule?.leaveDates) &&
-        schedule.leaveDates.length
-        ? [...schedule.leaveDates]
-          .sort()
-          .map(formatScheduleDate)
-        : [];
+    const leaves = getNormalizedLeaveDates(schedule);
 
     const leaveMarkup = leaves.length
       ? `<ul class="doctor-leave-readonly-list">
-          ${leaves.map(date => `<li>${escapeHTML(date)}</li>`).join("")}
-        </ul>`
+        ${leaves.map(leave => `
+            <li>
+                <strong>${escapeHTML(formatScheduleDate(leave.date))}</strong>
+                ${leave.reason
+          ? `<span> - ${escapeHTML(leave.reason)}</span>`
+          : ""}
+            </li>
+        `).join("")}
+      </ul>`
       : '<p class="doctor-schedule-empty">No leave dates recorded.</p>';
 
     const updated = schedule?.updatedAt

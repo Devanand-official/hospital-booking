@@ -15,6 +15,125 @@
 
     <script src="../../js/auth.js" defer></script>
     <script src="../../js/radiology/scheduling.js" defer></script>
+
+    <style>
+        .page-heading {
+            align-items: center;
+            gap: 18px;
+            flex-wrap: wrap;
+        }
+
+        .schedule-heading-actions {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 12px;
+            flex: 1;
+            min-width: 0;
+        }
+
+        .schedule-date-filter {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: nowrap;
+            padding: 8px 10px;
+            background: #fff;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+        }
+
+        .schedule-date-filter label {
+            color: #526b76;
+            font-size: 12px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .schedule-date-filter select,
+        .schedule-date-filter input {
+            height: 36px;
+            min-width: 0;
+            padding: 6px 9px;
+            border: 1px solid #dce5eb;
+            border-radius: 7px;
+            background: #fff;
+            color: #334155;
+            font-size: 12px;
+        }
+
+        .schedule-date-filter select {
+            width: 122px;
+        }
+
+        .schedule-custom-range {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .schedule-date-filter input {
+            width: 132px;
+        }
+
+        .schedule-date-filter button {
+            height: 36px;
+            padding: 0 13px;
+            border: 0;
+            border-radius: 7px;
+            background: #087f78;
+            color: #fff;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .schedule-date-filter button.secondary {
+            background: #eef3f5;
+            color: #405762;
+            border: 1px solid #dce5eb;
+        }
+
+        .schedule-date-filter button:hover {
+            filter: brightness(.96);
+        }
+
+        @media(max-width:1250px) {
+            .schedule-heading-actions {
+                width: 100%;
+                justify-content: space-between;
+                flex-wrap: wrap;
+            }
+
+            .schedule-date-filter {
+                flex-wrap: wrap;
+            }
+        }
+
+        @media(max-width:700px) {
+            .schedule-heading-actions {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .schedule-date-filter {
+                width: 100%;
+                align-items: flex-start;
+                flex-wrap: wrap;
+            }
+
+            .schedule-custom-range {
+                flex-wrap: wrap;
+            }
+
+            .schedule-date-filter input {
+                flex: 1;
+                min-width: 125px;
+            }
+        }
+    </style>
+
 </head>
 
 <body>
@@ -134,9 +253,30 @@
                         </p>
                     </div>
 
-                    <div class="dashboard-date" id="dashboardDate">
-                        <i class="fas fa-calendar-days"></i>
-                        <span>Loading date...</span>
+                    <div class="schedule-heading-actions">
+                        <div class="dashboard-date" id="dashboardDate">
+                            <i class="fas fa-calendar-days"></i>
+                            <span>Loading date...</span>
+                        </div>
+                        <div class="schedule-date-filter" aria-label="Filter schedule records by date">
+                            <label for="scheduleDateRange">Date range</label>
+                            <select id="scheduleDateRange">
+                                <option value="today" selected>Today</option>
+                                <option value="last7">Last 7 Days</option>
+                                <option value="thisMonth">This Month</option>
+                                <option value="lastMonth">Last Month</option>
+                                <option value="custom">Custom Range</option>
+                                <option value="all">All Time</option>
+                            </select>
+                            <div class="schedule-custom-range" id="scheduleCustomRange">
+                                <label for="scheduleDateFrom">From</label>
+                                <input type="date" id="scheduleDateFrom">
+                                <label for="scheduleDateTo">To</label>
+                                <input type="date" id="scheduleDateTo">
+                            </div>
+                            <button type="button" id="applyScheduleDateFilter">Apply</button>
+                            <button type="button" id="resetScheduleDateFilter" class="secondary">Reset</button>
+                        </div>
                     </div>
 
                 </div>

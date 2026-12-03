@@ -29,6 +29,11 @@ document.addEventListener("DOMContentLoaded", () => {
         radiologyName: document.getElementById("radiologyName"),
         headerName: document.getElementById("headerName"),
         dashboardDate: document.querySelector("#dashboardDate span"),
+        period: document.getElementById("radPeriod"),
+        fromDate: document.getElementById("radFrom"),
+        toDate: document.getElementById("radTo"),
+        applyDate: document.getElementById("radApply"),
+        resetDate: document.getElementById("radReset"),
 
         awaitingReviewCount: document.getElementById("awaitingReviewCount"),
         draftReportCount: document.getElementById("draftReportCount"),
@@ -180,11 +185,124 @@ document.addEventListener("DOMContentLoaded", () => {
         if (el.headerName) el.headerName.textContent = name;
     }
 
+    // DATE FILTER
+    let activeDateRange = { from: "", to: "" };
+
+    function toDateKey(value) {
+        if (!value) return "";
+        const text = String(value);
+        const isoDate = text.match(/^([0-9]{4})-([0-9]{2})-([0-9]{2})/);
+        if (isoDate) return `${isoDate[1]}-${isoDate[2]}-${isoDate[3]}`;
+
+        const parsed = new Date(value);
+        if (Number.isNaN(parsed.getTime())) return "";
+        const year = parsed.getFullYear();
+        const month = String(parsed.getMonth() + 1).padStart(2, "0");
+        const day = String(parsed.getDate()).padStart(2, "0");
+        return `${year}-${month}-${day}`;
+    }
+
+    function localDateKey(date) {
+        const year = date.getFullYear();
+        const month = String(date.getMonth() + 1).padStart(2, "0");
+        const day = String(date.getDate()).padStart(2, "0");
+        return `${year}-${month}-${day}`;
+    }
+
+    function getDateForPeriod(period) {
+        const today = new Date();
+        const end = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+        let start = new Date(end);
+
+        if (period === "last7") {
+            start.setDate(start.getDate() - 6);
+        } else if (period === "thisMonth") {
+            start = new Date(end.getFullYear(), end.getMonth(), 1);
+        } else if (period === "lastMonth") {
+            start = new Date(end.getFullYear(), end.getMonth() - 1, 1);
+            end.setDate(0);
+        } else if (period === "all") {
+            return { from: "", to: "" };
+        }
+
+        return { from: localDateKey(start), to: localDateKey(end) };
+    }
+
+    function setDateInputs(range) {
+        if (el.fromDate) el.fromDate.value = range.from || "";
+        if (el.toDate) el.toDate.value = range.to || "";
+    }
+
+    function dateMatches(value) {
+        if (!activeDateRange.from && !activeDateRange.to) return true;
+        const key = toDateKey(value);
+        if (!key) return false;
+        if (activeDateRange.from && key < activeDateRange.from) return false;
+        if (activeDateRange.to && key > activeDateRange.to) return false;
+        return true;
+    }
+
+    function getResultDate(result) {
+        return result.updatedAt || result.createdAt || result.completedAt || "";
+    }
+
+    function getReportDate(report) {
+        return report.releasedAt || report.updatedAt || report.createdAt || "";
+    }
+
+    function applyDateRange() {
+        const period = el.period?.value || "today";
+        let range;
+
+        if (period === "custom") {
+            range = {
+                from: el.fromDate?.value || "",
+                to: el.toDate?.value || ""
+            };
+            if (range.from && range.to && range.from > range.to) {
+                window.alert("The From date cannot be later than the To date.");
+                return;
+            }
+        } else {
+            range = getDateForPeriod(period);
+            setDateInputs(range);
+        }
+
+        activeDateRange = range;
+        loadPage();
+    }
+
+    function initializeDateFilter() {
+        if (!el.period) return;
+        el.period.value = "today";
+        activeDateRange = getDateForPeriod("today");
+        setDateInputs(activeDateRange);
+
+        el.period.addEventListener("change", () => {
+            const period = el.period.value;
+            if (period !== "custom") {
+                activeDateRange = getDateForPeriod(period);
+                setDateInputs(activeDateRange);
+                loadPage();
+            }
+        });
+
+        el.applyDate?.addEventListener("click", applyDateRange);
+        el.resetDate?.addEventListener("click", () => {
+            el.period.value = "today";
+            activeDateRange = getDateForPeriod("today");
+            setDateInputs(activeDateRange);
+            loadPage();
+        });
+    }
+
     // STATISTICS
     function loadStatistics() {
-        const reports = readStorage(REPORTS_KEY);
-        const pending = getPendingResults();
+        const allReports = readStorage(REPORTS_KEY);
+        const allPending = getPendingResults();
 
+        const reports = allReports.filter(report => dateMatches(getReportDate(report)));
+        const pending = allPending.filter(result => dateMatches(getResultDate(result)));
         const drafts = reports.filter(report => report.status === "Draft");
         const released = reports.filter(report => report.status === "Released");
 
@@ -210,6 +328,8 @@ document.addEventListener("DOMContentLoaded", () => {
         const search = el.pendingReportSearch.value.trim().toLowerCase();
 
         const pending = getPendingResults().filter(result => {
+            if (!dateMatches(getResultDate(result))) return false;
+
             const searchable = [
                 result.resultId,
                 result.patientName,
@@ -263,6 +383,8 @@ document.addEventListener("DOMContentLoaded", () => {
         const status = el.reportStatusFilter.value;
 
         const filtered = reports.filter(report => {
+            if (!dateMatches(getReportDate(report))) return false;
+
             const searchable = [
                 report.reportId,
                 report.patientName,
@@ -835,5 +957,6 @@ document.addEventListener("DOMContentLoaded", () => {
     // INITIALIZE
     displayUser();
     displayDate();
+    initializeDateFilter();
     loadPage();
 });

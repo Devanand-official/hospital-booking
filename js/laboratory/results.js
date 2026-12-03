@@ -263,8 +263,8 @@ document.addEventListener("DOMContentLoaded", function () {
     // =========================================
 
     function updateStatistics() {
-        const samples = getReadySamples();
-        const results = getResults();
+        const samples = LabDateFilter.filter(getReadySamples(), getCompletedDate);
+        const results = LabDateFilter.filter(getResults(), result => result.updatedAt || result.createdAt);
 
         const drafts = results.filter(result =>
             getEntryStatus(result) === "draft"
@@ -293,7 +293,7 @@ document.addEventListener("DOMContentLoaded", function () {
         const searchTerm = elements.search.value.trim().toLowerCase();
         const selectedStatus = elements.statusFilter.value;
 
-        const allSamples = getReadySamples();
+        const allSamples = LabDateFilter.filter(getReadySamples(), getCompletedDate);
 
         const filteredSamples = allSamples.filter(function (sample) {
             const result = getResultForSample(sample);
@@ -380,7 +380,7 @@ document.addEventListener("DOMContentLoaded", function () {
     // =========================================
 
     function renderRecentResults() {
-        const results = getResults().sort(function (a, b) {
+        const results = LabDateFilter.filter(getResults(), result => result.updatedAt || result.createdAt).sort(function (a, b) {
             return new Date(b.updatedAt || b.createdAt || 0) -
                 new Date(a.updatedAt || a.createdAt || 0);
         });
@@ -724,6 +724,8 @@ document.addEventListener("DOMContentLoaded", function () {
         renderReadySamples();
         renderRecentResults();
     }
+
+    document.addEventListener("lab:date-range-change", renderPage);
 
     renderPage();
 });

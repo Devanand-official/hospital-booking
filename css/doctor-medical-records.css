@@ -6,7 +6,7 @@
    1. NAVBAR ALIGNMENT
 ========================================== */
 
-.main-content > .top-header {
+.main-content>.top-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -47,7 +47,7 @@
   font-size: 17px;
 }
 
-.main-content .top-header .header-profile > div:last-child {
+.main-content .top-header .header-profile>div:last-child {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -71,7 +71,7 @@
    2. PAGE HEADING
 ========================================== */
 
-.dashboard-content > .page-heading {
+.dashboard-content>.page-heading {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -346,33 +346,33 @@
 
 /* Medical table column widths */
 
-.table-responsive > .dashboard-table th:nth-child(1),
-.table-responsive > .dashboard-table td:nth-child(1) {
+.table-responsive>.dashboard-table th:nth-child(1),
+.table-responsive>.dashboard-table td:nth-child(1) {
   width: 15%;
 }
 
-.table-responsive > .dashboard-table th:nth-child(2),
-.table-responsive > .dashboard-table td:nth-child(2) {
+.table-responsive>.dashboard-table th:nth-child(2),
+.table-responsive>.dashboard-table td:nth-child(2) {
   width: 18%;
 }
 
-.table-responsive > .dashboard-table th:nth-child(3),
-.table-responsive > .dashboard-table td:nth-child(3) {
+.table-responsive>.dashboard-table th:nth-child(3),
+.table-responsive>.dashboard-table td:nth-child(3) {
   width: 19%;
 }
 
-.table-responsive > .dashboard-table th:nth-child(4),
-.table-responsive > .dashboard-table td:nth-child(4) {
+.table-responsive>.dashboard-table th:nth-child(4),
+.table-responsive>.dashboard-table td:nth-child(4) {
   width: 20%;
 }
 
-.table-responsive > .dashboard-table th:nth-child(5),
-.table-responsive > .dashboard-table td:nth-child(5) {
+.table-responsive>.dashboard-table th:nth-child(5),
+.table-responsive>.dashboard-table td:nth-child(5) {
   width: 13%;
 }
 
-.table-responsive > .dashboard-table th:nth-child(6),
-.table-responsive > .dashboard-table td:nth-child(6) {
+.table-responsive>.dashboard-table th:nth-child(6),
+.table-responsive>.dashboard-table td:nth-child(6) {
   width: 15%;
   text-align: center;
 }
@@ -430,7 +430,7 @@
   margin-bottom: 20px;
 }
 
-#recordDetails .section-heading > div {
+#recordDetails .section-heading>div {
   min-width: 0;
 }
 
@@ -540,11 +540,11 @@
     grid-template-columns: 1fr;
   }
 
-  .dashboard-content > .page-heading {
+  .dashboard-content>.page-heading {
     align-items: flex-start;
   }
 
-  .main-content > .top-header {
+  .main-content>.top-header {
     gap: 10px;
   }
 
@@ -993,6 +993,7 @@
     padding: 16px;
   }
 }
+
 /* ==========================================
    CONSULTATION PAGE FILTERS
 ========================================== */
@@ -1131,6 +1132,7 @@
   }
 }
 
+
 /* ==========================================
    COMPACT HISTORY SEARCH + DATE FILTER ROW
    Lab / Radiology / Patient Medical History
@@ -1145,20 +1147,20 @@
   width: 100%;
 }
 
-.doctor-history-toolbar > input[type="search"] {
+.doctor-history-toolbar>input[type="search"] {
   grid-column: 1;
   width: 100%;
   min-width: 0;
   max-width: none;
 }
 
-.doctor-history-toolbar > select {
+.doctor-history-toolbar>select {
   grid-column: 3;
   width: 100%;
   min-width: 0;
 }
 
-.doctor-history-toolbar > .doctor-history-date-range {
+.doctor-history-toolbar>.doctor-history-date-range {
   grid-column: 2;
   grid-row: 1;
   display: flex;
@@ -1166,7 +1168,7 @@
   min-width: 0;
 }
 
-.doctor-history-date-range > .form-group {
+.doctor-history-date-range>.form-group {
   display: flex;
   flex-direction: column;
   gap: 7px;
@@ -1222,7 +1224,7 @@
   gap: 12px;
 }
 
-.consultation-toolbar > .medical-search {
+.consultation-toolbar>.medical-search {
   grid-column: 1;
   width: 100%;
   min-width: 0;
@@ -1230,7 +1232,7 @@
   margin: 0;
 }
 
-.consultation-toolbar > .consultation-filter-group {
+.consultation-toolbar>.consultation-filter-group {
   grid-column: 2;
   display: flex;
   align-items: end;
@@ -1251,7 +1253,7 @@
   box-sizing: border-box;
 }
 
-.consultation-toolbar > .consultation-custom-range {
+.consultation-toolbar>.consultation-custom-range {
   grid-column: 1 / -1;
   width: 100%;
   padding-top: 2px;
@@ -1263,15 +1265,15 @@
     grid-template-columns: minmax(0, 1fr) 170px;
   }
 
-  .doctor-history-toolbar > input[type="search"] {
+  .doctor-history-toolbar>input[type="search"] {
     grid-column: 1;
   }
 
-  .doctor-history-toolbar > .doctor-history-date-range {
+  .doctor-history-toolbar>.doctor-history-date-range {
     grid-column: 2;
   }
 
-  .doctor-history-toolbar > select {
+  .doctor-history-toolbar>select {
     grid-column: 1 / -1;
     grid-row: 2;
     width: 100%;
@@ -1281,16 +1283,17 @@
     grid-template-columns: minmax(0, 1fr) 175px;
   }
 
-  .consultation-toolbar > .medical-search {
+  .consultation-toolbar>.medical-search {
     grid-column: 1;
   }
 
-  .consultation-toolbar > .consultation-filter-group {
+  .consultation-toolbar>.consultation-filter-group {
     grid-column: 2;
   }
 }
 
 @media (max-width: 650px) {
+
   .doctor-history-toolbar,
   .consultation-toolbar {
     display: flex !important;
@@ -1298,21 +1301,21 @@
     align-items: stretch;
   }
 
-  .doctor-history-toolbar > input[type="search"],
-  .doctor-history-toolbar > select,
-  .doctor-history-toolbar > .doctor-history-date-range,
-  .consultation-toolbar > .medical-search,
-  .consultation-toolbar > .consultation-filter-group {
+  .doctor-history-toolbar>input[type="search"],
+  .doctor-history-toolbar>select,
+  .doctor-history-toolbar>.doctor-history-date-range,
+  .consultation-toolbar>.medical-search,
+  .consultation-toolbar>.consultation-filter-group {
     width: 100%;
     max-width: none;
   }
 
-  .doctor-history-toolbar > .doctor-history-date-range,
-  .doctor-history-toolbar > select {
+  .doctor-history-toolbar>.doctor-history-date-range,
+  .doctor-history-toolbar>select {
     grid-column: auto;
   }
 
-  .consultation-toolbar > .consultation-filter-group {
+  .consultation-toolbar>.consultation-filter-group {
     justify-content: stretch;
   }
 
@@ -1321,7 +1324,7 @@
     min-width: 0;
   }
 
-  .consultation-toolbar > .consultation-custom-range,
+  .consultation-toolbar>.consultation-custom-range,
   .doctor-history-toolbar .doctor-history-custom-range {
     width: 100%;
   }
@@ -1336,6 +1339,7 @@
   }
 }
 
+
 /* ==========================================
    LAB + RADIOLOGY CUSTOM DATE RANGE ROW
    Mirrors the Patient Medical History layout
@@ -1348,21 +1352,21 @@
   gap: 12px;
 }
 
-.doctor-history-toolbar > input[type="search"] {
+.doctor-history-toolbar>input[type="search"] {
   grid-column: 1;
   grid-row: 1;
   width: 100%;
   min-width: 0;
 }
 
-.doctor-history-toolbar > .doctor-history-date-range {
+.doctor-history-toolbar>.doctor-history-date-range {
   grid-column: 2;
   grid-row: 1;
   display: block;
   min-width: 0;
 }
 
-.doctor-history-toolbar > select {
+.doctor-history-toolbar>select {
   grid-column: 3;
   grid-row: 1;
   width: 100%;
@@ -1393,7 +1397,7 @@
 }
 
 /* Hidden until Custom Range is selected; then shown below toolbar */
-.doctor-history-toolbar > .doctor-history-custom-range {
+.doctor-history-toolbar>.doctor-history-custom-range {
   grid-column: 1 / -1;
   grid-row: 2;
   display: none;
@@ -1404,7 +1408,7 @@
   margin-top: 2px;
 }
 
-.doctor-history-toolbar > .doctor-history-custom-range.active {
+.doctor-history-toolbar>.doctor-history-custom-range.active {
   display: flex;
 }
 
@@ -1426,22 +1430,22 @@
     grid-template-columns: minmax(0, 1fr) 170px;
   }
 
-  .doctor-history-toolbar > input[type="search"] {
+  .doctor-history-toolbar>input[type="search"] {
     grid-column: 1;
     grid-row: 1;
   }
 
-  .doctor-history-toolbar > .doctor-history-date-range {
+  .doctor-history-toolbar>.doctor-history-date-range {
     grid-column: 2;
     grid-row: 1;
   }
 
-  .doctor-history-toolbar > select {
+  .doctor-history-toolbar>select {
     grid-column: 1 / -1;
     grid-row: 2;
   }
 
-  .doctor-history-toolbar > .doctor-history-custom-range {
+  .doctor-history-toolbar>.doctor-history-custom-range {
     grid-row: 3;
   }
 }
@@ -1453,10 +1457,10 @@
     align-items: stretch;
   }
 
-  .doctor-history-toolbar > input[type="search"],
-  .doctor-history-toolbar > select,
-  .doctor-history-toolbar > .doctor-history-date-range,
-  .doctor-history-toolbar > .doctor-history-custom-range {
+  .doctor-history-toolbar>input[type="search"],
+  .doctor-history-toolbar>select,
+  .doctor-history-toolbar>.doctor-history-date-range,
+  .doctor-history-toolbar>.doctor-history-custom-range {
     width: 100%;
   }
 
@@ -1464,5 +1468,76 @@
   .doctor-history-custom-range input,
   .doctor-history-custom-range button {
     width: 100%;
+  }
+}
+
+
+/* Patient Medical History row actions */
+.medical-record-actions {
+  white-space: nowrap;
+  text-align: center;
+}
+
+.medical-record-actions .medical-view-btn,
+.medical-record-actions .medical-edit-btn,
+.medical-record-actions .medical-prescribe-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 8px 12px;
+  margin: 0 3px;
+  border: 0;
+  border-radius: 7px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  vertical-align: middle;
+  cursor: pointer;
+  transition: background-color 0.18s ease, transform 0.18s ease;
+}
+
+.medical-record-actions .medical-view-btn {
+  background: #e0f2f1;
+  color: #087f78;
+}
+
+.medical-record-actions .medical-view-btn:hover {
+  background: #c8ebe6;
+}
+
+.medical-record-actions .medical-edit-btn {
+  background: #eff6ff;
+  color: #2563eb;
+}
+
+.medical-record-actions .medical-edit-btn:hover {
+  background: #dbeafe;
+}
+
+.medical-record-actions .medical-prescribe-btn {
+  background: #078b8c;
+  color: #ffffff;
+}
+
+.medical-record-actions .medical-prescribe-btn:hover {
+  background: #067475;
+  transform: translateY(-1px);
+}
+
+@media (max-width: 1100px) {
+  .medical-record-actions {
+    min-width: 245px;
+  }
+
+  .medical-record-actions .medical-view-btn,
+  .medical-record-actions .medical-edit-btn,
+  .medical-record-actions .medical-prescribe-btn {
+    padding: 7px 9px;
+    margin: 0 2px;
+    font-size: 12px;
   }
 }

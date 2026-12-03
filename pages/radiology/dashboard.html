@@ -15,6 +15,64 @@
 
     <script src="../../js/auth.js" defer></script>
     <script src="../../js/radiology/dashboard.js" defer></script>
+    <script src="../../js/radiology/date-filter.js" defer></script>
+    <style>
+        /* Shared Radiology date range controls */
+        .rad-period-filter {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin: 14px 0 18px;
+            padding: 12px 14px;
+            background: var(--card-bg, #fff);
+            border: 1px solid var(--border-color, #e5e7eb);
+            border-radius: 10px
+        }
+
+        .rad-period-filter label {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-color, #374151)
+        }
+
+        .rad-period-filter select,
+        .rad-period-filter input {
+            min-height: 36px;
+            padding: 7px 10px;
+            border: 1px solid var(--border-color, #d1d5db);
+            border-radius: 7px;
+            background: #fff;
+            color: #374151
+        }
+
+        .rad-period-filter button {
+            min-height: 36px;
+            padding: 7px 13px;
+            border: 0;
+            border-radius: 7px;
+            background: var(--primary-color, #0f766e);
+            color: #fff;
+            cursor: pointer
+        }
+
+        #radCustomRange {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap
+        }
+
+        @media(max-width:650px) {
+            .rad-period-filter {
+                align-items: flex-start
+            }
+
+            .rad-period-filter>* {
+                max-width: 100%
+            }
+        }
+    </style>
 </head>
 
 <body>
@@ -189,70 +247,6 @@
                     </article>
 
                 </div>
-
-                <!-- IMAGING REQUESTS -->
-                <section class="section-card radiology-section-card">
-
-                    <div class="section-heading radiology-section-heading">
-                        <div>
-                            <h3>
-                                <i class="fas fa-file-medical"></i>
-                                Recent Imaging Requests
-                            </h3>
-                            <p>Recently received imaging requests from doctors</p>
-                        </div>
-
-                        <a href="requests.html" class="view-all-link">
-                            View All Requests
-                        </a>
-                    </div>
-
-                    <div class="radiology-table-toolbar">
-                        <div class="radiology-search-box">
-                            <i class="fas fa-search"></i>
-                            <input type="search" id="requestSearch"
-                                placeholder="Search patient, request ID or examination..."
-                                aria-label="Search imaging requests">
-                        </div>
-
-                        <select id="requestStatusFilter" aria-label="Filter requests by status">
-                            <option value="all">All Statuses</option>
-                            <option value="pending">Pending</option>
-                            <option value="scheduled">Scheduled</option>
-                            <option value="progress">In Progress</option>
-                            <option value="completed">Completed</option>
-                            <option value="cancelled">Cancelled</option>
-                        </select>
-                    </div>
-
-                    <div class="table-responsive">
-                        <table class="dashboard-table radiology-dashboard-table">
-                            <thead>
-                                <tr>
-                                    <th>Request ID</th>
-                                    <th>Patient</th>
-                                    <th>Examination</th>
-                                    <th>Requested By</th>
-                                    <th>Request Date</th>
-                                    <th>Priority</th>
-                                    <th>Status</th>
-                                </tr>
-                            </thead>
-
-                            <tbody id="radiologyRequestsBody">
-                                <tr>
-                                    <td colspan="7" class="empty-message">
-                                        Loading imaging requests...
-                                    </td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-
-                    <p class="radiology-table-note" id="requestTableNote" aria-live="polite"></p>
-
-                </section>
-
                 <!-- LOWER GRID -->
                 <div class="radiology-dashboard-grid">
 
@@ -295,48 +289,6 @@
                         </div>
 
                     </section>
-
-                    <!-- RECENT REPORTS -->
-                    <section class="section-card radiology-section-card">
-
-                        <div class="section-heading radiology-section-heading">
-                            <div>
-                                <h3>
-                                    <i class="fas fa-file-waveform"></i>
-                                    Recent Radiology Reports
-                                </h3>
-                                <p>Latest finalized diagnostic reports</p>
-                            </div>
-
-                            <a href="reports.html" class="view-all-link">
-                                View All
-                            </a>
-                        </div>
-
-                        <div class="table-responsive">
-                            <table class="dashboard-table radiology-dashboard-table">
-                                <thead>
-                                    <tr>
-                                        <th>Report ID</th>
-                                        <th>Patient</th>
-                                        <th>Examination</th>
-                                        <th>Date</th>
-                                        <th>Status</th>
-                                    </tr>
-                                </thead>
-
-                                <tbody id="recentRadiologyReportsBody">
-                                    <tr>
-                                        <td colspan="5" class="empty-message">
-                                            No radiology reports available.
-                                        </td>
-                                    </tr>
-                                </tbody>
-                            </table>
-                        </div>
-
-                    </section>
-
                 </div>
 
                 <!-- QUICK ACTIONS -->

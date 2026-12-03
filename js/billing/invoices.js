@@ -35,20 +35,24 @@
         return "Unpaid";
     }
     function items(inv) { return Array.isArray(inv.items) ? inv.items : []; }
+    function dayKey(value) { if (!value) return ""; const raw = String(value); if (/^\d{4}-\d{2}-\d{2}$/.test(raw)) return raw; const d = new Date(raw); return Number.isNaN(d.getTime()) ? "" : `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; }
+    const todayKey = dayKey(new Date());
+    const todaysInvoices = () => invoices.filter(inv => dayKey(inv.invoiceDate || inv.createdAt || inv.date) === todayKey);
     function department(inv) {
         if (inv.department) return String(inv.department);
         const names = [...new Set(items(inv).map(x => String(x.department || x.category || "").trim()).filter(Boolean))];
         return names.length === 1 ? names[0] : names.length > 1 ? "Multiple" : "—";
     }
     function summary() {
-        $("summaryTotalInvoices").textContent = invoices.length;
-        $("summaryPaidInvoices").textContent = invoices.filter(x => status(x) === "Paid").length;
-        $("summaryPendingInvoices").textContent = invoices.filter(x => status(x) !== "Paid").length;
-        $("summaryOutstanding").textContent = money(invoices.reduce((s, x) => s + due(x), 0));
+        const today = todaysInvoices();
+        $("summaryTotalInvoices").textContent = today.length;
+        $("summaryPaidInvoices").textContent = today.filter(x => status(x) === "Paid").length;
+        $("summaryPendingInvoices").textContent = today.filter(x => status(x) !== "Paid").length;
+        $("summaryOutstanding").textContent = money(today.reduce((s, x) => s + due(x), 0));
     }
     function filtered() {
         const q = $("invoiceSearch").value.trim().toLowerCase(), dep = $("departmentFilter").value.toLowerCase(), st = $("paymentStatusFilter").value;
-        return invoices.filter(inv => {
+        return todaysInvoices().filter(inv => {
             const text = [id(inv), inv.patientName, inv.patientId].join(" ").toLowerCase();
             const d = department(inv).toLowerCase();
             const matchDep = !dep || d === dep || (dep === "other" && !["laboratory", "radiology", "pharmacy", "consultation", "multiple"].includes(d));
@@ -59,7 +63,7 @@
         const rows = filtered();
         $("invoiceCount").textContent = `${rows.length} invoice${rows.length === 1 ? "" : "s"} found`;
         if (!rows.length) {
-            body.innerHTML = `<tr><td colspan="9" class="invoice-empty-cell">${invoices.length ? "No invoices match your search or filters." : "No invoices have been created yet."}</td></tr>`;
+            body.innerHTML = `<tr><td colspan="9" class="invoice-empty-cell">${invoices.length ? "No invoices created today match your search or filters." : "No invoices have been created today."}</td></tr>`;
             return;
         }
         body.innerHTML = rows.map(inv => `<tr>

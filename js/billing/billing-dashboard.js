@@ -130,19 +130,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
         const total = invoices.length;
 
-        const paid = invoices.filter(invoice =>
-            getStatus(invoice) === "paid"
-        );
-
-        const unpaid = invoices.filter(invoice =>
-            ["unpaid", "failed", ""].includes(getStatus(invoice))
-        );
-
-        const collection = paid.reduce((sum, invoice) => {
-            return sum + Number(
-                invoice.paidAmount ?? invoice.totalAmount ?? invoice.amount ?? 0
-            );
-        }, 0);
+        const paid = invoices.filter(invoice => getStatus(invoice) === "paid");
+        const unpaid = invoices.filter(invoice => getStatus(invoice) !== "paid");
+        const collection = readArray("semasacarePayments")
+            .filter(payment => isToday(payment.paymentDate || payment.createdAt))
+            .reduce((sum, payment) => sum + (Number(payment.amount) || 0), 0);
 
         document.getElementById("totalInvoices").textContent = total;
 
@@ -172,13 +164,14 @@ document.addEventListener("DOMContentLoaded", () => {
 
             const count = invoices.filter(invoice => {
 
-                const invoiceDepartment = getDepartment(invoice);
                 const status = getStatus(invoice);
-
-                return (
-                    invoiceDepartment === department &&
-                    status !== "paid"
-                );
+                const invoiceItems = Array.isArray(invoice.items) ? invoice.items : [];
+                const hasDepartmentBalance = invoiceItems.some(item => {
+                    const itemDepartment = String(item.department || item.sourceType || "").toLowerCase();
+                    const itemTotal = Number(item.amount ?? (Number(item.unitPrice || 0) * Number(item.quantity || 1))) || 0;
+                    return (itemDepartment.includes(department) || (department === "laboratory" && itemDepartment === "lab")) && itemTotal > (Number(item.paidAmount) || 0) + 0.009;
+                });
+                return status !== "paid" && (hasDepartmentBalance || getDepartment(invoice) === department);
 
             }).length;
 
@@ -260,24 +253,75 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
+
+    const localDayKey = (value) => {
+        if (!value) return "";
+        const raw = String(value);
+        if (/^\d{4}-\d{2}-\d{2}$/.test(raw)) return raw;
+        const d = new Date(raw);
+        if (Number.isNaN(d.getTime())) return "";
+        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    };
+    const todayKey = () => localDayKey(new Date());
+    const isToday = value => localDayKey(value) === todayKey();
+    const readArray = key => { try { const v = JSON.parse(localStorage.getItem(key) || "[]"); return Array.isArray(v) ? v : []; } catch (_) { return []; } };
+    const getPatient = id => readArray("semasacarePatients").find(p => String(p.patientId || p.id || p.patientID || "") === String(id)) || null;
+    const patientLabel = p => p && (p.patientName || p.fullName || p.name) || "Unknown Patient";
+    const esc = value => String(value ?? "").replace(/[&<>\"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '\"': "&quot;", "'": "&#39;" }[c]));
+    function renderAwaitingBilling() {
+        const body = document.getElementById("patientsAwaitingBillingBody"); if (!body) return;
+        const patients = readArray("semasacarePatients"), invoices = readArray(INVOICE_KEY);
+        const lab = readArray("semasacareLabRequests"), rad = readArray("semasacareRadiologyRequests"), rx = readArray("semasacarePrescriptions");
+        const validInvoices = invoices.filter(i => !/[cancel|void|reject]/i.test(String(i.status || i.paymentStatus || "")));
+        const pending = new Map();
+        const add = (record, dept, names, requestId) => {
+            const pid = String(record.patientId || record.patient?.patientId || record.patient?.id || ""); if (!pid) return;
+            const date = record.requestDate || record.prescriptionDate || record.createdAt || record.date || record.issuedAt; if (date && !isToday(date)) return;
+            const key = dept + "|" + pid; const entry = pending.get(key) || { pid, dept, names: [], patient: getPatient(pid) };
+            (names || []).forEach(name => {
+                const already = validInvoices.some(inv => String(inv.patientId || "") === pid && (inv.items || []).some(it => {
+                    const type = String(it.sourceType || it.department || "").toLowerCase();
+                    const sameDept = type.includes(dept.toLowerCase()) || (dept === "Laboratory" && type === "lab");
+                    const sameItem = String(it.sourceItemName || it.serviceName || it.medicineName || "").toLowerCase() === String(name).toLowerCase();
+                    const sameReference = dept === "Pharmacy" ? String(it.prescriptionId || "") === String(requestId || "") : String(it.sourceRequestId || "") === String(requestId || "");
+                    return sameDept && sameItem && sameReference;
+                }));
+                if (!already && !entry.names.includes(name)) entry.names.push(name);
+            });
+            if (entry.names.length) pending.set(key, entry);
+        };
+        lab.filter(r => !/[cancel|void|reject]/i.test(String(r.status || ""))).forEach(r => add(r, "Laboratory", Array.isArray(r.tests) ? r.tests : [], r.requestId || r.id));
+        rad.filter(r => !/[cancel|void|reject]/i.test(String(r.status || ""))).forEach(r => add(r, "Radiology", Array.isArray(r.examinations) ? r.examinations : [], r.requestId || r.id));
+        rx.filter(r => !/[cancel|void|reject]/i.test(String(r.status || ""))).forEach(r => { const meds = Array.isArray(r.medicines) ? r.medicines : []; add(r, "Pharmacy", meds.map(m => m.medicineName || m.name || "Medicine"), r.id || r.prescriptionId); });
+        const rows = [...pending.values()].filter(x => x.names.length);
+        if (!rows.length) { body.innerHTML = '<tr><td colspan="5" class="empty-message">No patients are awaiting payment for today&apos;s billable items.</td></tr>'; return; }
+        body.innerHTML = rows.map(x => `<tr><td><strong>${esc(patientLabel(x.patient))}</strong></td><td>${esc(x.pid)}</td><td>${esc(x.dept)}</td><td>${esc(x.names.join(", "))}</td><td><button type="button" class="payment-action-btn" data-bill-patient="${esc(x.pid)}">Create Invoice</button></td></tr>`).join("");
+        body.querySelectorAll("[data-bill-patient]").forEach(btn => btn.addEventListener("click", () => {
+            const p = patients.find(item => String(item.patientId || item.id || item.patientID || "") === btn.dataset.billPatient); if (!p) return;
+            sessionStorage.setItem("semasacareBillingHandoff", JSON.stringify({ patientId: btn.dataset.billPatient, createdFrom: "dashboard", date: todayKey() }));
+            window.location.href = "create-invoice.html";
+        }));
+    }
+
     // =====================================
     // 8. REFRESH DASHBOARD
     // =====================================
 
     function refreshDashboard() {
 
-        const invoices = getInvoices();
-
+        const allInvoices = getInvoices();
+        const invoices = allInvoices.filter(invoice => isToday(invoice.invoiceDate || invoice.createdAt || invoice.date));
         updateStatistics(invoices);
         updateDepartmentTracker(invoices);
         renderRecentInvoices(invoices);
+        renderAwaitingBilling();
     }
 
     refreshDashboard();
 
     // Refresh when another tab updates invoices.
     window.addEventListener("storage", event => {
-        if (event.key === INVOICE_KEY) {
+        if ([INVOICE_KEY, "semasacarePatients", "semasacareLabRequests", "semasacareRadiologyRequests", "semasacarePrescriptions"].includes(event.key) || event.key === null) {
             refreshDashboard();
         }
     });

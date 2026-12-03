@@ -36,6 +36,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const searchInput = document.getElementById("searchRecords");
 
   const dateRangeSelect = document.getElementById("recordDateRange");
+  const recordSortOrder = document.getElementById("recordSortOrder");
 
   const dateFromInput = document.getElementById("recordDateFrom");
 
@@ -382,8 +383,8 @@ document.addEventListener("DOMContentLoaded", () => {
       const uniqueKey = patientRecord.id
         ? String(patientRecord.id)
         : String(
-            patientRecord.email || patientRecord.phone || patientRecord.name,
-          ).toLowerCase();
+          patientRecord.email || patientRecord.phone || patientRecord.name,
+        ).toLowerCase();
 
       if (!patients.some((item) => item._key === uniqueKey)) {
         patients.push({
@@ -950,6 +951,70 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   // =====================================
+  // OPEN PRESCRIPTION FROM A SAVED RECORD
+  // =====================================
+
+  function goToPrescription(record) {
+    if (!record || !record.id) {
+      alert("Please save the consultation record before prescribing.");
+      return;
+    }
+
+    const patient = assignedPatients.find((item) => {
+      const sameId =
+        record.patientId &&
+        String(item.id || "") === String(record.patientId);
+
+      const sameEmail =
+        record.patientEmail &&
+        String(item.email || "").trim().toLowerCase() ===
+        String(record.patientEmail).trim().toLowerCase();
+
+      const sameName =
+        !record.patientId &&
+        !record.patientEmail &&
+        String(item.name || "").trim().toLowerCase() ===
+        String(record.patientName || "").trim().toLowerCase();
+
+      return sameId || sameEmail || sameName;
+    });
+
+    const handoff = {
+      consultationRecordId: record.id,
+      patientId: record.patientId || patient?.id || "",
+      patientName: record.patientName || patient?.name || "",
+      patientEmail: record.patientEmail || patient?.email || "",
+      patientPhone: patient?.phone || "",
+      doctorId: record.doctorId || doctorId,
+      doctorEmail: record.doctorEmail || doctorEmail,
+      doctorName: record.doctorName || currentUser.name || "Doctor",
+      visitDate: record.visitDate || getLocalDateString(),
+      symptoms: record.symptoms || "",
+      diagnosis: record.diagnosis || "",
+      treatment: record.treatment || "",
+      notes: record.notes || "",
+      sentAt: new Date().toISOString()
+    };
+
+    if (!handoff.patientId && !handoff.patientEmail && !handoff.patientPhone) {
+      alert("Patient details are incomplete. Please update the patient record before creating a prescription.");
+      return;
+    }
+
+    try {
+      sessionStorage.setItem(
+        "semasacarePendingPrescription",
+        JSON.stringify(handoff)
+      );
+
+      window.location.href = "prescriptions.html";
+    } catch (error) {
+      console.error("Unable to prepare prescription:", error);
+      alert("Unable to open the prescription page. Please try again.");
+    }
+  }
+
+  // =====================================
   // DISPLAY CONSULTATION RECORDS
   // =====================================
 
@@ -989,19 +1054,42 @@ document.addEventListener("DOMContentLoaded", () => {
         return matchesSearch && matchesFrom && matchesTo;
       })
 
-      // Newest consultation first
       .sort((a, b) => {
-        const dateComparison = normalizeRecordDate(b.visitDate).localeCompare(
-          normalizeRecordDate(a.visitDate),
-        );
+        const sortMode = recordSortOrder?.value || "newest";
+        const dateA = normalizeRecordDate(a.visitDate);
+        const dateB = normalizeRecordDate(b.visitDate);
+        const nameA = String(a.patientName || "").trim().toLowerCase();
+        const nameB = String(b.patientName || "").trim().toLowerCase();
+        const diagnosisA = String(a.diagnosis || "").trim().toLowerCase();
+        const diagnosisB = String(b.diagnosis || "").trim().toLowerCase();
 
-        if (dateComparison !== 0) {
-          return dateComparison;
+        if (sortMode === "oldest") {
+          return dateA.localeCompare(dateB) ||
+            String(a.createdAt || a.updatedAt || "").localeCompare(
+              String(b.createdAt || b.updatedAt || ""),
+            );
         }
 
-        return String(b.createdAt || b.updatedAt || "").localeCompare(
-          String(a.createdAt || a.updatedAt || ""),
-        );
+        if (sortMode === "nameAsc") {
+          return nameA.localeCompare(nameB) ||
+            dateB.localeCompare(dateA);
+        }
+
+        if (sortMode === "nameDesc") {
+          return nameB.localeCompare(nameA) ||
+            dateB.localeCompare(dateA);
+        }
+
+        if (sortMode === "diagnosisAsc") {
+          return diagnosisA.localeCompare(diagnosisB) ||
+            dateB.localeCompare(dateA);
+        }
+
+        // Default: newest consultation first.
+        return dateB.localeCompare(dateA) ||
+          String(b.createdAt || b.updatedAt || "").localeCompare(
+            String(a.createdAt || a.updatedAt || ""),
+          );
       });
 
     // Summary cards reflect the selected date range
@@ -1063,6 +1151,7 @@ document.addEventListener("DOMContentLoaded", () => {
       });
 
       const actionCell = document.createElement("td");
+      actionCell.className = "medical-record-actions";
 
       const viewButton = document.createElement("button");
 
@@ -1074,6 +1163,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
       viewButton.addEventListener("click", () => {
         showRecordDetails(record);
+        showPatientHistory(record);
       });
 
       const editButton = document.createElement("button");
@@ -1088,19 +1178,22 @@ document.addEventListener("DOMContentLoaded", () => {
         editRecord(record);
       });
 
-      const historyButton = document.createElement("button");
+      // Prescription is started from a saved consultation record only.
+      const prescribeButton = document.createElement("button");
 
-      historyButton.type = "button";
+      prescribeButton.type = "button";
 
-      historyButton.className = "medical-history-btn";
+      prescribeButton.className = "medical-history-btn medical-prescribe-btn";
 
-      historyButton.textContent = "History";
+      prescribeButton.innerHTML = '<i class="fas fa-prescription"></i> Prescribe';
 
-      historyButton.addEventListener("click", () => {
-        showPatientHistory(record);
+      prescribeButton.addEventListener("click", () => {
+        goToPrescription(record);
       });
 
-      actionCell.append(viewButton, editButton, historyButton);
+      // View now opens both the selected consultation and the patient's history.
+      // Prescribe replaces the former separate History action.
+      actionCell.append(viewButton, editButton, prescribeButton);
 
       row.appendChild(actionCell);
 
@@ -1440,7 +1533,7 @@ document.addEventListener("DOMContentLoaded", () => {
         String(item.id) === String(record.patientId) ||
         (record.patientEmail &&
           String(item.email || "").toLowerCase() ===
-            String(record.patientEmail).toLowerCase()) ||
+          String(record.patientEmail).toLowerCase()) ||
         (!record.patientId &&
           !record.patientEmail &&
           item.name === record.patientName),
@@ -1500,6 +1593,10 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   searchInput.addEventListener("input", () => {
+    displayRecords(searchInput.value);
+  });
+
+  recordSortOrder?.addEventListener("change", () => {
     displayRecords(searchInput.value);
   });
 
@@ -1566,6 +1663,7 @@ document.addEventListener("DOMContentLoaded", () => {
     searchInput.value = "";
 
     dateRangeSelect.value = "today";
+    if (recordSortOrder) recordSortOrder.value = "newest";
 
     dateFromInput.value = "";
 
@@ -1648,7 +1746,7 @@ document.addEventListener("DOMContentLoaded", () => {
             String(patient._key) === String(selected.patientKey)) ||
           (selected.patientEmail &&
             String(patient.email || "").toLowerCase() ===
-              String(selected.patientEmail).toLowerCase()) ||
+            String(selected.patientEmail).toLowerCase()) ||
           (selected.patientPhone &&
             String(patient.phone || "") === String(selected.patientPhone))
         );

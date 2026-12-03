@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>My Profile & Leave | SemasaCare</title>
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/dashboard.css">
+    <link rel="stylesheet" href="../../css/doctor-my-profile-leave.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <script src="../../js/auth.js" defer></script>
+    <script src="../../js/doctor-my-profile-leave.js" defer></script>
+</head>
+
+<body>
+    <div class="dashboard-container">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-brand"><i class="fas fa-heartbeat"></i><span>SemasaCare</span></div>
+            <div class="sidebar-profile">
+                <div class="profile-icon"><i class="fas fa-user-doctor"></i></div>
+                <div>
+                    <h3 id="doctorName">Doctor</h3>
+                    <p>Doctor</p>
+                </div>
+            </div>
+            <nav class="sidebar-menu">
+                <p class="menu-heading">MAIN MENU</p>
+                <a href="../dashboards/doctor-dashboard.html" class="menu-item"><i
+                        class="fas fa-chart-pie"></i><span>Dashboard</span></a>
+                <a href="appointments.html" class="menu-item"><i class="fas fa-calendar-check"></i><span>My
+                        Appointments</span></a>
+                <a href="patients.html" class="menu-item"><i class="fas fa-user-injured"></i><span>My
+                        Patients</span></a>
+                <p class="menu-heading">PATIENT CARE</p>
+                <a href="medical-records.html" class="menu-item"><i
+                        class="fas fa-stethoscope"></i><span>Consultation</span></a>
+                <a href="prescriptions.html" class="menu-item"><i
+                        class="fas fa-prescription"></i><span>Prescriptions</span></a>
+                <p class="menu-heading">MY ACCOUNT</p>
+                <a href="my-profile-leave.html" class="menu-item active"><i class="fas fa-user-cog"></i><span>My Profile
+                        &amp; Leave</span></a>
+            </nav><button class="logout-btn" id="logoutBtn" type="button"><i
+                    class="fas fa-sign-out-alt"></i><span>Logout</span></button>
+        </aside>
+        <main class="main-content">
+            <header class="top-header">
+                <div class="header-left"><button id="menuToggle" class="menu-toggle" type="button"><i
+                            class="fas fa-bars"></i></button>
+                    <div>
+                        <h2>My Profile &amp; Leave</h2>
+                        <p>Professional details and leave calendar</p>
+                    </div>
+                </div>
+                <div class="header-profile">
+                    <div class="header-avatar"><i class="fas fa-user-doctor"></i></div>
+                    <div>
+                        <h4 id="headerName">Doctor</h4><span>Doctor</span>
+                    </div>
+                </div>
+            </header>
+            <section class="dashboard-content">
+                <div class="page-heading">
+                    <div>
+                        <h1>My Profile &amp; Leave</h1>
+                        <p>Review your profile and manage your leave dates.</p>
+                    </div>
+                </div>
+                <div class="profile-layout">
+                    <section class="section-card profile-card">
+                        <div class="section-heading">
+                            <div>
+                                <h3>Professional Profile</h3>
+                                <p>Your registered professional information</p>
+                            </div>
+                        </div>
+                        <div class="profile-grid">
+                            <div><span>Full Name</span><strong id="detailName">—</strong></div>
+                            <div><span>Email</span><strong id="detailEmail">—</strong></div>
+                            <div><span>Phone</span><strong id="detailPhone">—</strong></div>
+                            <div><span>Department</span><strong id="detailDepartment">—</strong></div>
+                            <div><span>Specialization</span><strong id="detailSpecialization">—</strong></div>
+                            <div><span>Qualification</span><strong id="detailQualification">—</strong></div>
+                            <div><span>Experience</span><strong id="detailExperience">—</strong></div>
+                            <div><span>Registration Number</span><strong id="detailRegistration">—</strong></div>
+                        </div>
+                        <p class="profile-note"><i class="fas fa-info-circle"></i> Profile details are maintained by the
+                            administrator. Contact Admin if any information needs correction.</p>
+                    </section>
+                    <section class="section-card leave-card">
+                        <div class="section-heading leave-heading">
+                            <div>
+                                <h3><i class="fas fa-calendar-days"></i> My Leave</h3>
+                                <p>Add or remove leave dates. No approval step is required.</p>
+                            </div><span id="leaveCount" class="leave-count">0 leave dates</span>
+                        </div>
+                        <form id="leaveForm" class="leave-form">
+                            <div class="form-group"><label for="leaveDate">Leave Date *</label><input type="date"
+                                    id="leaveDate" required></div>
+                            <div class="form-group"><label for="leaveReason">Reason (optional)</label><input type="text"
+                                    id="leaveReason" maxlength="160" placeholder="Reason for your reference"></div>
+                            <button class="primary-btn" type="submit"><i class="fas fa-plus"></i> Add Leave</button>
+                        </form>
+                        <p id="leaveMessage" class="leave-message" aria-live="polite"></p>
+                        <div class="table-responsive">
+                            <table class="dashboard-table leave-table">
+                                <thead>
+                                    <tr>
+                                        <th>Leave Date</th>
+                                        <th>Day</th>
+                                        <th>Reason</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="leaveTableBody">
+                                    <tr>
+                                        <td colspan="4" class="empty-message">Loading leave dates...</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <p class="leave-footnote">Leave dates are saved in your doctor schedule and can be used by the
+                            HMS availability workflow.</p>
+                    </section>
+                </div>
+            </section>
+        </main>
+    </div>
+</body>
+
+</html>

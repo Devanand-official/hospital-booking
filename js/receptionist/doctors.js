@@ -167,16 +167,34 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
 
-    function formatDate(value) {
-
-        if (!value) return "Not configured";
-
-        if (!/^\d{4}-\d{2}-\d{2}$/.test(String(value))) {
-            return value;
+    // Supports both old string entries and new object entries.
+    function getLeaveDateValue(leaveEntry) {
+        if (typeof leaveEntry === "string") {
+            return leaveEntry;
         }
 
-        const [year, month, day] =
-            value.split("-").map(Number);
+        if (leaveEntry && typeof leaveEntry === "object") {
+            return leaveEntry.date ||
+                leaveEntry.leaveDate ||
+                leaveEntry.startDate ||
+                "";
+        }
+
+        return "";
+    }
+
+
+    // Format leave date for display.
+    function formatDate(value) {
+        const dateValue = getLeaveDateValue(value);
+
+        if (!dateValue) return "Not configured";
+
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(String(dateValue))) {
+            return String(dateValue);
+        }
+
+        const [year, month, day] = String(dateValue).split("-").map(Number);
 
         return new Date(year, month - 1, day)
             .toLocaleDateString("en-IN", {
@@ -184,7 +202,26 @@ document.addEventListener("DOMContentLoaded", () => {
                 month: "short",
                 year: "numeric"
             });
+    }
 
+
+    // Convert leave entries into a consistent format.
+    function getNormalizedLeaveDates(schedule) {
+        if (!Array.isArray(schedule?.leaveDates)) {
+            return [];
+        }
+
+        return schedule.leaveDates
+            .map(entry => ({
+                date: getLeaveDateValue(entry),
+                reason: entry && typeof entry === "object"
+                    ? String(entry.reason || "").trim()
+                    : ""
+            }))
+            .filter(entry =>
+                /^\d{4}-\d{2}-\d{2}$/.test(entry.date)
+            )
+            .sort((a, b) => a.date.localeCompare(b.date));
     }
 
 
@@ -206,29 +243,21 @@ document.addEventListener("DOMContentLoaded", () => {
     // ======================================
 
     function getDoctorAttendance(userId, profile) {
-
         const schedule = schedules[String(userId)];
 
-        const leaveDates = Array.isArray(schedule?.leaveDates)
-            ? schedule.leaveDates
-            : [];
-
+        const leaveDates = getNormalizedLeaveDates(schedule);
         const today = getTodayDateString();
 
-        // Today's scheduled leave takes priority.
-
-        if (leaveDates.includes(today)) {
+        // Check whether today is included in the doctor's leave dates.
+        if (leaveDates.some(leave => leave.date === today)) {
             return "On Leave";
         }
-
-        // Match Admin's attendance handling.
 
         if (profile?.attendance === "On Leave") {
             return "Not Set";
         }
 
         return profile?.attendance || "Not Set";
-
     }
 
 
@@ -725,12 +754,13 @@ document.addEventListener("DOMContentLoaded", () => {
         doctorDetailsContent.appendChild(grid);
 
 
-        // Leave dates
+        // ======================================
+        // RECORDED LEAVE DATES
+        // ======================================
 
         const leaveSection = document.createElement("div");
 
         leaveSection.className = "doctor-profile-item";
-
         leaveSection.style.marginTop = "15px";
 
         const leaveHeading = document.createElement("label");
@@ -739,18 +769,23 @@ document.addEventListener("DOMContentLoaded", () => {
 
         const leaveContent = document.createElement("p");
 
-        const leaveDates = Array.isArray(schedule?.leaveDates)
-            ? [...schedule.leaveDates].sort()
-            : [];
+        const leaveDates = getNormalizedLeaveDates(schedule);
 
-        leaveContent.textContent = leaveDates.length
-            ? leaveDates.map(formatDate).join(", ")
-            : "No leave dates recorded";
+        if (leaveDates.length) {
+            leaveContent.textContent = leaveDates.map(leave => {
+                const formattedDate = formatDate(leave.date);
+
+                return leave.reason
+                    ? `${formattedDate} (${leave.reason})`
+                    : formattedDate;
+            }).join(", ");
+        } else {
+            leaveContent.textContent = "No leave dates recorded";
+        }
 
         leaveSection.append(leaveHeading, leaveContent);
 
         doctorDetailsContent.appendChild(leaveSection);
-
 
         doctorDetails.style.display = "block";
 
@@ -758,7 +793,6 @@ document.addEventListener("DOMContentLoaded", () => {
             behavior: "smooth",
             block: "nearest"
         });
-
     }
 
 

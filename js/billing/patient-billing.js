@@ -66,6 +66,9 @@
     const invoicePatientName = invoice => String(invoice.patientName || invoice.patient?.name || invoice.patient?.fullName || "");
     const paymentPatientId = payment => String(payment.patientId || "");
     const paymentPatientName = payment => String(payment.patientName || "");
+    const localDayKey = value => { if (!value) return ""; const raw = String(value); if (/^\d{4}-\d{2}-\d{2}$/.test(raw)) return raw; const d = new Date(raw); return Number.isNaN(d.getTime()) ? "" : `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
+    const todayKey = localDayKey(new Date());
+    const isToday = value => localDayKey(value) === todayKey;
 
     function updateProfile() {
         try {
@@ -131,8 +134,8 @@
     function findPatientRecords(patient) {
         return {
             patient,
-            invoices: invoices.filter(invoice => patientMatchesRecord(patient, invoice)),
-            payments: payments.filter(payment => patientMatchesRecord(patient, payment))
+            invoices: invoices.filter(invoice => patientMatchesRecord(patient, invoice) && isToday(invoiceDate(invoice))),
+            payments: payments.filter(payment => patientMatchesRecord(patient, payment) && isToday(paymentDate(payment)))
         };
     }
 

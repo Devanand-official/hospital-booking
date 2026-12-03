@@ -220,8 +220,8 @@
     }
 
     function updateStatistics() {
-        const results = getArray(RESULT_KEY);
-        const reports = getArray(REPORT_KEY);
+        const results = LabDateFilter.filter(getArray(RESULT_KEY), result => result.updatedAt || result.createdAt);
+        const reports = LabDateFilter.filter(getArray(REPORT_KEY), report => report.releasedAt || report.verifiedAt || report.createdAt || report.date);
 
         const pending = results.filter(result =>
             isEligibleForVerification(result) &&
@@ -251,7 +251,7 @@
     // --------------------------------------------------
 
     function renderPendingReports() {
-        const results = getArray(RESULT_KEY);
+        const results = LabDateFilter.filter(getArray(RESULT_KEY), result => result.updatedAt || result.createdAt);
 
         const search = document.getElementById("pendingSearch")
             .value.trim().toLowerCase();
@@ -310,7 +310,7 @@
     // --------------------------------------------------
 
     function renderReleasedReports() {
-        const reports = getArray(REPORT_KEY);
+        const reports = LabDateFilter.filter(getArray(REPORT_KEY), report => report.releasedAt || report.verifiedAt || report.createdAt || report.date);
 
         const search = document.getElementById("releasedSearch")
             .value.trim().toLowerCase();
@@ -666,6 +666,8 @@
 
     document.getElementById("refreshReports")
         .addEventListener("click", refreshPage);
+
+    document.addEventListener("lab:date-range-change", refreshPage);
 
     pendingReportsBody.addEventListener("click", function (event) {
         const button = event.target.closest("[data-review-id]");

@@ -16,6 +16,110 @@
 
     <script src="../../js/auth.js" defer></script>
     <script src="../../js/radiology/requests.js" defer></script>
+    <style>
+        /* Compact, single-row request date controls */
+        .request-toolbar {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .request-toolbar>.request-search-box {
+            flex: 1 1 320px;
+            min-width: 220px;
+        }
+
+        .request-toolbar>select {
+            flex: 0 0 155px;
+            min-width: 135px;
+        }
+
+        .request-date-filter {
+            display: flex !important;
+            align-items: center;
+            flex: 1 1 100%;
+            flex-wrap: nowrap;
+            gap: 8px;
+            width: 100%;
+            min-width: 0;
+            margin: 2px 0 0;
+            padding: 0;
+            border: 0;
+            background: transparent;
+        }
+
+        .request-date-filter label {
+            flex: 0 0 auto;
+            margin: 0;
+            color: #526b76;
+            font-size: 12px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .request-date-filter select {
+            flex: 0 1 190px;
+            width: 190px;
+            min-width: 145px;
+            max-width: 190px;
+        }
+
+        .request-date-filter input[type="date"] {
+            flex: 0 1 150px;
+            width: 150px;
+            min-width: 125px;
+        }
+
+        .request-date-filter select,
+        .request-date-filter input[type="date"] {
+            height: 40px;
+            padding: 8px 10px;
+            border: 1px solid #dce5eb;
+            border-radius: 8px;
+            background: #fff;
+            color: #526b76;
+            font-size: 12px;
+        }
+
+        .request-date-filter button {
+            flex: 0 0 auto;
+            height: 40px;
+            min-width: 66px;
+            padding: 0 14px;
+            border: 1px solid #dce5eb;
+            border-radius: 8px;
+            background: #fff;
+            color: #087f80;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .request-date-filter .request-date-apply-btn {
+            border-color: #087f80;
+            background: #087f80;
+            color: #fff;
+        }
+
+        .request-date-filter button:hover {
+            filter: brightness(.96);
+        }
+
+        @media (max-width: 900px) {
+            .request-date-filter {
+                flex-wrap: wrap;
+            }
+
+            .request-date-filter select {
+                flex: 1 1 180px;
+            }
+
+            .request-date-filter input[type="date"] {
+                flex: 1 1 140px;
+            }
+        }
+    </style>
 </head>
 
 <body>
@@ -222,15 +326,24 @@
                             <option value="critical">Critical</option>
                         </select>
 
-                        <div class="request-date-filter">
-                            <label for="requestDateFrom">Date From</label>
+                        <div class="request-date-filter" role="group" aria-label="Filter requests by date">
+                            <label class="date-range-label" for="requestDateRange">Date range</label>
+                            <select id="requestDateRange" aria-label="Select date range">
+                                <option value="today" selected>Today</option>
+                                <option value="last7">Last 7 Days</option>
+                                <option value="thisMonth">This Month</option>
+                                <option value="lastMonth">Last Month</option>
+                                <option value="custom">Custom Range</option>
+                                <option value="all">All Time</option>
+                            </select>
+                            <label for="requestDateFrom">From</label>
                             <input type="date" id="requestDateFrom" aria-label="Request date from">
-
-                            <label for="requestDateTo">Date To</label>
+                            <label for="requestDateTo">To</label>
                             <input type="date" id="requestDateTo" aria-label="Request date to">
-
-                            <button type="button" id="clearRequestDateFilter" class="request-date-clear-btn">Clear
-                                Dates</button>
+                            <button type="button" id="applyRequestDateFilter"
+                                class="request-date-apply-btn">Apply</button>
+                            <button type="button" id="clearRequestDateFilter"
+                                class="request-date-clear-btn">Reset</button>
                         </div>
 
                     </div>

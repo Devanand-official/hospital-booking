@@ -474,11 +474,14 @@ document.addEventListener("DOMContentLoaded", function () {
         const images = getRadiologyImages();
         const reports = getRadiologyReports();
 
-        const pendingCount = requests.filter(function (request) {
+        const today = getLocalDateString();
+        const todayRequests = requests.filter(function (request) {
+            const requestDate = firstAvailableValue(request, ["requestDate", "createdAt", "requestedAt", "date"], "");
+            return String(requestDate).slice(0, 10) === today;
+        });
+        const pendingCount = todayRequests.filter(function (request) {
             return getNormalizedStatus(request) === "pending";
         }).length;
-
-        const today = getLocalDateString();
 
         const todaySchedules = schedules.filter(function (schedule) {
             const scheduleDate = firstAvailableValue(schedule, [
@@ -493,13 +496,17 @@ document.addEventListener("DOMContentLoaded", function () {
         });
 
         const inProgressCount = images.filter(function (image) {
-            return getNormalizedStatus(image) === "progress";
+            const imageDate = firstAvailableValue(image, ["imagingDate", "performedAt", "createdAt", "date"], "");
+            return String(imageDate).slice(0, 10) === today && getNormalizedStatus(image) === "progress";
         }).length;
 
-        const finalizedReports = reports.filter(isReportFinalized);
+        const finalizedReports = reports.filter(function (report) {
+            const reportDate = firstAvailableValue(report, ["reportDate", "releasedAt", "verifiedAt", "createdAt", "date"], "");
+            return String(reportDate).slice(0, 10) === today && isReportFinalized(report);
+        });
 
         if (totalRequestsElement) {
-            totalRequestsElement.textContent = requests.length;
+            totalRequestsElement.textContent = todayRequests.length;
         }
 
         if (pendingRequestsElement) {

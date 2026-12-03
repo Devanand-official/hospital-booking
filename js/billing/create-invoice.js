@@ -115,6 +115,14 @@ document.addEventListener("DOMContentLoaded", () => {
         );
     }
 
+    function localDayKey(value) {
+        if (!value) return ""; const raw = String(value);
+        if (/^\d{4}-\d{2}-\d{2}$/.test(raw)) return raw;
+        const d = new Date(raw); return Number.isNaN(d.getTime()) ? "" : `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    }
+    const todayKey = localDayKey(new Date());
+    function isTodayRecord(record) { const date = record.requestDate || record.prescriptionDate || record.createdAt || record.date || record.issuedAt; return !date || localDayKey(date) === todayKey; }
+
     function getPatientPhone(patient) {
         return (
             patient.phone ||
@@ -342,7 +350,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     function loadLabItems(patient) {
         const patientRequests = labRequests.filter(request =>
-            belongsToPatient(request, patient) &&
+            belongsToPatient(request, patient) && isTodayRecord(request) &&
             !isCancelled(request.status)
         );
 
@@ -407,7 +415,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     function loadRadiologyItems(patient) {
         const patientRequests = radiologyRequests.filter(request =>
-            belongsToPatient(request, patient) &&
+            belongsToPatient(request, patient) && isTodayRecord(request) &&
             !isCancelled(request.status)
         );
 
@@ -473,7 +481,7 @@ document.addEventListener("DOMContentLoaded", () => {
     function loadPharmacyItems(patient) {
         const patientPrescriptions = prescriptions.filter(
             prescription =>
-                belongsToPatient(prescription, patient) &&
+                belongsToPatient(prescription, patient) && isTodayRecord(prescription) &&
                 !isCancelled(prescription.status)
         );
 
@@ -1041,7 +1049,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 `Payment Status: Unpaid`
             );
 
-            window.location.href = "invoices.html";
+            window.location.href = `payments.html?invoiceId=${encodeURIComponent(invoiceId)}`;
 
         } catch (error) {
             console.error("Invoice creation error:", error);
@@ -1095,6 +1103,15 @@ document.addEventListener("DOMContentLoaded", () => {
 
     loadAllData();
     populatePatients();
+
+    try {
+        const handoff = JSON.parse(sessionStorage.getItem("semasacareBillingHandoff") || "null");
+        if (handoff && handoff.patientId) {
+            const index = patients.findIndex(p => getPatientId(p) === String(handoff.patientId));
+            if (index >= 0) { patientSelect.value = String(index); handlePatientSelection(); }
+            sessionStorage.removeItem("semasacareBillingHandoff");
+        }
+    } catch (error) { console.warn("Unable to apply billing handoff", error); }
 
     const today = new Date();
 

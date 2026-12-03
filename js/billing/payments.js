@@ -46,6 +46,10 @@
     const invoiceTotal = (invoice) => roundMoney(invoice.totalAmount ?? invoice.amount ?? invoice.subtotal);
     const invoicePatient = (invoice) => invoice.patientName || "Unknown Patient";
     const invoiceDate = (invoice) => invoice.invoiceDate || invoice.createdAt || "";
+    const localDayKey = value => { if (!value) return ""; const raw = String(value); if (/^\d{4}-\d{2}-\d{2}$/.test(raw)) return raw; const d = new Date(raw); return Number.isNaN(d.getTime()) ? "" : `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
+    const todayKey = localDayKey(new Date());
+    const todaysInvoices = () => invoices.filter(invoice => localDayKey(invoiceDate(invoice)) === todayKey);
+    const todaysPayments = () => payments.filter(payment => localDayKey(payment.paymentDate || payment.createdAt) === todayKey);
     const itemLabel = (item) => item.serviceName || item.medicineName || item.testName || item.examination || item.name || "Invoice item";
     const itemDepartment = (item, invoice) => String(item.department || item.category || item.sourceType || invoice.department || "General");
     const itemReference = (item) => item.sourceRequestId || item.requestId || item.prescriptionId || item.referenceId || item.id || "—";
@@ -117,9 +121,9 @@
     }
 
     function renderStats() {
-        const received = payments.reduce((sum, payment) => sum + number(payment.amount), 0);
-        const outstanding = invoices.reduce((sum, invoice) => sum + invoiceBalance(invoice), 0);
-        const openCount = invoices.filter(invoice => invoiceBalance(invoice) > 0.009).length;
+        const received = todaysPayments().reduce((sum, payment) => sum + number(payment.amount), 0);
+        const outstanding = todaysInvoices().reduce((sum, invoice) => sum + invoiceBalance(invoice), 0);
+        const openCount = todaysInvoices().filter(invoice => invoiceBalance(invoice) > 0.009).length;
         $("totalReceived").textContent = money(received);
         $("totalOutstanding").textContent = money(outstanding);
         $("openInvoiceCount").textContent = String(openCount);
@@ -138,7 +142,7 @@
             "Paid": 3
         };
 
-        const rows = invoices.filter(invoice => {
+        const rows = todaysInvoices().filter(invoice => {
             const status = statusFor(invoice);
             const searchable = [
                 invoiceIdOf(invoice),
@@ -171,7 +175,7 @@
 
 
         if (!rows.length) {
-            body.innerHTML = `<tr><td colspan="8" class="empty-message">${invoices.length ? "No invoices match these filters." : "No invoices found. Create an invoice first."}</td></tr>`;
+            body.innerHTML = `<tr><td colspan="8" class="empty-message">${todaysInvoices().length ? "No invoices match these filters." : "No invoices created today. Create an invoice first."}</td></tr>`;
             return;
         }
 
@@ -509,4 +513,9 @@
 
     updateProfile();
     loadData();
+    const requestedInvoiceId = new URLSearchParams(window.location.search).get("invoiceId");
+    if (requestedInvoiceId) {
+        const openRequested = () => { if (invoices.some(item => invoiceIdOf(item) === requestedInvoiceId)) openPaymentModal(requestedInvoiceId); };
+        openRequested();
+    }
 })();

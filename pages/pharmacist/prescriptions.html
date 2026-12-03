@@ -141,12 +141,38 @@
                                 placeholder="Search prescription, patient or doctor...">
                         </div>
 
-                        <select id="statusFilter" class="rx-filter">
+                        <select id="prescriptionDateRange" class="rx-filter" aria-label="Filter by prescription date">
+                            <option value="today" selected>Today</option>
+                            <option value="last7">Last 7 Days</option>
+                            <option value="thisMonth">This Month</option>
+                            <option value="lastMonth">Last Month</option>
+                            <option value="custom">Custom Range</option>
+                            <option value="all">All Time</option>
+                        </select>
+
+                        <select id="statusFilter" class="rx-filter" aria-label="Filter by prescription status">
                             <option value="all">All Statuses</option>
                             <option value="pending">Pending</option>
                             <option value="partial">Partially Dispensed</option>
                             <option value="dispensed">Dispensed</option>
                         </select>
+                    </div>
+
+                    <div id="prescriptionCustomRange" class="rx-custom-range" hidden>
+                        <div>
+                            <label for="prescriptionDateFrom">From Date</label>
+                            <input type="date" id="prescriptionDateFrom">
+                        </div>
+                        <div>
+                            <label for="prescriptionDateTo">To Date</label>
+                            <input type="date" id="prescriptionDateTo">
+                        </div>
+                        <button type="button" id="filterPrescriptionsBtn" class="prescription-filter-btn">
+                            <i class="fas fa-filter"></i> Apply
+                        </button>
+                        <button type="button" id="clearPrescriptionFiltersBtn" class="prescription-filter-btn">
+                            <i class="fas fa-rotate-left"></i> Reset
+                        </button>
                     </div>
 
                     <div class="table-responsive">

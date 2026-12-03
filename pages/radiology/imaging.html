@@ -15,6 +15,91 @@
 
     <script src="../../js/auth.js" defer></script>
     <script src="../../js/radiology/imaging.js" defer></script>
+    <style>
+        .rad-heading-actions {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 12px;
+            flex-wrap: wrap
+        }
+
+        .rad-period-filter {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: nowrap;
+            padding: 8px 10px;
+            background: var(--card-bg, #fff);
+            border: 1px solid var(--border-color, #e5e7eb);
+            border-radius: 10px;
+            white-space: nowrap
+        }
+
+        .rad-period-filter label {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-color, #374151)
+        }
+
+        .rad-period-filter select,
+        .rad-period-filter input {
+            height: 36px;
+            min-width: 0;
+            padding: 6px 9px;
+            border: 1px solid var(--border-color, #d1d5db);
+            border-radius: 7px;
+            background: #fff;
+            color: #374151;
+            font: inherit
+        }
+
+        .rad-period-filter select {
+            width: 132px
+        }
+
+        .rad-period-filter input {
+            width: 142px
+        }
+
+        .rad-period-filter button {
+            height: 36px;
+            padding: 0 13px;
+            border: 0;
+            border-radius: 7px;
+            background: var(--primary-color, #0f766e);
+            color: #fff;
+            font-weight: 600;
+            cursor: pointer
+        }
+
+        .rad-period-filter button#radReset {
+            background: #eef3f4;
+            color: #29434b;
+            border: 1px solid #dce5e7
+        }
+
+        @media(max-width:1150px) {
+            .rad-heading-actions {
+                justify-content: flex-start
+            }
+
+            .rad-period-filter {
+                flex-wrap: wrap;
+                white-space: normal
+            }
+        }
+
+        @media(max-width:650px) {
+            .rad-period-filter {
+                width: 100%
+            }
+
+            .rad-period-filter input {
+                flex: 1 1 130px
+            }
+        }
+    </style>
 </head>
 
 <body>
@@ -127,10 +212,30 @@
                         </p>
                     </div>
 
-                    <div class="dashboard-date" id="dashboardDate">
-                        <i class="fas fa-calendar-days"></i>
-                        <span>Loading date...</span>
+                    <div class="rad-heading-actions">
+                        <div class="dashboard-date" id="dashboardDate">
+                            <i class="fas fa-calendar-days"></i>
+                            <span>Loading date...</span>
+                        </div>
+                        <section class="rad-period-filter" aria-label="Filter imaging records by date">
+                            <label for="radPeriod">Date range</label>
+                            <select id="radPeriod">
+                                <option value="today" selected>Today</option>
+                                <option value="last7">Last 7 Days</option>
+                                <option value="thisMonth">This Month</option>
+                                <option value="lastMonth">Last Month</option>
+                                <option value="custom">Custom Range</option>
+                                <option value="all">All Time</option>
+                            </select>
+                            <label for="radFrom">From</label>
+                            <input type="date" id="radFrom" aria-label="From date">
+                            <label for="radTo">To</label>
+                            <input type="date" id="radTo" aria-label="To date">
+                            <button type="button" id="radApply">Apply</button>
+                            <button type="button" id="radReset">Reset</button>
+                        </section>
                     </div>
+
                 </div>
 
                 <!-- STATISTICS -->
@@ -163,9 +268,9 @@
                             <i class="fas fa-circle-check"></i>
                         </div>
                         <div class="imaging-stat-info">
-                            <p>Completed Today</p>
+                            <p>Completed Procedures</p>
                             <h2 id="completedTodayCount">0</h2>
-                            <span>Completed procedures</span>
+                            <span>Completed in selected period</span>
                         </div>
                     </article>
 
@@ -176,7 +281,7 @@
                         <div class="imaging-stat-info">
                             <p>Total Procedures</p>
                             <h2 id="totalImagingCount">0</h2>
-                            <span>Recorded imaging procedures</span>
+                            <span>Records in selected period</span>
                         </div>
                     </article>
 
@@ -216,18 +321,6 @@
                             <option value="in progress">In Progress</option>
                             <option value="completed">Completed</option>
                         </select>
-
-                        <div class="imaging-date-filter">
-                            <label for="imagingDateFrom">Date From</label>
-                            <input type="date" id="imagingDateFrom" aria-label="Scheduled date from">
-
-                            <label for="imagingDateTo">Date To</label>
-                            <input type="date" id="imagingDateTo" aria-label="Scheduled date to">
-
-                            <button type="button" id="clearImagingDateFilter" class="imaging-date-clear-btn">Clear
-                                Dates</button>
-                        </div>
-
                     </div>
 
                     <div class="table-responsive">

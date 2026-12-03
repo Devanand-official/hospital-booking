@@ -431,3 +431,193 @@
 .dashboard-table th:last-child {
     text-align: center;
 }
+
+/* ==========================================
+   SEMASACARE - PHARMACY PRESCRIPTION FILTERS
+   ========================================== */
+
+.rx-toolbar {
+    display: grid;
+    grid-template-columns: minmax(260px, 1fr) minmax(190px, 220px) minmax(190px, 220px);
+    align-items: center;
+    gap: 16px;
+    width: 100%;
+    margin: 18px 0 14px;
+}
+
+.rx-search {
+    position: relative;
+    min-width: 0;
+    width: 100%;
+}
+
+.rx-search input {
+    width: 100%;
+    min-height: 44px;
+    box-sizing: border-box;
+    padding: 10px 14px 10px 42px;
+    border: 1px solid #dce4e8;
+    border-radius: 9px;
+    background: #fff;
+    color: #183b4a;
+    font: inherit;
+    outline: none;
+    transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+.rx-search>i {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #82939b;
+    pointer-events: none;
+}
+
+.rx-search input:focus,
+.rx-filter:focus,
+.rx-custom-range input:focus {
+    border-color: #078b88;
+    box-shadow: 0 0 0 3px rgba(7, 139, 136, .12);
+    outline: none;
+}
+
+.rx-filter {
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    box-sizing: border-box;
+    padding: 9px 34px 9px 12px;
+    border: 1px solid #dce4e8;
+    border-radius: 9px;
+    background-color: #fff;
+    color: #244653;
+    font: inherit;
+    cursor: pointer;
+}
+
+/* Custom date range: a separate, clearly aligned row */
+.rx-custom-range {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 14px;
+    width: 100%;
+    margin: 0 0 18px;
+    padding: 16px;
+    box-sizing: border-box;
+    border: 1px solid #e3ebee;
+    border-radius: 10px;
+    background: #f8fbfc;
+}
+
+.rx-custom-range[hidden] {
+    display: none !important;
+}
+
+.rx-custom-range>div {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 190px;
+}
+
+.rx-custom-range label {
+    display: block;
+    margin: 0;
+    color: #385563;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+.rx-custom-range input[type="date"] {
+    width: 220px;
+    max-width: 100%;
+    min-height: 42px;
+    box-sizing: border-box;
+    padding: 8px 10px;
+    border: 1px solid #d5e0e4;
+    border-radius: 8px;
+    background: #fff;
+    color: #244653;
+    font: inherit;
+}
+
+.prescription-filter-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 42px;
+    padding: 9px 17px;
+    border: 1px solid #078b88;
+    border-radius: 8px;
+    background: #078b88;
+    color: #fff;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background .2s ease, transform .2s ease;
+}
+
+.prescription-filter-btn:hover {
+    background: #067773;
+}
+
+.prescription-filter-btn:active {
+    transform: translateY(1px);
+}
+
+#clearPrescriptionFiltersBtn {
+    border-color: #d5e0e4;
+    background: #fff;
+    color: #385563;
+}
+
+#clearPrescriptionFiltersBtn:hover {
+    background: #edf3f5;
+}
+
+/* Keep the table visually separated from the controls */
+.rx-toolbar+.rx-custom-range+.table-responsive,
+.rx-toolbar+.table-responsive {
+    margin-top: 8px;
+}
+
+@media (max-width: 900px) {
+    .rx-toolbar {
+        grid-template-columns: minmax(0, 1fr) minmax(170px, 1fr);
+    }
+
+    .rx-search {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 560px) {
+    .rx-toolbar {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .rx-search {
+        grid-column: auto;
+    }
+
+    .rx-custom-range {
+        align-items: stretch;
+        flex-direction: column;
+        gap: 12px;
+        padding: 13px;
+    }
+
+    .rx-custom-range>div,
+    .rx-custom-range input[type="date"],
+    .prescription-filter-btn {
+        width: 100%;
+        min-width: 0;
+        box-sizing: border-box;
+    }
+}

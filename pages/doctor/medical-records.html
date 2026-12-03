@@ -1,937 +1,746 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <title>Consultation | SemasaCare</title>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <link rel="stylesheet" href="../../css/style.css" />
-    <link rel="stylesheet" href="../../css/dashboard.css" />
-    <link rel="stylesheet" href="../../css/doctor-medical-records.css" />
-    <link
-      rel="stylesheet"
-      href="../../css/doctor-medical-records-enhancements.css"
-    />
-    <link rel="stylesheet" href="../../css/doctor-lab-results.css" />
-    <link rel="stylesheet" href="../../css/doctor-history-date-filters.css" />
-    <link
-      rel="stylesheet"
-      href="../../css/doctor-radiology-history-status.css"
-    />
+  <title>Consultation | SemasaCare</title>
 
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
-    />
+  <link rel="stylesheet" href="../../css/style.css" />
+  <link rel="stylesheet" href="../../css/dashboard.css" />
+  <link rel="stylesheet" href="../../css/doctor-medical-records.css" />
+  <link rel="stylesheet" href="../../css/doctor-medical-records-enhancements.css" />
+  <link rel="stylesheet" href="../../css/doctor-lab-results.css" />
+  <link rel="stylesheet" href="../../css/doctor-history-date-filters.css" />
+  <link rel="stylesheet" href="../../css/doctor-radiology-history-status.css" />
 
-    <script src="../../js/auth.js" defer></script>
-    <script src="../../js/doctor-medical-records.js" defer></script>
-    <script src="../../js/doctor-lab-history.js" defer></script>
-    <script src="../../js/doctor-radiology-history.js" defer></script>
-  </head>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
 
-  <body>
-    <div class="dashboard-container">
-      <aside class="sidebar" id="sidebar">
-        <div class="sidebar-brand">
-          <i class="fas fa-heartbeat"></i>
-          <span>SemasaCare</span>
+  <script src="../../js/auth.js" defer></script>
+  <script src="../../js/doctor-medical-records.js" defer></script>
+  <script src="../../js/doctor-lab-history.js" defer></script>
+  <script src="../../js/doctor-radiology-history.js" defer></script>
+</head>
+
+<body>
+  <div class="dashboard-container">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <i class="fas fa-heartbeat"></i>
+        <span>SemasaCare</span>
+      </div>
+
+      <div class="sidebar-profile">
+        <div class="profile-icon">
+          <i class="fas fa-user-doctor"></i>
+        </div>
+        <div>
+          <h3 id="doctorName">Doctor</h3>
+          <p>Doctor</p>
+        </div>
+      </div>
+
+      <nav class="sidebar-menu">
+        <p class="menu-heading">MAIN MENU</p>
+
+        <a href="../dashboards/doctor-dashboard.html" class="menu-item">
+          <i class="fas fa-chart-pie"></i>
+          <span>Dashboard</span>
+        </a>
+
+        <a href="appointments.html" class="menu-item">
+          <i class="fas fa-calendar-check"></i>
+          <span>My Appointments</span>
+        </a>
+
+        <a href="patients.html" class="menu-item">
+          <i class="fas fa-user-injured"></i>
+          <span>My Patients</span>
+        </a>
+
+        <p class="menu-heading">PATIENT CARE</p>
+
+        <a href="medical-records.html" class="menu-item active">
+          <i class="fas fa-stethoscope"></i>
+          <span>Consultation</span>
+        </a>
+
+        <a href="prescriptions.html" class="menu-item">
+          <i class="fas fa-prescription"></i>
+          <span>Prescriptions</span>
+        </a>
+        <p class="menu-heading">MY ACCOUNT</p>
+
+        <a href="../doctor/my-profile-leave.html" class="menu-item">
+          <i class="fas fa-user-cog"></i>
+          <span>My Profile &amp; Leave</span>
+        </a>
+      </nav>
+
+      <button class="logout-btn" id="logoutBtn" type="button">
+        <i class="fas fa-sign-out-alt"></i>
+        <span>Logout</span>
+      </button>
+    </aside>
+
+    <main class="main-content">
+      <header class="top-header">
+        <div class="header-left">
+          <button id="menuToggle" class="menu-toggle" type="button">
+            <i class="fas fa-bars"></i>
+          </button>
+
+          <div>
+            <h2>Consultation</h2>
+            <p>Manage patient consultations and clinical records</p>
+          </div>
         </div>
 
-        <div class="sidebar-profile">
-          <div class="profile-icon">
+        <div class="header-profile">
+          <div class="header-avatar">
             <i class="fas fa-user-doctor"></i>
           </div>
           <div>
-            <h3 id="doctorName">Doctor</h3>
-            <p>Doctor</p>
+            <h4 id="headerName">Doctor</h4>
+            <span>Doctor</span>
+          </div>
+        </div>
+      </header>
+
+      <section class="dashboard-content">
+        <div class="page-heading">
+          <div>
+            <h1>Consultation</h1>
+            <p>Create and review patient consultations.</p>
+          </div>
+
+          <button class="medical-add-btn" id="newRecordBtn" type="button">
+            <i class="fas fa-plus"></i> New Consultation
+          </button>
+        </div>
+
+        <!-- STATISTICS -->
+        <div class="medical-stats">
+          <div class="medical-stat-card">
+            <div class="medical-stat-icon">
+              <i class="fas fa-file-medical"></i>
+            </div>
+            <div>
+              <p>Total Records</p>
+              <h2 id="totalRecords">0</h2>
+            </div>
+          </div>
+
+          <div class="medical-stat-card">
+            <div class="medical-stat-icon">
+              <i class="fas fa-users"></i>
+            </div>
+            <div>
+              <p>Patients Recorded</p>
+              <h2 id="recordedPatients">0</h2>
+            </div>
           </div>
         </div>
 
-        <nav class="sidebar-menu">
-          <p class="menu-heading">MAIN MENU</p>
-
-          <a href="../dashboards/doctor-dashboard.html" class="menu-item">
-            <i class="fas fa-chart-pie"></i>
-            <span>Dashboard</span>
-          </a>
-
-          <a href="appointments.html" class="menu-item">
-            <i class="fas fa-calendar-check"></i>
-            <span>My Appointments</span>
-          </a>
-
-          <a href="patients.html" class="menu-item">
-            <i class="fas fa-user-injured"></i>
-            <span>My Patients</span>
-          </a>
-
-          <p class="menu-heading">PATIENT CARE</p>
-
-          <a href="medical-records.html" class="menu-item active">
-            <i class="fas fa-stethoscope"></i>
-            <span>Consultation</span>
-          </a>
-
-          <a href="prescriptions.html" class="menu-item">
-            <i class="fas fa-prescription"></i>
-            <span>Prescriptions</span>
-          </a>
-          <p class="menu-heading">MY ACCOUNT</p>
-
-          <a href="../doctor/my-profile-leave.html" class="menu-item">
-            <i class="fas fa-user-cog"></i>
-            <span>My Profile &amp; Leave</span>
-          </a>
-        </nav>
-
-        <button class="logout-btn" id="logoutBtn" type="button">
-          <i class="fas fa-sign-out-alt"></i>
-          <span>Logout</span>
-        </button>
-      </aside>
-
-      <main class="main-content">
-        <header class="top-header">
-          <div class="header-left">
-            <button id="menuToggle" class="menu-toggle" type="button">
-              <i class="fas fa-bars"></i>
-            </button>
-
+        <!-- CREATE RECORD -->
+        <div class="section-card medical-form-card" id="recordFormSection">
+          <div class="section-heading">
             <div>
-              <h2>Consultation</h2>
-              <p>Manage patient consultations and clinical records</p>
+              <h3 id="formTitle">Create Consultation</h3>
+              <p>Enter the patient's consultation details below.</p>
             </div>
           </div>
 
-          <div class="header-profile">
-            <div class="header-avatar">
-              <i class="fas fa-user-doctor"></i>
-            </div>
-            <div>
-              <h4 id="headerName">Doctor</h4>
-              <span>Doctor</span>
-            </div>
-          </div>
-        </header>
+          <form id="medicalRecordForm">
+            <input type="hidden" id="recordId" />
 
-        <section class="dashboard-content">
-          <div class="page-heading">
-            <div>
-              <h1>Consultation</h1>
-              <p>Create and review patient consultations.</p>
-            </div>
-
-            <button class="medical-add-btn" id="newRecordBtn" type="button">
-              <i class="fas fa-plus"></i> New Consultation
-            </button>
-          </div>
-
-          <!-- STATISTICS -->
-          <div class="medical-stats">
-            <div class="medical-stat-card">
-              <div class="medical-stat-icon">
-                <i class="fas fa-file-medical"></i>
+            <div class="medical-form-grid">
+              <div class="form-group">
+                <label for="patientSelect">Patient *</label>
+                <select id="patientSelect" required>
+                  <option value="">Select patient</option>
+                </select>
               </div>
-              <div>
-                <p>Total Records</p>
-                <h2 id="totalRecords">0</h2>
-              </div>
-            </div>
 
-            <div class="medical-stat-card">
-              <div class="medical-stat-icon">
-                <i class="fas fa-users"></i>
+              <div class="form-group">
+                <label for="visitDate">Consultation Date *</label>
+                <input type="date" id="visitDate" required />
               </div>
-              <div>
-                <p>Patients Recorded</p>
-                <h2 id="recordedPatients">0</h2>
+
+              <div class="form-group full-width">
+                <label for="symptoms">Symptoms / Complaints *</label>
+                <textarea id="symptoms" rows="3" placeholder="Enter reported symptoms" required></textarea>
               </div>
-            </div>
-          </div>
 
-          <!-- CREATE RECORD -->
-          <div class="section-card medical-form-card" id="recordFormSection">
-            <div class="section-heading">
-              <div>
-                <h3 id="formTitle">Create Consultation</h3>
-                <p>Enter the patient's consultation details below.</p>
+              <div class="form-group full-width">
+                <label for="diagnosis">Diagnosis *</label>
+                <textarea id="diagnosis" rows="3" placeholder="Enter diagnosis" required></textarea>
               </div>
-            </div>
 
-            <form id="medicalRecordForm">
-              <input type="hidden" id="recordId" />
-
-              <div class="medical-form-grid">
-                <div class="form-group">
-                  <label for="patientSelect">Patient *</label>
-                  <select id="patientSelect" required>
-                    <option value="">Select patient</option>
-                  </select>
+              <!-- LABORATORY TEST ORDERING -->
+              <div class="form-group full-width lab-order-section">
+                <div class="lab-order-heading">
+                  <div>
+                    <h3>
+                      <i class="fas fa-flask"></i> Laboratory Test Orders
+                    </h3>
+                    <p>
+                      Choose the investigations required for this patient.
+                    </p>
+                  </div>
+                  <span class="lab-order-tag">Optional</span>
                 </div>
 
-                <div class="form-group">
-                  <label for="visitDate">Consultation Date *</label>
-                  <input type="date" id="visitDate" required />
+                <div class="lab-test-grid">
+                  <label class="lab-test-option">
+                    <input type="checkbox" name="labTest" value="LAB-001" data-test-name="Complete Blood Count (CBC)" />
+                    <span>Complete Blood Count (CBC)</span>
+                  </label>
+
+                  <label class="lab-test-option">
+                    <input type="checkbox" name="labTest" value="LAB-002" data-test-name="Blood Glucose" />
+                    <span>Blood Glucose</span>
+                  </label>
+
+                  <label class="lab-test-option">
+                    <input type="checkbox" name="labTest" value="LAB-003" data-test-name="HbA1c" />
+                    <span>HbA1c</span>
+                  </label>
+
+                  <label class="lab-test-option">
+                    <input type="checkbox" name="labTest" value="LAB-004" data-test-name="Lipid Profile" />
+                    <span>Lipid Profile</span>
+                  </label>
+
+                  <label class="lab-test-option">
+                    <input type="checkbox" name="labTest" value="LAB-005" data-test-name="Liver Function Test (LFT)" />
+                    <span>Liver Function Test (LFT)</span>
+                  </label>
+
+                  <label class="lab-test-option">
+                    <input type="checkbox" name="labTest" value="LAB-006" data-test-name="Kidney Function Test (KFT)" />
+                    <span>Kidney Function Test (KFT)</span>
+                  </label>
+
+                  <label class="lab-test-option">
+                    <input type="checkbox" name="labTest" value="LAB-007" data-test-name="Thyroid Profile" />
+                    <span>Thyroid Profile</span>
+                  </label>
+
+                  <label class="lab-test-option">
+                    <input type="checkbox" name="labTest" value="LAB-008" data-test-name="Urine Routine Examination" />
+                    <span>Urine Routine Examination</span>
+                  </label>
+
+                  <label class="lab-test-option">
+                    <input type="checkbox" name="labTest" value="LAB-009" data-test-name="Electrolytes" />
+                    <span>Electrolytes</span>
+                  </label>
+
+                  <label class="lab-test-option">
+                    <input type="checkbox" name="labTest" value="LAB-010" data-test-name="ESR" />
+                    <span>ESR</span>
+                  </label>
                 </div>
 
-                <div class="form-group full-width">
-                  <label for="symptoms">Symptoms / Complaints *</label>
-                  <textarea
-                    id="symptoms"
-                    rows="3"
-                    placeholder="Enter reported symptoms"
-                    required
-                  ></textarea>
-                </div>
-
-                <div class="form-group full-width">
-                  <label for="diagnosis">Diagnosis *</label>
-                  <textarea
-                    id="diagnosis"
-                    rows="3"
-                    placeholder="Enter diagnosis"
-                    required
-                  ></textarea>
-                </div>
-
-                <!-- LABORATORY TEST ORDERING -->
-                <div class="form-group full-width lab-order-section">
-                  <div class="lab-order-heading">
-                    <div>
-                      <h3>
-                        <i class="fas fa-flask"></i> Laboratory Test Orders
-                      </h3>
-                      <p>
-                        Choose the investigations required for this patient.
-                      </p>
-                    </div>
-                    <span class="lab-order-tag">Optional</span>
+                <div class="lab-order-fields">
+                  <div class="form-group">
+                    <label for="labPriority">Test Priority</label>
+                    <select id="labPriority">
+                      <option value="Routine">Routine</option>
+                      <option value="Low">Low</option>
+                      <option value="Normal">Normal</option>
+                      <option value="High">High</option>
+                      <option value="Urgent">Urgent</option>
+                      <option value="Critical">Critical</option>
+                    </select>
                   </div>
 
-                  <div class="lab-test-grid">
-                    <label class="lab-test-option">
-                      <input
-                        type="checkbox"
-                        name="labTest"
-                        value="LAB-001"
-                        data-test-name="Complete Blood Count (CBC)"
-                      />
-                      <span>Complete Blood Count (CBC)</span>
-                    </label>
-
-                    <label class="lab-test-option">
-                      <input
-                        type="checkbox"
-                        name="labTest"
-                        value="LAB-002"
-                        data-test-name="Blood Glucose"
-                      />
-                      <span>Blood Glucose</span>
-                    </label>
-
-                    <label class="lab-test-option">
-                      <input
-                        type="checkbox"
-                        name="labTest"
-                        value="LAB-003"
-                        data-test-name="HbA1c"
-                      />
-                      <span>HbA1c</span>
-                    </label>
-
-                    <label class="lab-test-option">
-                      <input
-                        type="checkbox"
-                        name="labTest"
-                        value="LAB-004"
-                        data-test-name="Lipid Profile"
-                      />
-                      <span>Lipid Profile</span>
-                    </label>
-
-                    <label class="lab-test-option">
-                      <input
-                        type="checkbox"
-                        name="labTest"
-                        value="LAB-005"
-                        data-test-name="Liver Function Test (LFT)"
-                      />
-                      <span>Liver Function Test (LFT)</span>
-                    </label>
-
-                    <label class="lab-test-option">
-                      <input
-                        type="checkbox"
-                        name="labTest"
-                        value="LAB-006"
-                        data-test-name="Kidney Function Test (KFT)"
-                      />
-                      <span>Kidney Function Test (KFT)</span>
-                    </label>
-
-                    <label class="lab-test-option">
-                      <input
-                        type="checkbox"
-                        name="labTest"
-                        value="LAB-007"
-                        data-test-name="Thyroid Profile"
-                      />
-                      <span>Thyroid Profile</span>
-                    </label>
-
-                    <label class="lab-test-option">
-                      <input
-                        type="checkbox"
-                        name="labTest"
-                        value="LAB-008"
-                        data-test-name="Urine Routine Examination"
-                      />
-                      <span>Urine Routine Examination</span>
-                    </label>
-
-                    <label class="lab-test-option">
-                      <input
-                        type="checkbox"
-                        name="labTest"
-                        value="LAB-009"
-                        data-test-name="Electrolytes"
-                      />
-                      <span>Electrolytes</span>
-                    </label>
-
-                    <label class="lab-test-option">
-                      <input
-                        type="checkbox"
-                        name="labTest"
-                        value="LAB-010"
-                        data-test-name="ESR"
-                      />
-                      <span>ESR</span>
-                    </label>
-                  </div>
-
-                  <div class="lab-order-fields">
-                    <div class="form-group">
-                      <label for="labPriority">Test Priority</label>
-                      <select id="labPriority">
-                        <option value="Routine">Routine</option>
-                        <option value="Low">Low</option>
-                        <option value="Normal">Normal</option>
-                        <option value="High">High</option>
-                        <option value="Urgent">Urgent</option>
-                        <option value="Critical">Critical</option>
-                      </select>
-                    </div>
-
-                    <div class="form-group">
-                      <label for="labClinicalNotes"
-                        >Clinical Notes for Laboratory</label
-                      >
-                      <textarea
-                        id="labClinicalNotes"
-                        rows="3"
-                        placeholder="Additional information relevant to the requested tests"
-                      ></textarea>
-                    </div>
-                  </div>
-
-                  <div class="lab-order-actions">
-                    <button
-                      type="button"
-                      id="sendLabRequestBtn"
-                      class="lab-send-request-btn"
-                    >
-                      <i class="fas fa-paper-plane"></i> Send Lab Request
-                    </button>
-
-                    <p
-                      id="labRequestMessage"
-                      class="form-message"
-                      aria-live="polite"
-                    ></p>
+                  <div class="form-group">
+                    <label for="labClinicalNotes">Clinical Notes for Laboratory</label>
+                    <textarea id="labClinicalNotes" rows="3"
+                      placeholder="Additional information relevant to the requested tests"></textarea>
                   </div>
                 </div>
-                <!-- END LABORATORY TEST ORDERING -->
 
-                <!-- RADIOLOGY IMAGING ORDERS -->
-                <div class="form-group full-width radiology-order-section">
-                  <div class="lab-order-heading">
-                    <div>
-                      <h3>
-                        <i class="fas fa-x-ray"></i> Radiology Imaging Orders
-                      </h3>
-                      <p>
-                        Request imaging examinations for the selected patient.
-                      </p>
-                    </div>
-                    <span class="lab-order-tag">Optional</span>
+                <div class="lab-order-actions">
+                  <button type="button" id="sendLabRequestBtn" class="lab-send-request-btn">
+                    <i class="fas fa-paper-plane"></i> Send Lab Request
+                  </button>
+
+                  <p id="labRequestMessage" class="form-message" aria-live="polite"></p>
+                </div>
+              </div>
+              <!-- END LABORATORY TEST ORDERING -->
+
+              <!-- RADIOLOGY IMAGING ORDERS -->
+              <div class="form-group full-width radiology-order-section">
+                <div class="lab-order-heading">
+                  <div>
+                    <h3>
+                      <i class="fas fa-x-ray"></i> Radiology Imaging Orders
+                    </h3>
+                    <p>
+                      Request imaging examinations for the selected patient.
+                    </p>
+                  </div>
+                  <span class="lab-order-tag">Optional</span>
+                </div>
+
+                <div class="lab-test-grid">
+                  <label class="lab-test-option">
+                    <input type="checkbox" name="radiologyExamination" value="RAD-001" data-examination-name="X-Ray" />
+                    <span>X-Ray</span>
+                  </label>
+
+                  <label class="lab-test-option">
+                    <input type="checkbox" name="radiologyExamination" value="RAD-002"
+                      data-examination-name="Ultrasound" />
+                    <span>Ultrasound</span>
+                  </label>
+
+                  <label class="lab-test-option">
+                    <input type="checkbox" name="radiologyExamination" value="RAD-003"
+                      data-examination-name="CT Scan" />
+                    <span>CT Scan</span>
+                  </label>
+
+                  <label class="lab-test-option">
+                    <input type="checkbox" name="radiologyExamination" value="RAD-004"
+                      data-examination-name="MRI Scan" />
+                    <span>MRI Scan</span>
+                  </label>
+
+                  <label class="lab-test-option">
+                    <input type="checkbox" name="radiologyExamination" value="RAD-005"
+                      data-examination-name="Mammography" />
+                    <span>Mammography</span>
+                  </label>
+
+                  <label class="lab-test-option">
+                    <input type="checkbox" name="radiologyExamination" value="RAD-006"
+                      data-examination-name="Fluoroscopy" />
+                    <span>Fluoroscopy</span>
+                  </label>
+
+                  <label class="lab-test-option">
+                    <input type="checkbox" name="radiologyExamination" value="RAD-007"
+                      data-examination-name="DEXA Scan" />
+                    <span>DEXA Scan</span>
+                  </label>
+                </div>
+
+                <div class="lab-order-fields">
+                  <div class="form-group">
+                    <label for="radiologyPriority">Imaging Priority</label>
+                    <select id="radiologyPriority">
+                      <option value="Routine">Routine</option>
+                      <option value="Low">Low</option>
+                      <option value="Normal">Normal</option>
+                      <option value="High">High</option>
+                      <option value="Urgent">Urgent</option>
+                      <option value="Critical">Critical</option>
+                    </select>
                   </div>
 
-                  <div class="lab-test-grid">
-                    <label class="lab-test-option">
-                      <input
-                        type="checkbox"
-                        name="radiologyExamination"
-                        value="RAD-001"
-                        data-examination-name="X-Ray"
-                      />
-                      <span>X-Ray</span>
-                    </label>
-
-                    <label class="lab-test-option">
-                      <input
-                        type="checkbox"
-                        name="radiologyExamination"
-                        value="RAD-002"
-                        data-examination-name="Ultrasound"
-                      />
-                      <span>Ultrasound</span>
-                    </label>
-
-                    <label class="lab-test-option">
-                      <input
-                        type="checkbox"
-                        name="radiologyExamination"
-                        value="RAD-003"
-                        data-examination-name="CT Scan"
-                      />
-                      <span>CT Scan</span>
-                    </label>
-
-                    <label class="lab-test-option">
-                      <input
-                        type="checkbox"
-                        name="radiologyExamination"
-                        value="RAD-004"
-                        data-examination-name="MRI Scan"
-                      />
-                      <span>MRI Scan</span>
-                    </label>
-
-                    <label class="lab-test-option">
-                      <input
-                        type="checkbox"
-                        name="radiologyExamination"
-                        value="RAD-005"
-                        data-examination-name="Mammography"
-                      />
-                      <span>Mammography</span>
-                    </label>
-
-                    <label class="lab-test-option">
-                      <input
-                        type="checkbox"
-                        name="radiologyExamination"
-                        value="RAD-006"
-                        data-examination-name="Fluoroscopy"
-                      />
-                      <span>Fluoroscopy</span>
-                    </label>
-
-                    <label class="lab-test-option">
-                      <input
-                        type="checkbox"
-                        name="radiologyExamination"
-                        value="RAD-007"
-                        data-examination-name="DEXA Scan"
-                      />
-                      <span>DEXA Scan</span>
-                    </label>
-                  </div>
-
-                  <div class="lab-order-fields">
-                    <div class="form-group">
-                      <label for="radiologyPriority">Imaging Priority</label>
-                      <select id="radiologyPriority">
-                        <option value="Routine">Routine</option>
-                        <option value="Low">Low</option>
-                        <option value="Normal">Normal</option>
-                        <option value="High">High</option>
-                        <option value="Urgent">Urgent</option>
-                        <option value="Critical">Critical</option>
-                      </select>
-                    </div>
-
-                    <div class="form-group">
-                      <label for="radiologyClinicalNotes">Clinical Notes</label>
-                      <textarea
-                        id="radiologyClinicalNotes"
-                        rows="3"
-                        placeholder="Reason for imaging and relevant clinical details"
-                      >
+                  <div class="form-group">
+                    <label for="radiologyClinicalNotes">Clinical Notes</label>
+                    <textarea id="radiologyClinicalNotes" rows="3"
+                      placeholder="Reason for imaging and relevant clinical details">
                       </textarea>
-                    </div>
+                  </div>
 
-                    <div class="form-group full-width">
-                      <label for="radiologyInstructions"
-                        >Special Instructions</label
-                      >
-                      <textarea
-                        id="radiologyInstructions"
-                        rows="2"
-                        placeholder="Preparation instructions or other requirements"
-                      >
+                  <div class="form-group full-width">
+                    <label for="radiologyInstructions">Special Instructions</label>
+                    <textarea id="radiologyInstructions" rows="2"
+                      placeholder="Preparation instructions or other requirements">
                       </textarea>
-                    </div>
-                  </div>
-
-                  <div class="lab-order-actions">
-                    <button
-                      type="button"
-                      id="sendRadiologyRequestBtn"
-                      class="lab-send-request-btn"
-                    >
-                      <i class="fas fa-paper-plane"></i> Send Radiology Request
-                    </button>
-
-                    <p
-                      id="radiologyRequestMessage"
-                      class="form-message"
-                      aria-live="polite"
-                    ></p>
                   </div>
                 </div>
-                <!-- END RADIOLOGY IMAGING ORDERS -->
 
-                <div class="form-group full-width">
-                  <label for="treatment">Treatment / Advice</label>
-                  <textarea
-                    id="treatment"
-                    rows="3"
-                    placeholder="Enter treatment or advice"
-                  ></textarea>
+                <div class="lab-order-actions">
+                  <button type="button" id="sendRadiologyRequestBtn" class="lab-send-request-btn">
+                    <i class="fas fa-paper-plane"></i> Send Radiology Request
+                  </button>
+
+                  <p id="radiologyRequestMessage" class="form-message" aria-live="polite"></p>
                 </div>
+              </div>
+              <!-- END RADIOLOGY IMAGING ORDERS -->
 
-                <div class="form-group full-width">
-                  <label for="notes">Doctor's Notes</label>
-                  <textarea
-                    id="notes"
-                    rows="3"
-                    placeholder="Additional consultation notes"
-                  ></textarea>
-                </div>
+              <div class="form-group full-width">
+                <label for="treatment">Treatment / Advice</label>
+                <textarea id="treatment" rows="3" placeholder="Enter treatment or advice"></textarea>
+              </div>
 
-                <!-- <div class="form-group">
+              <div class="form-group full-width">
+                <label for="notes">Doctor's Notes</label>
+                <textarea id="notes" rows="3" placeholder="Additional consultation notes"></textarea>
+              </div>
+
+              <!-- <div class="form-group">
                   <label for="followUpDate">Follow-up Date</label>
                   <input type="date" id="followUpDate" />
                 </div> -->
-              </div>
+            </div>
 
-              <p id="formMessage" class="form-message"></p>
+            <p id="formMessage" class="form-message"></p>
 
-              <div class="medical-form-actions">
-                <button
-                  type="button"
-                  id="cancelRecordBtn"
-                  class="medical-cancel-btn"
-                >
-                  Cancel
-                </button>
+            <div class="medical-form-actions">
+              <button type="button" id="cancelRecordBtn" class="medical-cancel-btn">
+                Cancel
+              </button>
 
-                <button type="submit" class="medical-save-btn">
-                  <i class="fas fa-save"></i> Save Record
-                </button>
-              </div>
-            </form>
+              <button type="submit" class="medical-save-btn">
+                <i class="fas fa-save"></i> Save Record
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- LABORATORY REQUEST HISTORY -->
+        <section class="section-card doctor-lab-history">
+          <div class="lab-history-heading">
+            <div>
+              <h3>
+                <i class="fas fa-flask"></i>
+                Laboratory Request History
+              </h3>
+              <p>Track laboratory tests requested for your patients.</p>
+            </div>
+
+            <span class="lab-history-count" id="doctorLabRequestCount">0 Requests</span>
           </div>
 
-          <!-- LABORATORY REQUEST HISTORY -->
-          <section class="section-card doctor-lab-history">
-            <div class="lab-history-heading">
-              <div>
-                <h3>
-                  <i class="fas fa-flask"></i>
-                  Laboratory Request History
-                </h3>
-                <p>Track laboratory tests requested for your patients.</p>
-              </div>
+          <div class="lab-history-toolbar doctor-history-toolbar">
+            <input type="search" id="doctorLabSearch" placeholder="Search patient, request ID or test..."
+              aria-label="Search laboratory requests" />
 
-              <span class="lab-history-count" id="doctorLabRequestCount"
-                >0 Requests</span
-              >
-            </div>
+            <select id="doctorLabStatusFilter" aria-label="Filter by request status">
+              <option value="all">All Statuses</option>
+              <option value="awaiting">Awaiting Sample</option>
+              <option value="collected">Sample Collected</option>
+              <option value="processing">Processing</option>
+              <option value="completed">Completed</option>
+              <option value="cancelled">Cancelled</option>
+            </select>
 
-            <div class="lab-history-toolbar doctor-history-toolbar">
-              <input
-                type="search"
-                id="doctorLabSearch"
-                placeholder="Search patient, request ID or test..."
-                aria-label="Search laboratory requests"
-              />
-
-              <select
-                id="doctorLabStatusFilter"
-                aria-label="Filter by request status"
-              >
-                <option value="all">All Statuses</option>
-                <option value="awaiting">Awaiting Sample</option>
-                <option value="collected">Sample Collected</option>
-                <option value="processing">Processing</option>
-                <option value="completed">Completed</option>
-                <option value="cancelled">Cancelled</option>
-              </select>
-
-              <div class="doctor-history-date-range">
-                <div class="form-group">
-                  <!-- <label for="doctorLabDateRange">Date Range</label> -->
-                  <select id="doctorLabDateRange">
-                    <option value="today" selected>Today</option>
-                    <option value="last7">Last 7 Days</option>
-                    <option value="thisMonth">This Month</option>
-                    <option value="lastMonth">Last Month</option>
-                    <option value="custom">Custom Range</option>
-                    <option value="all">All Time</option>
-                  </select>
-                </div>
-              </div>
-              <div
-                class="doctor-history-custom-range"
-                id="doctorLabCustomRange"
-              >
-                <div class="form-group">
-                  <label for="doctorLabDateFrom">From</label>
-                  <input type="date" id="doctorLabDateFrom" />
-                </div>
-
-                <div class="form-group">
-                  <label for="doctorLabDateTo">To</label>
-                  <input type="date" id="doctorLabDateTo" />
-                </div>
-
-                <button
-                  type="button"
-                  id="doctorLabDateApply"
-                  class="doctor-history-clear-btn"
-                >
-                  Apply
-                </button>
+            <div class="doctor-history-date-range">
+              <div class="form-group">
+                <!-- <label for="doctorLabDateRange">Date Range</label> -->
+                <select id="doctorLabDateRange">
+                  <option value="today" selected>Today</option>
+                  <option value="last7">Last 7 Days</option>
+                  <option value="thisMonth">This Month</option>
+                  <option value="lastMonth">Last Month</option>
+                  <option value="custom">Custom Range</option>
+                  <option value="all">All Time</option>
+                </select>
               </div>
             </div>
-
-            <div class="table-responsive">
-              <table class="dashboard-table doctor-lab-history-table">
-                <thead>
-                  <tr>
-                    <th>Request ID</th>
-                    <th>Patient</th>
-                    <th>Tests</th>
-                    <th>Request Date</th>
-                    <th>Priority</th>
-                    <th>Status</th>
-                    <th>Report</th>
-                  </tr>
-                </thead>
-
-                <tbody id="doctorLabHistoryBody">
-                  <tr>
-                    <td colspan="7" class="empty-message">
-                      Loading laboratory requests...
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </section>
-
-          <div class="doctor-lab-report-modal" id="doctorLabReportModal">
-            <div class="doctor-lab-report-modal-content">
-              <div class="doctor-lab-report-modal-header">
-                <div>
-                  <h3>Laboratory Report</h3>
-                  <p>Submitted diagnostic test results</p>
-                </div>
-                <button
-                  type="button"
-                  id="closeDoctorLabReport"
-                  aria-label="Close report"
-                >
-                  <i class="fas fa-times"></i>
-                </button>
+            <div class="doctor-history-custom-range" id="doctorLabCustomRange">
+              <div class="form-group">
+                <label for="doctorLabDateFrom">From</label>
+                <input type="date" id="doctorLabDateFrom" />
               </div>
-              <div id="doctorLabReportContent"></div>
-              <div class="doctor-lab-report-modal-actions">
-                <button type="button" id="closeDoctorLabReportBtn">
-                  Close
-                </button>
-                <button type="button" id="printDoctorLabReport">
-                  <i class="fas fa-print"></i> Print Report
-                </button>
+
+              <div class="form-group">
+                <label for="doctorLabDateTo">To</label>
+                <input type="date" id="doctorLabDateTo" />
               </div>
+
+              <button type="button" id="doctorLabDateApply" class="doctor-history-clear-btn">
+                Apply
+              </button>
             </div>
           </div>
 
-          <!-- RADIOLOGY REQUEST HISTORY -->
-          <section
-            class="section-card doctor-lab-history doctor-radiology-history"
-          >
-            <div class="lab-history-heading">
-              <div>
-                <h3>
-                  <i class="fas fa-x-ray"></i>
-                  Radiology Request History
-                </h3>
-                <p>
-                  Track imaging requests and view released radiology reports.
-                </p>
-              </div>
+          <div class="table-responsive">
+            <table class="dashboard-table doctor-lab-history-table">
+              <thead>
+                <tr>
+                  <th>Request ID</th>
+                  <th>Patient</th>
+                  <th>Tests</th>
+                  <th>Request Date</th>
+                  <th>Priority</th>
+                  <th>Status</th>
+                  <th>Report</th>
+                </tr>
+              </thead>
 
-              <span class="lab-history-count" id="doctorRadiologyRequestCount">
-                0 Requests
-              </span>
-            </div>
-
-            <div class="lab-history-toolbar doctor-history-toolbar">
-              <input
-                type="search"
-                id="doctorRadiologySearch"
-                placeholder="Search patient, request ID or examination..."
-                aria-label="Search radiology requests"
-              />
-
-              <select id="doctorRadiologyStatusFilter">
-                <option value="all">All Statuses</option>
-                <option value="pending">Pending</option>
-                <option value="scheduled">Scheduled</option>
-                <option value="progress">In Progress</option>
-                <option value="completed">Completed</option>
-                <option value="cancelled">Cancelled</option>
-              </select>
-
-              <div class="doctor-history-date-range">
-                <div class="form-group">
-                  <!-- <label for="doctorRadiologyDateRange">Date Range</label> -->
-                  <select id="doctorRadiologyDateRange">
-                    <option value="today" selected>Today</option>
-                    <option value="last7">Last 7 Days</option>
-                    <option value="thisMonth">This Month</option>
-                    <option value="lastMonth">Last Month</option>
-                    <option value="custom">Custom Range</option>
-                    <option value="all">All Time</option>
-                  </select>
-                </div>
-              </div>
-              <div
-                class="doctor-history-custom-range"
-                id="doctorRadiologyCustomRange"
-              >
-                <div class="form-group">
-                  <label for="doctorRadiologyDateFrom">From</label>
-                  <input type="date" id="doctorRadiologyDateFrom" />
-                </div>
-
-                <div class="form-group">
-                  <label for="doctorRadiologyDateTo">To</label>
-                  <input type="date" id="doctorRadiologyDateTo" />
-                </div>
-
-                <button
-                  type="button"
-                  id="doctorRadiologyDateApply"
-                  class="doctor-history-clear-btn"
-                >
-                  Apply
-                </button>
-              </div>
-            </div>
-
-            <div class="table-responsive">
-              <table class="dashboard-table doctor-lab-history-table">
-                <thead>
-                  <tr>
-                    <th>Request ID</th>
-                    <th>Patient</th>
-                    <th>Examination</th>
-                    <th>Request Date</th>
-                    <th>Priority</th>
-                    <th>Status</th>
-                    <th>Report</th>
-                  </tr>
-                </thead>
-
-                <tbody id="doctorRadiologyHistoryBody">
-                  <tr>
-                    <td colspan="7" class="empty-message">
-                      Loading radiology requests...
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </section>
-
-          <!-- RADIOLOGY REPORT VIEW MODAL -->
-          <div class="doctor-radiology-modal" id="doctorRadiologyReportModal">
-            <div class="doctor-radiology-modal-content">
-              <div class="doctor-radiology-modal-header">
-                <div>
-                  <h3>Radiology Report</h3>
-                  <p>Patient diagnostic imaging report</p>
-                </div>
-
-                <button type="button" id="closeDoctorRadiologyReport">
-                  <i class="fas fa-times"></i>
-                </button>
-              </div>
-
-              <div id="doctorRadiologyReportContent"></div>
-
-              <div class="doctor-radiology-modal-actions">
-                <button type="button" id="closeDoctorRadiologyReportBtn">
-                  Close
-                </button>
-                <button type="button" id="printDoctorRadiologyReport">
-                  <i class="fas fa-print"></i> Print Report
-                </button>
-              </div>
-            </div>
+              <tbody id="doctorLabHistoryBody">
+                <tr>
+                  <td colspan="7" class="empty-message">
+                    Loading laboratory requests...
+                  </td>
+                </tr>
+              </tbody>
+            </table>
           </div>
+        </section>
 
-          <!-- RECORD LIST -->
-          <div class="section-card">
-            <div class="section-heading">
+        <div class="doctor-lab-report-modal" id="doctorLabReportModal">
+          <div class="doctor-lab-report-modal-content">
+            <div class="doctor-lab-report-modal-header">
               <div>
-                <h3>Patient Medical History</h3>
-                <p id="recordCount">0 records</p>
+                <h3>Laboratory Report</h3>
+                <p>Submitted diagnostic test results</p>
               </div>
-            </div>
-
-            <div class="medical-toolbar consultation-toolbar">
-              <div class="medical-search">
-                <i class="fas fa-search"></i>
-                <input
-                  type="text"
-                  id="searchRecords"
-                  placeholder="Search patient name, record ID or diagnosis..."
-                />
-              </div>
-
-              <div class="consultation-filter-group">
-                <div class="form-group">
-                  <!-- <label for="recordDateRange">Date Range</label> -->
-                  <select id="recordDateRange">
-                    <option value="today" selected>Today</option>
-                    <option value="last7">Last 7 Days</option>
-                    <option value="thisMonth">This Month</option>
-                    <option value="lastMonth">Last Month</option>
-                    <option value="custom">Custom Range</option>
-                    <option value="all">All Time</option>
-                  </select>
-                </div>
-
-                <button
-                  type="button"
-                  id="resetRecordFilters"
-                  class="medical-clear-btn"
-                >
-                  <i class="fas fa-undo"></i> Reset
-                </button>
-              </div>
-
-              <div
-                class="consultation-custom-range"
-                id="consultationCustomRange"
-              >
-                <div class="form-group">
-                  <label for="recordDateFrom">From Date</label>
-                  <input type="date" id="recordDateFrom" />
-                </div>
-
-                <div class="form-group">
-                  <label for="recordDateTo">To Date</label>
-                  <input type="date" id="recordDateTo" />
-                </div>
-
-                <button
-                  type="button"
-                  id="applyRecordDateFilter"
-                  class="medical-filter-btn"
-                >
-                  <i class="fas fa-filter"></i> Apply
-                </button>
-              </div>
-            </div>
-
-            <div class="table-responsive">
-              <table class="dashboard-table">
-                <thead>
-                  <tr>
-                    <th>Record ID</th>
-                    <th>Patient</th>
-                    <th>Consultation Date</th>
-                    <th>Diagnosis</th>
-                    <th>Symptoms</th>
-                    <th>Action</th>
-                  </tr>
-                </thead>
-
-                <tbody id="medicalRecordsTable">
-                  <tr>
-                    <td colspan="6" class="empty-message">
-                      No medical records found.
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-
-          <!-- RECORD DETAILS -->
-          <div class="section-card record-details-card" id="recordDetails">
-            <div class="section-heading">
-              <div>
-                <h3>Medical Record Details</h3>
-                <p>Consultation information</p>
-              </div>
-
-              <div class="medical-detail-actions">
-                <button
-                  type="button"
-                  id="printRecordBtn"
-                  class="medical-print-btn"
-                >
-                  <i class="fas fa-print"></i> Print
-                </button>
-                <button
-                  type="button"
-                  id="closeDetailsBtn"
-                  class="medical-close-btn"
-                  aria-label="Close details"
-                >
-                  <i class="fas fa-times"></i>
-                </button>
-              </div>
-            </div>
-
-            <div id="recordDetailsContent"></div>
-          </div>
-
-          <!-- PATIENT CONSULTATION HISTORY -->
-          <div
-            class="section-card patient-history-card"
-            id="patientHistorySection"
-          >
-            <div class="section-heading">
-              <div>
-                <h3 id="patientHistoryTitle">Patient Consultation History</h3>
-                <p id="patientHistorySubtitle">
-                  All consultations for the selected patient
-                </p>
-              </div>
-              <button
-                type="button"
-                id="closePatientHistoryBtn"
-                class="medical-close-btn"
-                aria-label="Close patient history"
-              >
+              <button type="button" id="closeDoctorLabReport" aria-label="Close report">
                 <i class="fas fa-times"></i>
               </button>
             </div>
-            <div id="patientHistoryContent"></div>
+            <div id="doctorLabReportContent"></div>
+            <div class="doctor-lab-report-modal-actions">
+              <button type="button" id="closeDoctorLabReportBtn">
+                Close
+              </button>
+              <button type="button" id="printDoctorLabReport">
+                <i class="fas fa-print"></i> Print Report
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- RADIOLOGY REQUEST HISTORY -->
+        <section class="section-card doctor-lab-history doctor-radiology-history">
+          <div class="lab-history-heading">
+            <div>
+              <h3>
+                <i class="fas fa-x-ray"></i>
+                Radiology Request History
+              </h3>
+              <p>
+                Track imaging requests and view released radiology reports.
+              </p>
+            </div>
+
+            <span class="lab-history-count" id="doctorRadiologyRequestCount">
+              0 Requests
+            </span>
+          </div>
+
+          <div class="lab-history-toolbar doctor-history-toolbar">
+            <input type="search" id="doctorRadiologySearch" placeholder="Search patient, request ID or examination..."
+              aria-label="Search radiology requests" />
+
+            <select id="doctorRadiologyStatusFilter">
+              <option value="all">All Statuses</option>
+              <option value="pending">Pending</option>
+              <option value="scheduled">Scheduled</option>
+              <option value="progress">In Progress</option>
+              <option value="completed">Completed</option>
+              <option value="cancelled">Cancelled</option>
+            </select>
+
+            <div class="doctor-history-date-range">
+              <div class="form-group">
+                <!-- <label for="doctorRadiologyDateRange">Date Range</label> -->
+                <select id="doctorRadiologyDateRange">
+                  <option value="today" selected>Today</option>
+                  <option value="last7">Last 7 Days</option>
+                  <option value="thisMonth">This Month</option>
+                  <option value="lastMonth">Last Month</option>
+                  <option value="custom">Custom Range</option>
+                  <option value="all">All Time</option>
+                </select>
+              </div>
+            </div>
+            <div class="doctor-history-custom-range" id="doctorRadiologyCustomRange">
+              <div class="form-group">
+                <label for="doctorRadiologyDateFrom">From</label>
+                <input type="date" id="doctorRadiologyDateFrom" />
+              </div>
+
+              <div class="form-group">
+                <label for="doctorRadiologyDateTo">To</label>
+                <input type="date" id="doctorRadiologyDateTo" />
+              </div>
+
+              <button type="button" id="doctorRadiologyDateApply" class="doctor-history-clear-btn">
+                Apply
+              </button>
+            </div>
+          </div>
+
+          <div class="table-responsive">
+            <table class="dashboard-table doctor-lab-history-table">
+              <thead>
+                <tr>
+                  <th>Request ID</th>
+                  <th>Patient</th>
+                  <th>Examination</th>
+                  <th>Request Date</th>
+                  <th>Priority</th>
+                  <th>Status</th>
+                  <th>Report</th>
+                </tr>
+              </thead>
+
+              <tbody id="doctorRadiologyHistoryBody">
+                <tr>
+                  <td colspan="7" class="empty-message">
+                    Loading radiology requests...
+                  </td>
+                </tr>
+              </tbody>
+            </table>
           </div>
         </section>
-      </main>
-    </div>
-  </body>
+
+        <!-- RADIOLOGY REPORT VIEW MODAL -->
+        <div class="doctor-radiology-modal" id="doctorRadiologyReportModal">
+          <div class="doctor-radiology-modal-content">
+            <div class="doctor-radiology-modal-header">
+              <div>
+                <h3>Radiology Report</h3>
+                <p>Patient diagnostic imaging report</p>
+              </div>
+
+              <button type="button" id="closeDoctorRadiologyReport">
+                <i class="fas fa-times"></i>
+              </button>
+            </div>
+
+            <div id="doctorRadiologyReportContent"></div>
+
+            <div class="doctor-radiology-modal-actions">
+              <button type="button" id="closeDoctorRadiologyReportBtn">
+                Close
+              </button>
+              <button type="button" id="printDoctorRadiologyReport">
+                <i class="fas fa-print"></i> Print Report
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- RECORD LIST -->
+        <div class="section-card">
+          <div class="section-heading">
+            <div>
+              <h3>Patient Medical History</h3>
+              <p id="recordCount">0 records</p>
+            </div>
+          </div>
+
+          <div class="medical-toolbar consultation-toolbar">
+            <div class="medical-search">
+              <i class="fas fa-search"></i>
+              <input type="text" id="searchRecords" placeholder="Search patient name, record ID or diagnosis..." />
+            </div>
+
+            <div class="consultation-filter-group">
+              <div class="form-group">
+                <label for="recordSortOrder">Sort By</label>
+                <select id="recordSortOrder">
+                  <option value="newest" selected>Newest to Oldest</option>
+                  <option value="oldest">Oldest to Newest</option>
+                  <option value="nameAsc">Patient Name (A-Z)</option>
+                  <option value="nameDesc">Patient Name (Z-A)</option>
+                  <option value="diagnosisAsc">Diagnosis (A-Z)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <!-- <label for="recordDateRange">Date Range</label> -->
+                <select id="recordDateRange">
+                  <option value="today" selected>Today</option>
+                  <option value="last7">Last 7 Days</option>
+                  <option value="thisMonth">This Month</option>
+                  <option value="lastMonth">Last Month</option>
+                  <option value="custom">Custom Range</option>
+                  <option value="all">All Time</option>
+                </select>
+              </div>
+
+              <button type="button" id="resetRecordFilters" class="medical-clear-btn">
+                <i class="fas fa-undo"></i> Reset
+              </button>
+            </div>
+
+            <div class="consultation-custom-range" id="consultationCustomRange">
+              <div class="form-group">
+                <label for="recordDateFrom">From Date</label>
+                <input type="date" id="recordDateFrom" />
+              </div>
+
+              <div class="form-group">
+                <label for="recordDateTo">To Date</label>
+                <input type="date" id="recordDateTo" />
+              </div>
+
+              <button type="button" id="applyRecordDateFilter" class="medical-filter-btn">
+                <i class="fas fa-filter"></i> Apply
+              </button>
+            </div>
+          </div>
+
+          <div class="table-responsive">
+            <table class="dashboard-table">
+              <thead>
+                <tr>
+                  <th>Record ID</th>
+                  <th>Patient</th>
+                  <th>Consultation Date</th>
+                  <th>Diagnosis</th>
+                  <th>Symptoms</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+
+              <tbody id="medicalRecordsTable">
+                <tr>
+                  <td colspan="6" class="empty-message">
+                    No medical records found.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- RECORD DETAILS -->
+        <div class="section-card record-details-card" id="recordDetails">
+          <div class="section-heading">
+            <div>
+              <h3>Medical Record Details</h3>
+              <p>Consultation information</p>
+            </div>
+
+            <div class="medical-detail-actions">
+              <button type="button" id="printRecordBtn" class="medical-print-btn">
+                <i class="fas fa-print"></i> Print
+              </button>
+              <button type="button" id="closeDetailsBtn" class="medical-close-btn" aria-label="Close details">
+                <i class="fas fa-times"></i>
+              </button>
+            </div>
+          </div>
+
+          <div id="recordDetailsContent"></div>
+        </div>
+
+        <!-- PATIENT CONSULTATION HISTORY -->
+        <div class="section-card patient-history-card" id="patientHistorySection">
+          <div class="section-heading">
+            <div>
+              <h3 id="patientHistoryTitle">Patient Consultation History</h3>
+              <p id="patientHistorySubtitle">
+                All consultations for the selected patient
+              </p>
+            </div>
+            <button type="button" id="closePatientHistoryBtn" class="medical-close-btn"
+              aria-label="Close patient history">
+              <i class="fas fa-times"></i>
+            </button>
+          </div>
+          <div id="patientHistoryContent"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+
 </html>

@@ -30,9 +30,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
         search: document.getElementById("imagingSearch"),
         statusFilter: document.getElementById("imagingStatusFilter"),
-        dateFrom: document.getElementById("imagingDateFrom"),
-        dateTo: document.getElementById("imagingDateTo"),
-        clearDateFilter: document.getElementById("clearImagingDateFilter"),
+        period: document.getElementById("radPeriod"),
+        dateFrom: document.getElementById("radFrom"),
+        dateTo: document.getElementById("radTo"),
+        applyDateFilter: document.getElementById("radApply"),
+        resetDateFilter: document.getElementById("radReset"),
         refreshBtn: document.getElementById("refreshImaging"),
 
         queueBody: document.getElementById("imagingQueueBody"),
@@ -283,6 +285,80 @@ document.addEventListener("DOMContentLoaded", () => {
         return `${year}-${month}-${day}`;
     }
 
+    let appliedDateRange = null;
+
+    function shiftDate(date, days) {
+        const copy = new Date(date.getFullYear(), date.getMonth(), date.getDate());
+        copy.setDate(copy.getDate() + days);
+        return copy;
+    }
+
+    function getRangeForPeriod(period) {
+        const today = new Date();
+        const todayKey = getLocalDateString(today);
+        if (period === "today") return { from: todayKey, to: todayKey };
+        if (period === "last7") return { from: getLocalDateString(shiftDate(today, -6)), to: todayKey };
+        if (period === "thisMonth") return {
+            from: getLocalDateString(new Date(today.getFullYear(), today.getMonth(), 1)),
+            to: todayKey
+        };
+        if (period === "lastMonth") return {
+            from: getLocalDateString(new Date(today.getFullYear(), today.getMonth() - 1, 1)),
+            to: getLocalDateString(new Date(today.getFullYear(), today.getMonth(), 0))
+        };
+        if (period === "all") return { from: "", to: "" };
+        return { from: elements.dateFrom?.value || "", to: elements.dateTo?.value || "" };
+    }
+
+    function getRecordDateKey(record, kind = "schedule") {
+        if (kind === "image") {
+            const timestamp = record.completedAt || record.updatedAt || "";
+            if (timestamp) {
+                const parsed = new Date(timestamp);
+                if (!Number.isNaN(parsed.getTime())) return getLocalDateString(parsed);
+            }
+        }
+        return getScheduleDateKey(record);
+    }
+
+    function isWithinAppliedRange(record, kind = "schedule") {
+        const range = appliedDateRange || getRangeForPeriod("today");
+        const dateKey = getRecordDateKey(record, kind);
+        if (!range.from && !range.to) return true;
+        return Boolean(dateKey) &&
+            (!range.from || dateKey >= range.from) &&
+            (!range.to || dateKey <= range.to);
+    }
+
+    function applySelectedDateRange() {
+        const period = elements.period?.value || "today";
+        const range = getRangeForPeriod(period);
+        if (period === "custom") {
+            if (!range.from || !range.to) {
+                alert("Please select both From and To dates.");
+                return;
+            }
+            if (range.from > range.to) {
+                alert("From date cannot be later than To date.");
+                return;
+            }
+        }
+        if (elements.dateFrom) elements.dateFrom.value = range.from;
+        if (elements.dateTo) elements.dateTo.value = range.to;
+        appliedDateRange = { ...range };
+        loadImagingPage();
+    }
+
+    function syncDateInputsForPeriod() {
+        const range = getRangeForPeriod(elements.period?.value || "today");
+        if (elements.dateFrom) elements.dateFrom.value = range.from;
+        if (elements.dateTo) elements.dateTo.value = range.to;
+        if (elements.period?.value !== "custom") {
+            appliedDateRange = { ...range };
+            loadImagingPage();
+        }
+    }
+
     function formatDate(dateValue) {
         if (!dateValue) return "—";
 
@@ -354,41 +430,27 @@ document.addEventListener("DOMContentLoaded", () => {
     ------------------------------------- */
 
     function updateStatistics() {
-        const schedules = getSchedules();
-        const images = getImages();
-
-        const today = getLocalDateString();
+        const schedules = getSchedules().filter(schedule =>
+            isWithinAppliedRange(schedule, "schedule")
+        );
+        const images = getImages().filter(image =>
+            isWithinAppliedRange(image, "image")
+        );
 
         const scheduled = schedules.filter(schedule =>
             getStatus(schedule).toLowerCase() === "scheduled"
         );
-
         const inProgress = schedules.filter(schedule =>
             getStatus(schedule).toLowerCase() === "in progress"
         );
+        const completed = schedules.filter(schedule =>
+            getStatus(schedule).toLowerCase() === "completed"
+        );
 
-        const completedToday = schedules.filter(schedule => {
-            return (
-                getStatus(schedule).toLowerCase() === "completed" &&
-                String(schedule.imagingCompletedAt || "").slice(0, 10) === today
-            );
-        });
-
-        if (elements.scheduledCount) {
-            elements.scheduledCount.textContent = scheduled.length;
-        }
-
-        if (elements.progressCount) {
-            elements.progressCount.textContent = inProgress.length;
-        }
-
-        if (elements.completedTodayCount) {
-            elements.completedTodayCount.textContent = completedToday.length;
-        }
-
-        if (elements.totalCount) {
-            elements.totalCount.textContent = images.length;
-        }
+        if (elements.scheduledCount) elements.scheduledCount.textContent = scheduled.length;
+        if (elements.progressCount) elements.progressCount.textContent = inProgress.length;
+        if (elements.completedTodayCount) elements.completedTodayCount.textContent = completed.length;
+        if (elements.totalCount) elements.totalCount.textContent = images.length;
     }
 
     function getSchedulesRequestRecord(schedule) {
@@ -411,9 +473,6 @@ document.addEventListener("DOMContentLoaded", () => {
         const selectedStatus =
             elements.statusFilter.value.toLowerCase();
 
-        const fromDate = elements.dateFrom?.value || "";
-        const toDate = elements.dateTo?.value || "";
-
         const filteredSchedules = schedules.filter(schedule => {
             const status = getStatus(schedule).toLowerCase();
 
@@ -435,13 +494,7 @@ document.addEventListener("DOMContentLoaded", () => {
             const matchesStatus =
                 selectedStatus === "all" || status === selectedStatus;
 
-            const scheduleDate = getScheduleDateKey(schedule);
-            const matchesDate =
-                (!fromDate && !toDate) ||
-                (Boolean(scheduleDate) &&
-                    (!fromDate || scheduleDate >= fromDate) &&
-                    (!toDate || scheduleDate <= toDate));
-
+            const matchesDate = isWithinAppliedRange(schedule, "schedule");
             return matchesSearch && matchesStatus && matchesDate;
         });
 
@@ -535,7 +588,8 @@ document.addEventListener("DOMContentLoaded", () => {
     function displayRecentProcedures() {
         const completedImages = getImages()
             .filter(image =>
-                String(image.status).toLowerCase() === "completed"
+                String(image.status).toLowerCase() === "completed" &&
+                isWithinAppliedRange(image, "image")
             )
             .sort((a, b) => {
                 return new Date(b.completedAt || 0) -
@@ -899,13 +953,23 @@ document.addEventListener("DOMContentLoaded", () => {
         displayImagingQueue
     );
 
-    elements.dateFrom?.addEventListener("change", displayImagingQueue);
-    elements.dateTo?.addEventListener("change", displayImagingQueue);
+    elements.period?.addEventListener("change", syncDateInputsForPeriod);
+    elements.applyDateFilter?.addEventListener("click", applySelectedDateRange);
 
-    elements.clearDateFilter?.addEventListener("click", () => {
-        if (elements.dateFrom) elements.dateFrom.value = "";
-        if (elements.dateTo) elements.dateTo.value = "";
-        displayImagingQueue();
+    elements.resetDateFilter?.addEventListener("click", () => {
+        if (elements.period) elements.period.value = "today";
+        const todayRange = getRangeForPeriod("today");
+        if (elements.dateFrom) elements.dateFrom.value = todayRange.from;
+        if (elements.dateTo) elements.dateTo.value = todayRange.to;
+        appliedDateRange = { ...todayRange };
+        loadImagingPage();
+    });
+
+    elements.dateFrom?.addEventListener("change", () => {
+        if (elements.period) elements.period.value = "custom";
+    });
+    elements.dateTo?.addEventListener("change", () => {
+        if (elements.period) elements.period.value = "custom";
     });
 
     elements.refreshBtn.addEventListener(
@@ -1027,6 +1091,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
     injectRadiologyPaymentBadgeStyles();
     displayDashboardDate();
+    if (elements.period) elements.period.value = "today";
+    appliedDateRange = getRangeForPeriod("today");
+    if (elements.dateFrom) elements.dateFrom.value = appliedDateRange.from;
+    if (elements.dateTo) elements.dateTo.value = appliedDateRange.to;
     loadImagingPage();
 
 });

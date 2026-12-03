@@ -116,7 +116,7 @@
                 <div class="page-heading">
                     <div>
                         <h1>Pharmacy Overview</h1>
-                        <p>Monitor medicines, inventory and prescriptions.</p>
+                        <p>Today's prescription activity and current medicine stock overview.</p>
                     </div>
 
                     <div class="dashboard-date" id="dashboardDate">
@@ -130,45 +130,45 @@
 
                     <div class="pharmacy-stat-card">
                         <div class="pharmacy-stat-icon teal">
-                            <i class="fas fa-pills"></i>
+                            <i class="fas fa-calendar-day"></i>
                         </div>
                         <div>
-                            <p>Total Medicines</p>
-                            <h2 id="totalMedicines">0</h2>
-                            <span>Registered medicines</span>
+                            <p>Today's Prescriptions</p>
+                            <h2 id="todayPrescriptions">0</h2>
+                            <span>Prescriptions issued today</span>
                         </div>
                     </div>
 
                     <div class="pharmacy-stat-card">
                         <div class="pharmacy-stat-icon blue">
-                            <i class="fas fa-boxes-stacked"></i>
+                            <i class="fas fa-clock"></i>
                         </div>
                         <div>
-                            <p>Total Stock Units</p>
-                            <h2 id="totalStock">0</h2>
-                            <span>Available stock quantity</span>
+                            <p>Pending Today</p>
+                            <h2 id="todayPendingPrescriptions">0</h2>
+                            <span>Awaiting dispensing</span>
                         </div>
                     </div>
 
                     <div class="pharmacy-stat-card">
                         <div class="pharmacy-stat-icon orange">
-                            <i class="fas fa-triangle-exclamation"></i>
+                            <i class="fas fa-spinner"></i>
                         </div>
                         <div>
-                            <p>Low Stock</p>
-                            <h2 id="lowStockCount">0</h2>
-                            <span>Medicines requiring attention</span>
+                            <p>Partially Dispensed Today</p>
+                            <h2 id="todayPartialPrescriptions">0</h2>
+                            <span>Dispensing in progress</span>
                         </div>
                     </div>
 
                     <div class="pharmacy-stat-card">
                         <div class="pharmacy-stat-icon purple">
-                            <i class="fas fa-prescription"></i>
+                            <i class="fas fa-circle-check"></i>
                         </div>
                         <div>
-                            <p>Pending Prescriptions</p>
-                            <h2 id="pendingPrescriptions">0</h2>
-                            <span>Awaiting dispensing</span>
+                            <p>Dispensed Today</p>
+                            <h2 id="todayDispensedPrescriptions">0</h2>
+                            <span>Fully dispensed prescriptions</span>
                         </div>
                     </div>
 

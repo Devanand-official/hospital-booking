@@ -81,59 +81,82 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     // =====================================
-    // 5. PRESCRIPTION DATA
+    // 5. PRESCRIPTION DATA + LOCAL DATE HELPERS
     // =====================================
 
     function getPrescriptions() {
         return getStorageArray("semasacarePrescriptions");
     }
 
-    function isPendingPrescription(prescription) {
-        const status = String(prescription.status || "Pending")
-            .trim()
-            .toLowerCase();
+    function getLocalDateKey(value = new Date()) {
+        if (!value) return "";
+        const text = String(value);
+        const dateOnly = text.match(/^(\\d{4}-\\d{2}-\\d{2})$/);
+        if (dateOnly) return dateOnly[1];
 
-        return status === "pending" ||
-            status === "partially dispensed";
+        const date = value instanceof Date ? value : new Date(value);
+        if (Number.isNaN(date.getTime())) return "";
+        return [
+            date.getFullYear(),
+            String(date.getMonth() + 1).padStart(2, "0"),
+            String(date.getDate()).padStart(2, "0")
+        ].join("-");
+    }
+
+    function getPrescriptionStatus(prescription) {
+        const lines = Array.isArray(prescription.medicines)
+            ? prescription.medicines
+            : [];
+
+        if (!lines.length) {
+            const saved = String(prescription.status || "pending").toLowerCase();
+            return saved.includes("dispens") && !saved.includes("partial")
+                ? "dispensed"
+                : saved.includes("partial")
+                    ? "partial"
+                    : "pending";
+        }
+
+        const prescribed = lines.reduce(
+            (sum, line) => sum + Math.max(0, Number(line.quantity) || 0), 0
+        );
+        const dispensed = lines.reduce(
+            (sum, line) => sum + Math.max(0, Number(line.dispensedQuantity) || 0), 0
+        );
+
+        if (prescribed > 0 && dispensed >= prescribed) return "dispensed";
+        if (dispensed > 0) return "partial";
+        return "pending";
     }
 
     // =====================================
-    // 6. UPDATE STATISTICS
+    // 6. UPDATE TODAY'S DASHBOARD CARDS
     // =====================================
 
     function updateStatistics() {
-
-        const medicines = getMedicines();
-        const prescriptions = getPrescriptions();
-
-        const totalStock = medicines.reduce(
-            (total, medicine) => total + getStock(medicine),
-            0
+        const todayKey = getLocalDateKey();
+        const todayPrescriptions = getPrescriptions().filter(prescription =>
+            getLocalDateKey(prescription.prescriptionDate || prescription.createdAt) === todayKey
         );
 
-        const lowStock = medicines.filter(
-            medicine => getStock(medicine) <=
-                Number(medicine.reorderLevel ?? medicine.minimumStock ?? 10)
-        );
+        const pending = todayPrescriptions.filter(item =>
+            getPrescriptionStatus(item) === "pending"
+        ).length;
 
-        const pendingPrescriptions = prescriptions.filter(
-            isPendingPrescription
-        );
+        const partial = todayPrescriptions.filter(item =>
+            getPrescriptionStatus(item) === "partial"
+        ).length;
 
-        document.getElementById("totalMedicines").textContent =
-            medicines.length;
+        const dispensed = todayPrescriptions.filter(item =>
+            getPrescriptionStatus(item) === "dispensed"
+        ).length;
 
-        document.getElementById("totalStock").textContent =
-            totalStock.toLocaleString("en-IN");
-
-        document.getElementById("lowStockCount").textContent =
-            lowStock.length;
-
-        document.getElementById("pendingPrescriptions").textContent =
-            pendingPrescriptions.length;
-
-        document.getElementById("pendingPrescriptionBadge").textContent =
-            pendingPrescriptions.length;
+        document.getElementById("todayPrescriptions").textContent =
+            todayPrescriptions.length;
+        document.getElementById("todayPendingPrescriptions").textContent = pending;
+        document.getElementById("todayPartialPrescriptions").textContent = partial;
+        document.getElementById("todayDispensedPrescriptions").textContent = dispensed;
+        document.getElementById("pendingPrescriptionBadge").textContent = pending + partial;
     }
 
     // =====================================
@@ -258,7 +281,12 @@ document.addEventListener("DOMContentLoaded", function () {
         const tableBody =
             document.getElementById("recentActivityBody");
 
-        if (history.length === 0) {
+        const todayKey = getLocalDateKey();
+        const todayHistory = history.filter(item =>
+            getLocalDateKey(item.dispensedAt || item.date) === todayKey
+        );
+
+        if (todayHistory.length === 0) {
             tableBody.innerHTML = `
                 <tr>
                     <td colspan="5" class="empty-message">
@@ -269,7 +297,7 @@ document.addEventListener("DOMContentLoaded", function () {
             return;
         }
 
-        const recentHistory = [...history]
+        const recentHistory = [...todayHistory]
             .sort((a, b) => {
                 return new Date(b.dispensedAt || b.date || 0) -
                     new Date(a.dispensedAt || a.date || 0);

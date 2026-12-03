@@ -109,10 +109,10 @@
         return invoices.filter(invoice => withinRange(invoiceDate(invoice)));
     }
     function getCurrentOutstanding() {
-        // Outstanding is a current balance, not a historical balance. It is not date-filtered.
+        const inPeriod = invoices.filter(invoice => withinRange(invoiceDate(invoice)));
         return {
-            amount: invoices.reduce((sum, invoice) => sum + invoiceBalance(invoice), 0),
-            count: invoices.filter(invoice => invoiceBalance(invoice) > 0.009).length
+            amount: inPeriod.reduce((sum, invoice) => sum + invoiceBalance(invoice), 0),
+            count: inPeriod.filter(invoice => invoiceBalance(invoice) > 0.009).length
         };
     }
     function renderStats(filteredInvoices, filteredPayments) {
@@ -257,7 +257,7 @@
         render();
     });
     $("resetFilters").addEventListener("click", () => {
-        $("periodFilter").value = "all";
+        $("periodFilter").value = "today";
         $("startDate").value = "";
         $("endDate").value = "";
         $("startDate").disabled = true;
@@ -283,6 +283,7 @@
     window.addEventListener("semasacareInvoicesUpdated", loadData);
 
     updateProfile();
+    $("periodFilter").value = "today";
     $("startDate").disabled = true;
     $("endDate").disabled = true;
     getRangeFromControls();

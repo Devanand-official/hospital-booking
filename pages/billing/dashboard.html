@@ -184,6 +184,35 @@
 
                 </div>
 
+                <section class="section-card" id="patientsAwaitingBillingSection">
+                    <div class="section-heading">
+                        <div>
+                            <h3>Patients Awaiting Payment</h3>
+                            <p>Today's unbilled laboratory, radiology and pharmacy items</p>
+                        </div>
+                        <a href="patient-billing.html" class="billing-view-all">Patient Billing <i
+                                class="fas fa-arrow-right"></i></a>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="dashboard-table">
+                            <thead>
+                                <tr>
+                                    <th>Patient</th>
+                                    <th>Patient ID</th>
+                                    <th>Department</th>
+                                    <th>Pending Items</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="patientsAwaitingBillingBody">
+                                <tr>
+                                    <td colspan="5" class="empty-message">Loading today's pending bills...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
                 <!-- DEPARTMENT PAYMENT TRACKER -->
                 <section class="section-card billing-tracker-section">
 

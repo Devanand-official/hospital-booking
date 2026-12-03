@@ -45,6 +45,12 @@ document.addEventListener("DOMContentLoaded", () => {
         savedResultSearch: document.getElementById("savedResultSearch"),
         resultStatusFilter: document.getElementById("resultStatusFilter"),
         refreshResults: document.getElementById("refreshResults"),
+        periodFilter: document.getElementById("radPeriod"),
+        fromDate: document.getElementById("radFrom"),
+        toDate: document.getElementById("radTo"),
+        customRange: document.getElementById("radCustomRange"),
+        applyDateFilter: document.getElementById("radApply"),
+        resetDateFilter: document.getElementById("radReset"),
 
         resultModal: document.getElementById("resultModal"),
         resultForm: document.getElementById("resultForm"),
@@ -127,6 +133,99 @@ document.addEventListener("DOMContentLoaded", () => {
         return image.imagingCompletedAt || image.completedAt || image.scheduleDate || "";
     }
 
+    // DATE RANGE FILTER
+    let activeDateRange = { start: "", end: "", mode: "today" };
+
+    function localDateKey(date = new Date()) {
+        const year = date.getFullYear();
+        const month = String(date.getMonth() + 1).padStart(2, "0");
+        const day = String(date.getDate()).padStart(2, "0");
+        return `${year}-${month}-${day}`;
+    }
+
+    function normalizeDateKey(value) {
+        if (!value) return "";
+        const text = String(value).trim();
+        const isoMatch = text.match(/^(\\d{4}-\\d{2}-\\d{2})/);
+        if (isoMatch) return isoMatch[1];
+        const parsed = new Date(text);
+        return Number.isNaN(parsed.getTime()) ? "" : localDateKey(parsed);
+    }
+
+    function getResultDate(result) {
+        return result.updatedAt || result.createdAt || result.completedAt || "";
+    }
+
+    function dateMatches(value) {
+        if (activeDateRange.mode === "all") return true;
+        const key = normalizeDateKey(value);
+        return Boolean(key) &&
+            (!activeDateRange.start || key >= activeDateRange.start) &&
+            (!activeDateRange.end || key <= activeDateRange.end);
+    }
+
+    function setDateRange(mode, customStart = "", customEnd = "") {
+        const today = new Date();
+        let start = localDateKey(today);
+        let end = start;
+
+        if (mode === "last7") {
+            const first = new Date(today);
+            first.setDate(first.getDate() - 6);
+            start = localDateKey(first);
+        } else if (mode === "thisMonth") {
+            start = localDateKey(new Date(today.getFullYear(), today.getMonth(), 1));
+        } else if (mode === "lastMonth") {
+            start = localDateKey(new Date(today.getFullYear(), today.getMonth() - 1, 1));
+            end = localDateKey(new Date(today.getFullYear(), today.getMonth(), 0));
+        } else if (mode === "custom") {
+            start = customStart;
+            end = customEnd;
+        } else if (mode === "all") {
+            start = "";
+            end = "";
+        }
+
+        activeDateRange = { start, end, mode };
+        loadPage();
+    }
+
+    function initializeDateFilter() {
+        if (!elements.periodFilter) return;
+        const today = localDateKey();
+        if (elements.fromDate) elements.fromDate.value = today;
+        if (elements.toDate) elements.toDate.value = today;
+        if (elements.customRange) elements.customRange.hidden = true;
+        elements.periodFilter.value = "today";
+        setDateRange("today");
+
+        elements.periodFilter.addEventListener("change", () => {
+            const mode = elements.periodFilter.value;
+            const isCustom = mode === "custom";
+            if (elements.customRange) elements.customRange.hidden = !isCustom;
+            if (!isCustom) setDateRange(mode);
+        });
+
+        elements.applyDateFilter?.addEventListener("click", () => {
+            const from = elements.fromDate?.value || "";
+            const to = elements.toDate?.value || "";
+            if (!from || !to || from > to) {
+                alert("Please select a valid From and To date.");
+                return;
+            }
+            setDateRange("custom", from, to);
+        });
+
+        elements.resetDateFilter?.addEventListener("click", () => {
+            elements.periodFilter.value = "today";
+            const todayKey = localDateKey();
+            if (elements.fromDate) elements.fromDate.value = todayKey;
+            if (elements.toDate) elements.toDate.value = todayKey;
+            if (elements.customRange) elements.customRange.hidden = true;
+            setDateRange("today");
+        });
+    }
+
     function formatDate(value) {
         if (!value) return "-";
 
@@ -202,14 +301,15 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // STATISTICS
     function loadStatistics() {
-        const images = getCompletedImages();
-        const results = readStorage(RESULTS_KEY);
+        const allImages = getCompletedImages();
+        const allResults = readStorage(RESULTS_KEY);
+        const images = allImages.filter(image => dateMatches(getCompletedDate(image)));
+        const results = allResults.filter(result => dateMatches(getResultDate(result)));
 
         const drafts = results.filter(result => result.status === "Draft");
         const completed = results.filter(result => result.status === "Completed");
-
         const awaiting = images.filter(image =>
-            !getResultForImage(image, results)
+            !getResultForImage(image, allResults)
         );
 
         elements.awaitingResultsCount.textContent = awaiting.length;
@@ -249,7 +349,8 @@ document.addEventListener("DOMContentLoaded", () => {
         const priority = elements.procedurePriorityFilter.value.toLowerCase();
 
         let awaiting = images.filter(image =>
-            !getResultForImage(image, results)
+            !getResultForImage(image, results) &&
+            dateMatches(getCompletedDate(image))
         );
 
         awaiting = awaiting.filter(image => {
@@ -323,8 +424,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
             const matchesSearch = searchable.includes(search);
             const matchesStatus = status === "all" || result.status === status;
+            const matchesDate = dateMatches(getResultDate(result));
 
-            return matchesSearch && matchesStatus;
+            return matchesSearch && matchesStatus && matchesDate;
         }).sort((a, b) =>
             new Date(b.updatedAt || b.createdAt || 0) -
             new Date(a.updatedAt || a.createdAt || 0)
@@ -641,5 +743,6 @@ document.addEventListener("DOMContentLoaded", () => {
     // INITIALIZE
     displayUser();
     displayDate();
-    loadPage();
+    initializeDateFilter();
+    if (!elements.periodFilter) loadPage();
 });

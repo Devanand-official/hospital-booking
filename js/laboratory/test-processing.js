@@ -547,7 +547,7 @@ document.addEventListener("DOMContentLoaded", () => {
     function renderProcessingTable() {
         if (!elements.processingBody) return;
 
-        const samples = getSamples();
+        const samples = LabDateFilter.filter(getSamples(), getCollectionDate);
 
         const searchTerm = (
             elements.search?.value || ""
@@ -680,7 +680,9 @@ document.addEventListener("DOMContentLoaded", () => {
     function renderCompletedTable() {
         if (!elements.completedBody) return;
 
-        const samples = getSamples();
+        const samples = LabDateFilter.filter(getSamples(), sample =>
+            sample.processingEndDate || sample.processingEndAt || sample.processingCompletedAt || getCollectionDate(sample)
+        );
 
         const completedSamples = samples.filter(sample => {
             return getProcessingStatus(sample) === "Completed";
@@ -756,7 +758,7 @@ document.addEventListener("DOMContentLoaded", () => {
     ========================================= */
 
     function updateStatistics() {
-        const samples = getSamples();
+        const samples = LabDateFilter.filter(getSamples(), getCollectionDate);
 
         const pending = samples.filter(sample =>
             getProcessingStatus(sample) === "Pending"
@@ -826,6 +828,8 @@ document.addEventListener("DOMContentLoaded", () => {
         renderProcessingTable();
         renderCompletedTable();
     }
+
+    document.addEventListener("lab:date-range-change", refreshPage);
 
 
     /* =========================================

@@ -377,7 +377,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     function updateStatistics() {
 
-        const requests = getLabRequests();
+        const requests = LabDateFilter.filter(getLabRequests(), getRequestDate);
 
         const pendingCount = requests.filter(request =>
             getNormalizedStatus(request) === "pending"
@@ -396,8 +396,10 @@ document.addEventListener("DOMContentLoaded", function () {
         acceptedRequests.textContent = awaitingCount;
         completedRequests.textContent = completedCount;
 
-        // pendingLabBadge.textContent = pendingCount + awaitingCount;
-        pendingLabBadge.textContent = awaitingCount;
+        // Keep the navigation badge operational (all awaiting requests), independent of the selected date range.
+        pendingLabBadge.textContent = getLabRequests().filter(request =>
+            getNormalizedStatus(request) === "awaiting"
+        ).length;
     }
 
 
@@ -407,7 +409,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     function displayRequests() {
 
-        const requests = getLabRequests();
+        const requests = LabDateFilter.filter(getLabRequests(), getRequestDate);
 
         const searchTerm = requestSearch.value.trim().toLowerCase();
         const selectedStatus = statusFilter.value;
@@ -868,6 +870,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
     document.getElementById("refreshRequests")
         .addEventListener("click", refreshPage);
+
+    document.addEventListener("lab:date-range-change", refreshPage);
 
 
     // =====================================

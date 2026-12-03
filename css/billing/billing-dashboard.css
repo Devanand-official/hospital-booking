@@ -278,3 +278,25 @@
     font-weight: 600;
     white-space: nowrap;
 }
+
+.payment-action-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 16px;
+    border: 0;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    background: #078b8c;
+    color: #fff;
+}
+
+
+
+.payment-action-btn:hover {
+    background: #076d70;
+}

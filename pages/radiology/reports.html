@@ -15,6 +15,110 @@
 
     <script src="../../js/auth.js" defer></script>
     <script src="../../js/radiology/reports.js" defer></script>
+    <style>
+        .page-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 18px;
+            flex-wrap: wrap;
+        }
+
+        .page-heading-tools {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-left: auto;
+        }
+
+        .rad-period-filter {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 8px;
+            flex-wrap: nowrap;
+            margin: 0;
+            padding: 8px 10px;
+            background: var(--card-bg, #fff);
+            border: 1px solid var(--border-color, #e5e7eb);
+            border-radius: 10px;
+            white-space: nowrap;
+        }
+
+        .rad-period-filter label {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-color, #374151);
+        }
+
+        .rad-period-filter select,
+        .rad-period-filter input {
+            height: 36px;
+            min-height: 36px;
+            padding: 6px 9px;
+            border: 1px solid var(--border-color, #d1d5db);
+            border-radius: 7px;
+            background: #fff;
+            color: #374151;
+            font: inherit;
+        }
+
+        .rad-period-filter select {
+            width: 132px;
+        }
+
+        .rad-period-filter input {
+            width: 142px;
+        }
+
+        .rad-period-filter button {
+            height: 36px;
+            min-height: 36px;
+            padding: 0 13px;
+            border: 0;
+            border-radius: 7px;
+            background: var(--primary-color, #0f766e);
+            color: #fff;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .rad-period-filter #radReset {
+            background: #eef2f7;
+            color: #334155;
+            border: 1px solid #dbe2ea;
+        }
+
+        @media (max-width: 1100px) {
+            .page-heading-tools {
+                width: 100%;
+                justify-content: flex-start;
+            }
+
+            .rad-period-filter {
+                flex-wrap: wrap;
+                justify-content: flex-start;
+            }
+        }
+
+        @media (max-width: 650px) {
+
+            .page-heading-tools,
+            .rad-period-filter {
+                width: 100%;
+            }
+
+            .rad-period-filter>* {
+                max-width: 100%;
+            }
+
+            .rad-period-filter input {
+                flex: 1 1 130px;
+            }
+        }
+    </style>
 </head>
 
 <body>
@@ -118,10 +222,30 @@
                         <p>Review submitted imaging results and manage report status.</p>
                     </div>
 
-                    <div class="dashboard-date" id="dashboardDate">
-                        <i class="fas fa-calendar-alt"></i>
-                        <span></span>
+                    <div class="page-heading-tools">
+                        <div class="dashboard-date" id="dashboardDate">
+                            <i class="fas fa-calendar-alt"></i>
+                            <span></span>
+                        </div>
+                        <section class="rad-period-filter" aria-label="Filter records by date">
+                            <label for="radPeriod">Date range</label>
+                            <select id="radPeriod">
+                                <option value="today" selected>Today</option>
+                                <option value="last7">Last 7 Days</option>
+                                <option value="thisMonth">This Month</option>
+                                <option value="lastMonth">Last Month</option>
+                                <option value="custom">Custom Range</option>
+                                <option value="all">All Time</option>
+                            </select>
+                            <label for="radFrom">From</label>
+                            <input type="date" id="radFrom">
+                            <label for="radTo">To</label>
+                            <input type="date" id="radTo">
+                            <button type="button" id="radApply">Apply</button>
+                            <button type="button" id="radReset">Reset</button>
+                        </section>
                     </div>
+
                 </div>
 
                 <!-- STATISTICS -->

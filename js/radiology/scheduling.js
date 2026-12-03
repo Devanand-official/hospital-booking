@@ -12,6 +12,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const elements = {
         dashboardDate: document.getElementById("dashboardDate"),
+        scheduleDateRange: document.getElementById("scheduleDateRange"),
+        scheduleDateFrom: document.getElementById("scheduleDateFrom"),
+        scheduleDateTo: document.getElementById("scheduleDateTo"),
+        scheduleCustomRange: document.getElementById("scheduleCustomRange"),
+        applyScheduleDateFilter: document.getElementById("applyScheduleDateFilter"),
+        resetScheduleDateFilter: document.getElementById("resetScheduleDateFilter"),
 
         radiologyName: document.getElementById("radiologyName"),
         headerName: document.getElementById("headerName"),
@@ -76,6 +82,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     let selectedRequestKey = null;
     let selectedScheduleId = null;
+    let appliedScheduleDateRange = { from: "", to: "", mode: "today" };
 
     /* =====================================
     AUTHENTICATION
@@ -127,6 +134,63 @@ document.addEventListener("DOMContentLoaded", () => {
         const day = String(date.getDate()).padStart(2, "0");
 
         return `${year}-${month}-${day}`;
+    }
+
+    function normalizeFilterDate(value) {
+        if (!value) return "";
+        const raw = String(value).trim();
+        const dateOnly = raw.match(/^(\d{4}-\d{2}-\d{2})/);
+        if (dateOnly) return dateOnly[1];
+        const parsed = new Date(raw);
+        return Number.isNaN(parsed.getTime()) ? "" : getLocalDateString(parsed);
+    }
+
+    function getRangeForMode(mode) {
+        const today = new Date();
+        const todayKey = getLocalDateString(today);
+        if (mode === "today") return { from: todayKey, to: todayKey, mode };
+        if (mode === "last7") {
+            const start = new Date(today.getFullYear(), today.getMonth(), today.getDate() - 6);
+            return { from: getLocalDateString(start), to: todayKey, mode };
+        }
+        if (mode === "thisMonth") {
+            return { from: getLocalDateString(new Date(today.getFullYear(), today.getMonth(), 1)), to: todayKey, mode };
+        }
+        if (mode === "lastMonth") {
+            const start = new Date(today.getFullYear(), today.getMonth() - 1, 1);
+            const end = new Date(today.getFullYear(), today.getMonth(), 0);
+            return { from: getLocalDateString(start), to: getLocalDateString(end), mode };
+        }
+        if (mode === "custom") {
+            return { from: elements.scheduleDateFrom?.value || "", to: elements.scheduleDateTo?.value || "", mode };
+        }
+        return { from: "", to: "", mode: "all" };
+    }
+
+    function isWithinAppliedDateRange(value) {
+        if (appliedScheduleDateRange.mode === "all") return true;
+        const date = normalizeFilterDate(value);
+        if (!date) return false;
+        const { from, to } = appliedScheduleDateRange;
+        return (!from || date >= from) && (!to || date <= to);
+    }
+
+    function syncCustomRangeVisibility() {
+        if (!elements.scheduleCustomRange || !elements.scheduleDateRange) return;
+        elements.scheduleCustomRange.style.display = elements.scheduleDateRange.value === "custom" ? "flex" : "none";
+    }
+
+    function applySelectedScheduleDateRange() {
+        const mode = elements.scheduleDateRange?.value || "today";
+        const range = getRangeForMode(mode);
+        if (mode === "custom" && range.from && range.to && range.from > range.to) {
+            alert("The From date cannot be later than the To date.");
+            return;
+        }
+        appliedScheduleDateRange = range;
+        updateStatistics();
+        renderAcceptedRequests();
+        renderSchedules();
     }
 
     function displayDashboardDate() {
@@ -398,41 +462,21 @@ document.addEventListener("DOMContentLoaded", () => {
     ===================================== */
 
     function updateStatistics() {
-        const today = getLocalDateString();
+        const acceptedInRange = requests.filter(request =>
+            normalizeStatus(request.status) === "accepted" &&
+            isWithinAppliedDateRange(request.acceptedAt || request.requestDate || request.createdAt)
+        );
+        const schedulesInRange = schedules.filter(schedule =>
+            isWithinAppliedDateRange(schedule.scheduleDate)
+        );
+        const scheduled = schedulesInRange.filter(schedule => getScheduleStatus(schedule) === "scheduled");
+        const upcoming = scheduled.filter(schedule => normalizeFilterDate(schedule.scheduleDate) >= getLocalDateString());
+        const completed = schedulesInRange.filter(schedule => getScheduleStatus(schedule) === "completed");
 
-        const awaiting = requests.filter(request =>
-            normalizeStatus(request.status) === "accepted"
-        ).length;
-
-        const scheduledToday = schedules.filter(schedule =>
-            schedule.scheduleDate === today &&
-            getScheduleStatus(schedule) === "scheduled"
-        ).length;
-
-        const upcoming = schedules.filter(schedule =>
-            schedule.scheduleDate >= today &&
-            getScheduleStatus(schedule) === "scheduled"
-        ).length;
-
-        const completed = schedules.filter(schedule =>
-            getScheduleStatus(schedule) === "completed"
-        ).length;
-
-        if (elements.awaitingSchedulingCount) {
-            elements.awaitingSchedulingCount.textContent = awaiting;
-        }
-
-        if (elements.scheduledTodayCount) {
-            elements.scheduledTodayCount.textContent = scheduledToday;
-        }
-
-        if (elements.upcomingAppointmentsCount) {
-            elements.upcomingAppointmentsCount.textContent = upcoming;
-        }
-
-        if (elements.completedSchedulesCount) {
-            elements.completedSchedulesCount.textContent = completed;
-        }
+        if (elements.awaitingSchedulingCount) elements.awaitingSchedulingCount.textContent = acceptedInRange.length;
+        if (elements.scheduledTodayCount) elements.scheduledTodayCount.textContent = scheduled.length;
+        if (elements.upcomingAppointmentsCount) elements.upcomingAppointmentsCount.textContent = upcoming.length;
+        if (elements.completedSchedulesCount) elements.completedSchedulesCount.textContent = completed.length;
     }
 
     /* =====================================
@@ -469,8 +513,11 @@ document.addEventListener("DOMContentLoaded", () => {
             const matchesPriority =
                 selectedPriority === "all" ||
                 getPriority(request) === selectedPriority;
+            const matchesDate = isWithinAppliedDateRange(
+                request.acceptedAt || request.requestDate || request.createdAt
+            );
 
-            return matchesSearch && matchesPriority;
+            return matchesSearch && matchesPriority && matchesDate;
         });
     }
 
@@ -784,8 +831,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
             const matchesStatus =
                 selectedStatus === "all" || status === selectedStatus;
+            const matchesDate = isWithinAppliedDateRange(schedule.scheduleDate);
 
-            return matchesSearch && matchesStatus;
+            return matchesSearch && matchesStatus && matchesDate;
         });
     }
 
@@ -1027,6 +1075,19 @@ document.addEventListener("DOMContentLoaded", () => {
     elements.scheduleSearch?.addEventListener("input", renderSchedules);
     elements.scheduleStatusFilter?.addEventListener("change", renderSchedules);
 
+    elements.scheduleDateRange?.addEventListener("change", () => {
+        syncCustomRangeVisibility();
+        if (elements.scheduleDateRange.value !== "custom") applySelectedScheduleDateRange();
+    });
+    elements.applyScheduleDateFilter?.addEventListener("click", applySelectedScheduleDateRange);
+    elements.resetScheduleDateFilter?.addEventListener("click", () => {
+        if (elements.scheduleDateRange) elements.scheduleDateRange.value = "today";
+        if (elements.scheduleDateFrom) elements.scheduleDateFrom.value = "";
+        if (elements.scheduleDateTo) elements.scheduleDateTo.value = "";
+        syncCustomRangeVisibility();
+        applySelectedScheduleDateRange();
+    });
+
     elements.refreshAcceptedRequests?.addEventListener("click", refreshPage);
 
     elements.scheduleForm?.addEventListener("submit", createSchedule);
@@ -1127,6 +1188,9 @@ document.addEventListener("DOMContentLoaded", () => {
         injectRadiologyPaymentBadgeStyles();
         displayDashboardDate();
         setMinimumScheduleDate();
+        if (elements.scheduleDateRange) elements.scheduleDateRange.value = "today";
+        syncCustomRangeVisibility();
+        appliedScheduleDateRange = getRangeForMode("today");
         refreshPage();
     }
 

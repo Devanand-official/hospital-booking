@@ -16,6 +16,101 @@
 
     <script src="../../js/auth.js" defer></script>
     <script src="../../js/radiology/results.js" defer></script>
+    <style>
+        .results-page-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .results-page-heading>div:first-child {
+            flex: 1 1 260px;
+        }
+
+        .rad-period-filter {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 8px;
+            flex: 0 1 auto;
+            flex-wrap: nowrap;
+            margin: 0;
+            padding: 8px 10px;
+            background: var(--card-bg, #fff);
+            border: 1px solid var(--border-color, #e5e7eb);
+            border-radius: 10px;
+            white-space: nowrap;
+        }
+
+        .rad-period-filter label {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-color, #374151);
+        }
+
+        .rad-period-filter select,
+        .rad-period-filter input {
+            min-height: 36px;
+            width: auto;
+            padding: 6px 9px;
+            border: 1px solid var(--border-color, #d1d5db);
+            border-radius: 7px;
+            background: #fff;
+            color: #374151;
+        }
+
+        .rad-period-filter select {
+            min-width: 118px;
+        }
+
+        #radCustomRange {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        #radCustomRange[hidden] {
+            display: none !important;
+        }
+
+        #radCustomRange input {
+            width: 145px;
+        }
+
+        .rad-period-filter button {
+            min-height: 36px;
+            padding: 7px 12px;
+            border: 0;
+            border-radius: 7px;
+            background: var(--primary-color, #0f766e);
+            color: #fff;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        #radReset {
+            background: #64748b;
+        }
+
+        @media(max-width:1050px) {
+            .rad-period-filter {
+                flex-wrap: wrap;
+                justify-content: flex-start;
+            }
+        }
+
+        @media(max-width:650px) {
+            .rad-period-filter {
+                width: 100%;
+            }
+
+            #radCustomRange {
+                flex-wrap: wrap;
+            }
+        }
+    </style>
 </head>
 
 <body>
@@ -128,6 +223,24 @@
                         <i class="fas fa-calendar-alt"></i>
                         <span></span>
                     </div>
+                    <section class="rad-period-filter" aria-label="Filter records by date">
+                        <label for="radPeriod">Date range</label>
+                        <select id="radPeriod">
+                            <option value="today" selected>Today</option>
+                            <option value="last7">Last 7 Days</option>
+                            <option value="thisMonth">This Month</option>
+                            <option value="lastMonth">Last Month</option>
+                            <option value="custom">Custom Range</option>
+                            <option value="all">All Time</option>
+                        </select>
+                        <div id="radCustomRange" hidden>
+                            <label for="radFrom">From</label><input type="date" id="radFrom">
+                            <label for="radTo">To</label><input type="date" id="radTo">
+                            <button type="button" id="radApply">Apply</button>
+                        </div>
+                        <button type="button" id="radReset">Reset</button>
+                    </section>
+
                 </div>
 
                 <!-- STATISTICS -->

@@ -579,8 +579,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
     function updateStatistics() {
 
-        const requests = getRequests();
-        const samples = getSamples();
+        const requests = LabDateFilter.filter(getRequests(), getRequestDate);
+        const samples = LabDateFilter.filter(getSamples(), getSampleDate);
 
         const awaiting = requests.filter(isAwaitingCollection);
 
@@ -603,14 +603,14 @@ document.addEventListener("DOMContentLoaded", function () {
             samples.length;
 
         document.getElementById("todaySamplesCount").textContent =
-            todaySamples.length;
+            samples.length;
 
         document.getElementById("collectionRecordsCount").textContent =
             samples.length;
 
         // Match dashboard badge behavior.
         document.getElementById("pendingLabBadge").textContent =
-            awaiting.length;
+            getRequests().filter(isAwaitingCollection).length;
     }
 
 
@@ -620,7 +620,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     function displayPendingRequests() {
 
-        const requests = getRequests();
+        const requests = LabDateFilter.filter(getRequests(), getRequestDate);
 
         const searchTerm =
             pendingSearch.value.trim().toLowerCase();
@@ -731,7 +731,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     function displayCollectedSamples() {
 
-        const samples = getSamples();
+        const samples = LabDateFilter.filter(getSamples(), getSampleDate);
 
         const searchTerm =
             collectedSearch.value.trim().toLowerCase();
@@ -1302,6 +1302,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
     document.getElementById("refreshSamples")
         .addEventListener("click", refreshPage);
+
+    document.addEventListener("lab:date-range-change", refreshPage);
 
 
     // =====================================

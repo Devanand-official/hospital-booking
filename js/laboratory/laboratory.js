@@ -322,9 +322,9 @@ document.addEventListener("DOMContentLoaded", function () {
     // =====================================
 
     function updateStatistics() {
-        const requests = getLabRequests();
-        const samples = getLabSamples();
-        const reports = getLabReports();
+        const requests = LabDateFilter.filter(getLabRequests(), getRecordDate);
+        const samples = LabDateFilter.filter(getLabSamples(), getRecordDate);
+        const reports = LabDateFilter.filter(getLabReports(), getRecordDate);
 
         const awaitingCount = requests.filter(item =>
             getNormalizedStatus(item) === "awaiting"
@@ -341,7 +341,9 @@ document.addEventListener("DOMContentLoaded", function () {
         if (samplesCollectedElement) samplesCollectedElement.textContent = samples.length;
         if (testsInProgressElement) testsInProgressElement.textContent = processingCount;
         if (completedLabReportsElement) completedLabReportsElement.textContent = readyReports.length;
-        if (pendingLabBadge) pendingLabBadge.textContent = awaitingCount;
+        if (pendingLabBadge) pendingLabBadge.textContent = getLabRequests().filter(item =>
+            getNormalizedStatus(item) === "awaiting"
+        ).length;
     }
 
     // =====================================
@@ -354,7 +356,7 @@ document.addEventListener("DOMContentLoaded", function () {
         const searchTerm = requestSearch ? requestSearch.value.trim().toLowerCase() : "";
         const selectedStatus = requestStatusFilter ? requestStatusFilter.value : "all";
 
-        const allRequests = sortNewestFirst(getLabRequests());
+        const allRequests = sortNewestFirst(LabDateFilter.filter(getLabRequests(), getRecordDate));
 
         const filteredRequests = allRequests.filter(function (request) {
             const normalizedStatus = getNormalizedStatus(request);
@@ -420,7 +422,7 @@ document.addEventListener("DOMContentLoaded", function () {
     function displayRecentSamples() {
         if (!samplesTableBody) return;
 
-        const samples = sortNewestFirst(getLabSamples()).slice(0, 5);
+        const samples = sortNewestFirst(LabDateFilter.filter(getLabSamples(), getRecordDate)).slice(0, 5);
 
         if (!samples.length) {
             samplesTableBody.innerHTML = `
@@ -453,7 +455,7 @@ document.addEventListener("DOMContentLoaded", function () {
     function displayRecentReports() {
         if (!reportsTableBody) return;
 
-        const reports = sortNewestFirst(getLabReports())
+        const reports = sortNewestFirst(LabDateFilter.filter(getLabReports(), getRecordDate))
             .filter(isReportReady)
             .slice(0, 5);
 
@@ -520,6 +522,13 @@ document.addEventListener("DOMContentLoaded", function () {
             window.location.href = "../login.html";
         });
     }
+
+    document.addEventListener("lab:date-range-change", function () {
+        updateStatistics();
+        displayLabRequests();
+        displayRecentSamples();
+        displayRecentReports();
+    });
 
     // =====================================
     // 13. FILTER EVENTS
