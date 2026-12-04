@@ -1,2 +1,2 @@
-# hospital-booking
+# Hospital-Booking
 Sample Demo Project
